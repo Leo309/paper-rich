@@ -1,36 +1,31 @@
 {
-  "name": "Real-Return-Analyzer",
-  "version": "1.0.0",
+  "name": "real-return-analyzer",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.0.14",
-    "@types/html2canvas": "^1.0.0",
-    "chart.js": "^4.4.8",
-    "decimal.js": "^10.5.0",
-    "html2canvas": "^1.4.1",
-    "lucide-react": "^0.477.0",
-    "next": "15.2.1",
-    "react": "^19.0.0",
-    "react-chartjs-2": "^5.3.0",
-    "react-dom": "^19.0.0",
-    "zustand": "^5.0.3"
+    "motion": "^14.14.0",
+    "next": "16.4.6",
+    "nuqs": "^2.10.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19.0.10",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
     "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.21",
     "eslint": "^9",
-    "eslint-config-next": "15.2.1",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.0.14",
-    "typescript": "^5"
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
   }
 }

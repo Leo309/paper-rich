@@ -1,193 +1,59 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer utilities {
-  .container-custom {
-    @apply container mx-auto px-4 sm:px-6 lg:px-8;
-  }
+/* Design tokens: tactile 3D look (style B) with meme accents (style C). */
+@theme {
+  --color-ground: #dde3ee;
+  --color-surface: #f4f6fb;
+  --color-card: #ffffff;
+  --color-ink: #141a2e;
+  --color-muted: #4a5470;
+  --color-line: #cdd5e5;
+  --color-chip: #e3e8f3;
 
-  .card {
-    @apply rounded-xl p-5 transition-all duration-200;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-  }
+  --color-you: #ff5a1f;
+  --color-you-top: #ff8f63;
+  --color-you-side: #c23e0e;
+  --color-inflation: #c81e36;
+  --color-win: #0f7a3a;
+  --color-win-bg: #e2f6ea;
+  --color-lose: #b3122d;
+  --color-lose-bg: #fde7eb;
+  --color-meme: #ffe14d;
 
-  .card:hover {
-    background: var(--card-hover);
-  }
-
-  .compact-card {
-    @apply rounded-lg p-4 transition-all duration-200;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-  }
-
-  .content-spacing {
-    @apply space-y-4 md:space-y-6;
-  }
-
-  .card-spacing {
-    @apply space-y-3;
-  }
-
-  .content-area {
-    min-height: calc(100vh - 120px);
-  }
-
-  .grid-layout {
-    @apply grid gap-4 md:gap-6;
-  }
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-num: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-meme: var(--font-anton), Impact, "Arial Narrow", sans-serif;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #37352f;
-  --card-bg: #ffffff;
-  --card-hover: rgba(55, 53, 47, 0.03);
-  --primary: #2383e2;
-  --primary-hover: #1b6ec2;
-  --primary-foreground: #ffffff;
-  --accent: #f7f6f3;
-  --border: #e3e2de;
-  --text-secondary: #787774;
-  --shadow: rgba(15, 15, 15, 0.05);
+  /* The page is designed light-first; dark mode comes later. */
+  color-scheme: light;
 }
 
-.dark {
-  --background: #191919;
-  --foreground: #e3e2de;
-  --card-bg: #202020;
-  --card-hover: rgba(255, 255, 255, 0.03);
-  --primary: #529cca;
-  --primary-hover: #6db3d9;
-  --accent: #2f2f2f;
-  --border: #383838;
-  --text-secondary: #9b9a97;
-  --shadow: rgba(0, 0, 0, 0.2);
+body {
+  background-color: var(--color-ground);
+  /* A faint dot grid gives the page some texture without competing with the cards. */
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:focus-visible {
+  outline: 3px solid var(--color-you);
+  outline-offset: 2px;
 }
 
-@layer base {
-  body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans), system-ui, sans-serif;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--accent);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-secondary);
-  }
+.tabular {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
 }
 
-@layer components {
-  .fancy-card {
-    @apply rounded-xl p-6 transition-all duration-200;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
-  .fancy-card:hover {
-    background: var(--card-hover);
-  }
-
-  .fancy-button {
-    @apply px-4 py-2 font-medium rounded-lg transition-colors duration-200 flex items-center justify-center;
-    background: var(--foreground);
-    color: var(--background);
-  }
-
-  .fancy-button:hover {
-    opacity: 0.9;
-  }
-
-  .section-heading {
-    @apply text-2xl font-bold mb-4;
-    color: var(--foreground);
-  }
-
-  .form-input {
-    @apply rounded-lg p-2.5 w-full transition-all duration-200;
-    background: var(--accent);
-    border: 1px solid var(--border);
-    color: var(--foreground);
-  }
-
-  .form-input:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.15);
-  }
-
-  .mobile-safe-padding {
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
-  }
-}
-
-/* Back button animation */
-.back-button {
-  position: relative;
-  overflow: hidden;
-}
-
-.back-button::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: currentColor;
-  opacity: 0.05;
-  transform: translateX(-100%);
-  transition: transform 0.3s ease;
-}
-
-.back-button:hover::after {
-  transform: translateX(0);
-}
-
-/* Subtle button press */
-button:active {
-  transform: scale(0.98);
-  transition: transform 0.1s ease;
-}
-
-/* Chart responsiveness */
-canvas.chartjs-render-monitor {
-  max-width: 100%;
-  height: auto !important;
-}
-
-/* Overflow fix for mobile */
-.overflow-fix {
-  overflow-x: hidden;
-  max-width: 100vw;
 }
