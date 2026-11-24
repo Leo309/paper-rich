@@ -93,6 +93,10 @@ src/
 data-pipeline/          # Python pipeline that builds src/data/series
 ```
 
+## Credits
+
+Brand icons on the share buttons: [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0).
+
 ## Disclaimer
 
 For education and fun. Not financial advice. Past returns don't predict future ones.

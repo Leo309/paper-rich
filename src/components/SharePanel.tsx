@@ -1,64 +1,101 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { en } from "@/copy/en";
 import { track } from "@/lib/analytics";
+import { shareLinks } from "@/lib/share-links";
 import { shareQuery, type InvestmentValues } from "@/lib/url-state";
+import BrandIcon from "./BrandIcon";
+
+// Brand colors for the round buttons (Instagram's is its gradient).
+const LINK_TARGETS: { id: "x" | "facebook" | "linkedin" | "whatsapp" | "reddit"; label: string; bg: string }[] = [
+  { id: "x", label: "X", bg: "#000000" },
+  { id: "facebook", label: "Facebook", bg: "#1877F2" },
+  { id: "linkedin", label: "LinkedIn", bg: "#0A66C2" },
+  { id: "whatsapp", label: "WhatsApp", bg: "#1FAF55" },
+  { id: "reddit", label: "Reddit", bg: "#FF4500" },
+];
+const INSTAGRAM_BG = "linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF)";
+
+const tileClass = "group flex flex-col items-center gap-1.5 text-xs font-semibold";
+const circleClass =
+  "flex size-12 items-center justify-center rounded-full text-white shadow-[0_4px_0_rgb(20_26_46/0.25)] transition-transform group-hover:-translate-y-0.5 group-active:translate-y-0.5";
+
+function Tile({ label, bg, icon, children }: { label: string; bg: string; icon: ReactNode; children?: ReactNode }) {
+  return (
+    <>
+      <span className={circleClass} style={{ background: bg }}>
+        {icon}
+      </span>
+      {label}
+      {children}
+    </>
+  );
+}
 
 export default function SharePanel({ values, headline }: { values: InvestmentValues; headline: string }) {
   const [showAmounts, setShowAmounts] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
+
   const query = shareQuery(values, showAmounts);
   const storyImage = `/api/og?${query}&format=story`;
-  const shareUrl = () => `${window.location.origin}/r?${query}`;
+  const shareUrl = `${window.location.origin}/r?${query}`;
+  const text = `${headline} ${en.share.cta}`;
+  const links = shareLinks(shareUrl, text);
 
-  async function nativeShare() {
-    track("share", { method: "native", amounts: showAmounts });
-    const text = `${headline} ${en.share.cta}`;
+  function saveImage() {
+    const a = document.createElement("a");
+    a.href = storyImage;
+    a.download = "paper-rich.png";
+    a.click();
+  }
+
+  // Instagram has no web share link: hand the image to the phone's share sheet (where
+  // Instagram Stories and Feed appear); on a computer, save it and explain the last step.
+  async function shareToInstagram() {
+    track("share", { method: "instagram", amounts: showAmounts });
     try {
-      // Prefer sharing the image itself (best for Instagram/WhatsApp); fall back to the link.
       const blob = await (await fetch(storyImage)).blob();
       const file = new File([blob], "paper-rich.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text, url: shareUrl() });
+        await navigator.share({ files: [file], text });
         return;
       }
-      if (navigator.share) {
-        await navigator.share({ text, url: shareUrl() });
-        return;
-      }
-    } catch {
-      // The user cancelled the share sheet, or sharing is unavailable: fall through to copying.
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return; // closed the sheet
     }
-    await copyLink(false);
+    saveImage();
+    setHint(en.share.instagramHint);
   }
 
-  async function copyLink(trackIt = true) {
-    if (trackIt) track("share", { method: "copy", amounts: showAmounts });
+  async function copyLink() {
+    track("share", { method: "copy", amounts: showAmounts });
     try {
-      await navigator.clipboard.writeText(shareUrl());
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt(en.share.copy, shareUrl());
+      window.prompt(en.share.copy, shareUrl);
     }
   }
 
   return (
     <section className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
-      <h2 className="text-lg font-bold">{en.share.panelTitle}</h2>
-      <div className="mt-3 flex flex-col gap-4 sm:flex-row">
+      <div className="flex gap-4">
         <Image
           src={storyImage}
           alt={en.share.previewAlt}
           width={1080}
           height={1440}
           unoptimized
-          className="mx-auto w-44 shrink-0 rounded-xl border-2 border-ink sm:mx-0"
+          className="w-24 shrink-0 self-start rounded-xl border-2 border-ink sm:w-28"
         />
-        <div className="flex flex-1 flex-col gap-3">
-          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+        <div className="min-w-0">
+          <h2 className="text-lg font-bold">{en.share.panelTitle}</h2>
+          <label className="mt-1 flex min-h-11 items-center gap-3 text-sm font-semibold">
             <input
               type="checkbox"
               checked={showAmounts}
@@ -67,34 +104,94 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
             />
             {en.share.showAmounts}
           </label>
-          <p className="-mt-2 text-xs text-muted">{en.share.privacyNote}</p>
-          <button
-            type="button"
-            onClick={nativeShare}
-            className="h-12 rounded-2xl bg-ink font-semibold text-meme shadow-[0_5px_0_#000] active:translate-y-1"
-          >
-            {en.share.native}
-          </button>
-          <div className="grid grid-cols-2 gap-2">
-            <a
-              href={storyImage}
-              download="paper-rich.png"
-              onClick={() => track("share", { method: "download", amounts: showAmounts })}
-              className="flex h-11 items-center justify-center rounded-xl border-2 border-ink text-sm font-semibold"
-            >
-              {en.share.download}
-            </a>
-            <button
-              type="button"
-              onClick={() => copyLink()}
-              aria-live="polite"
-              className="h-11 rounded-xl border-2 border-ink text-sm font-semibold"
-            >
-              {copied ? en.share.copied : en.share.copy}
-            </button>
-          </div>
+          <p className="text-xs text-muted">{en.share.privacyNote}</p>
         </div>
       </div>
+
+      <ul className="mt-5 grid grid-cols-4 gap-y-4">
+        {LINK_TARGETS.slice(0, 2).map((t) => (
+          <li key={t.id} className="flex justify-center">
+            <a
+              href={links[t.id]}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("share", { method: t.id, amounts: showAmounts })}
+              className={tileClass}
+            >
+              <Tile label={t.label} bg={t.bg} icon={<BrandIcon name={t.id} className="size-5" />}>
+                <span className="sr-only">{en.share.newTab}</span>
+              </Tile>
+            </a>
+          </li>
+        ))}
+        <li className="flex justify-center">
+          <button type="button" onClick={shareToInstagram} className={tileClass}>
+            <Tile label="Instagram" bg={INSTAGRAM_BG} icon={<BrandIcon name="instagram" className="size-5" />} />
+          </button>
+        </li>
+        {LINK_TARGETS.slice(2).map((t) => (
+          <li key={t.id} className="flex justify-center">
+            <a
+              href={links[t.id]}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("share", { method: t.id, amounts: showAmounts })}
+              className={tileClass}
+            >
+              <Tile label={t.label} bg={t.bg} icon={<BrandIcon name={t.id} className="size-5" />}>
+                <span className="sr-only">{en.share.newTab}</span>
+              </Tile>
+            </a>
+          </li>
+        ))}
+        <li className="flex justify-center">
+          <button type="button" onClick={copyLink} className={tileClass} aria-live="polite">
+            <Tile
+              label={copied ? en.share.copied : en.share.copy}
+              bg="#141A2E"
+              icon={
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
+                </svg>
+              }
+            />
+          </button>
+        </li>
+        <li className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              track("share", { method: "download", amounts: showAmounts });
+              saveImage();
+            }}
+            className={tileClass}
+          >
+            <Tile
+              label={en.share.download}
+              bg="#4A5470"
+              icon={
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+                </svg>
+              }
+            />
+          </button>
+        </li>
+      </ul>
+
+      <AnimatePresence>
+        {hint && (
+          <motion.p
+            role="status"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="mt-4 rounded-xl bg-meme px-3 py-2 text-center text-sm font-semibold"
+          >
+            {hint}
+          </motion.p>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
