@@ -111,7 +111,7 @@ function AmountChip({
         aria-invalid={error}
         aria-describedby={describedBy}
         style={{ width: `${Math.max(placeholder.length, value.length) + 0.6}ch` }}
-        className="tabular bg-transparent text-you-side placeholder:text-you/45"
+        className="tabular bg-transparent text-you-side placeholder:text-muted"
       />
     </span>
   );
@@ -214,7 +214,7 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="glass rounded-[28px] p-5 sm:p-7">
-      <p className="text-[1.55rem] font-extrabold leading-[2.15] tracking-tight sm:text-[2rem]">
+      <p className="text-[clamp(1.4rem,5.2vw,2rem)] font-extrabold leading-[2.15] tracking-tight">
         {en.form.sentence.in}{" "}
         <ChoiceChip
           key={`year-${errors.when ? attempt : 0}`}
@@ -276,7 +276,9 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
         />
         {en.form.sentence.end}
       </p>
-      <p className="mt-1 text-xs text-muted">{en.form.amountHint}</p>
+      <p className="mt-1 text-xs text-muted">
+        {en.form.amountHint} · {en.form.dataThrough(formatMonth(range.last))}
+      </p>
 
       <AnimatePresence>
         {messages.length > 0 && (

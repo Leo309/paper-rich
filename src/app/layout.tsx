@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: `${siteConfig.name} — ${en.hero.title}`,
   description: en.hero.body,
+  // The image route without a query renders the brand card, so shared home links get a preview.
+  openGraph: {
+    title: en.hero.title,
+    description: en.hero.body,
+    siteName: siteConfig.name,
+    url: "/",
+    images: [{ url: "/api/og", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", title: en.hero.title, description: en.hero.body, images: ["/api/og"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

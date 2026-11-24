@@ -16,6 +16,7 @@ import { urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@
 import { verdictFor } from "@/lib/verdict";
 import BaselineList from "./BaselineList";
 import GuessStep, { type Guess } from "./GuessStep";
+import Hero from "./Hero";
 import InsightCards from "./InsightCards";
 import InvestmentForm from "./InvestmentForm";
 import RaceChart from "./RaceChart";
@@ -58,30 +59,12 @@ export default function Calculator() {
   }
 
   if (phase === "form" || !values || !result) {
-    const [before, marked, after] = en.hero.titleParts;
+    // No entrance animation here: the static HTML already shows this exact layout
+    // (see HomeFallback), so fading it in again after hydration would flash.
     return (
       <MotionConfig reducedMotion="user">
-        <motion.section
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="space-y-3"
-        >
-          <p className="font-meme text-sm uppercase tracking-widest text-you-side">{en.hero.kicker}</p>
-          <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-            {before}
-            <span className="marker">{marked}</span>
-            {after}
-          </h1>
-          <p className="text-base leading-relaxed text-muted">{en.hero.body}</p>
-        </motion.section>
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
-        >
-          <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} />
-        </motion.div>
+        <Hero />
+        <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} />
       </MotionConfig>
     );
   }
@@ -175,7 +158,11 @@ export default function Calculator() {
     <button
       key="again"
       type="button"
-      onClick={() => setPhase("form")}
+      onClick={() => {
+        setPhase("form");
+        // The form sits at the top; without this the user lands on the footer.
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
       className="h-12 w-full rounded-2xl border-2 border-ink bg-card/80 font-semibold"
     >
       {en.again}

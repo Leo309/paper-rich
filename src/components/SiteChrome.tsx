@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { en } from "@/copy/en";
-import { isDevData } from "@/lib/data";
 
 export function SiteHeader() {
   return (
@@ -16,9 +15,17 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="space-y-2 text-center text-xs text-muted">
-      {isDevData && <p className="rounded-xl bg-meme px-3 py-2 font-medium text-ink">{en.footer.devData}</p>}
+    <footer className="space-y-3 text-center text-xs leading-relaxed text-muted">
+      <p>{en.footer.sources}</p>
       <p>{en.footer.disclaimer}</p>
+      <nav aria-label="Legal" className="flex justify-center gap-4">
+        <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {en.footer.privacy}
+        </Link>
+        <Link href="/terms" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {en.footer.terms}
+        </Link>
+      </nav>
     </footer>
   );
 }

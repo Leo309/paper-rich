@@ -71,6 +71,8 @@ export const en = {
     worth: "What it's worth now",
     worthSold: "What you sold it for",
     amountHint: "Shorthand works: 400k, 1.2m",
+    // Indexes publish on different lags; "today" means the latest month all of them cover.
+    dataThrough: (month: string) => `"Today" uses data through ${month}`,
     // The optional costs section, worded for each kind of asset (same math underneath).
     extras: {
       house: "Add mortgage, fees, upkeep and rent (optional)",
@@ -223,7 +225,10 @@ export const en = {
   },
   again: "Try another investment",
   footer: {
-    disclaimer: "For education and fun. Not financial advice.",
-    devData: "Development preview: these charts use made-up sample data until the real data lands.",
+    disclaimer: "For education and fun. Not financial advice. Past returns don't predict future ones.",
+    sources:
+      "Data: BLS, Federal Reserve, Robert Shiller, S&P CoreLogic Case-Shiller, World Bank, Statistics Canada, Bank of Canada, BIS, BlackRock iShares.",
+    privacy: "Privacy",
+    terms: "Terms",
   },
 };
