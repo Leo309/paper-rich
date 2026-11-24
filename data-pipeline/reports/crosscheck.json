@@ -1,0 +1,2234 @@
+{
+  "builtAt": "2026-11-23T05:43:04Z",
+  "checks": [
+    {
+      "series": "us/cpi",
+      "name": "2025-10 interpolated (not published)",
+      "passed": true,
+      "detail": "BLS never published October 2025 CPI: data collection stopped during the Oct 1 - Nov 12, 2025 federal government shutdown; estimate 324.461 = geometric mean of 2025-09 and 2025-11"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "reproduces Shiller's own real total return column",
+      "passed": true,
+      "detail": "max monthly relative difference 6.66e-16 (tolerance 1e-6)"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "annualised 1928-2025 vs Damodaran",
+      "passed": true,
+      "detail": "ours 10.18% vs Damodaran 10.02% (tolerance \u00b10.25pp)"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "annualised 1957-2025 vs Damodaran",
+      "passed": true,
+      "detail": "ours 10.60% vs Damodaran 10.59% (tolerance \u00b10.15pp)"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "annualised 1976-2025 vs Damodaran",
+      "passed": true,
+      "detail": "ours 11.99% vs Damodaran 11.92% (tolerance \u00b10.25pp)"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "annualised 2016-2025 vs Damodaran",
+      "passed": true,
+      "detail": "ours 14.72% vs Damodaran 14.68% (tolerance \u00b10.60pp)"
+    },
+    {
+      "series": "us/sp500-tr",
+      "name": "single calendar years vs Damodaran (monthly-average timing noise)",
+      "passed": true,
+      "detail": "98 years, mean abs diff 2.16pp, max abs diff 8.17pp (tolerance: mean < 3pp, max < 12pp)"
+    },
+    {
+      "series": "us/tbill-3m",
+      "name": "calendar years vs Damodaran T-bill returns",
+      "passed": true,
+      "detail": "91 years, mean abs diff 0.18pp, max abs diff 2.23pp (tolerance: mean < 0.6pp, max < 2.5pp; we convert discount yields to investment yields and compound monthly, Damodaran averages the discount rate, so ours runs higher when rates are high)"
+    },
+    {
+      "series": "us/case-shiller",
+      "name": "calendar years vs Damodaran real estate returns (same index)",
+      "passed": true,
+      "detail": "37 years 1988..2024, max abs diff 0.03pp (tolerance 0.1pp for revisions; Damodaran's newest year excluded as preliminary)"
+    },
+    {
+      "series": "us/gold-usd",
+      "name": "calendar years 1975+ vs Damodaran gold returns",
+      "passed": true,
+      "detail": "51 years, mean abs diff 2.93pp (tolerance < 4pp: monthly average vs year-end)"
+    },
+    {
+      "series": "ca/cpi",
+      "name": "monthly changes match OECD copy on FRED (CANCPIALLMINMEI)",
+      "passed": true,
+      "detail": "1334 months 1914-02..2025-03, largest diff 0.0001pp in 2017-10 (tolerance: one 0.1-point rounding step of the StatCan level)"
+    },
+    {
+      "series": "ca/gic-1y",
+      "name": "monthly conversion reproduces discontinued BoC monthly series V122524",
+      "passed": true,
+      "detail": "467/467 months identical (1980-11..2019-09)"
+    },
+    {
+      "series": "ca/tsx-tr",
+      "name": "StatCan close+yield method matches the official TR index on the overlap",
+      "passed": true,
+      "detail": "14 overlap years 2002..2015, max abs diff 0.13pp (tolerance 0.25pp)"
+    },
+    {
+      "series": "ca/house",
+      "name": "BIS original equals FRED mirror QCAN628BIS",
+      "passed": true,
+      "detail": "226 quarters compared, max abs diff 0.0000 index points (tolerance 0.001)"
+    },
+    {
+      "series": "fx/cad-per-usd",
+      "name": "FRED (Fed noon NY rates) vs Bank of Canada monthly average FXMUSDCAD",
+      "passed": true,
+      "detail": "118 months 2017-01..2026-10, max relative diff 0.150% (tolerance 0.4%)"
+    },
+    {
+      "series": "fx/cad-per-usd",
+      "name": "annual means vs Bank of Canada annual averages (FXAUSDCAD)",
+      "passed": true,
+      "detail": "9 years 2017..2025, max abs diff 0.0007 CAD (tolerance 0.002)"
+    }
+  ],
+  "series": {
+    "us/cpi": {
+      "start": "1913-01",
+      "end": "2026-10",
+      "count": 1366,
+      "source": "U.S. Bureau of Labor Statistics via FRED (series CPIAUCNS)",
+      "retrievedAt": "2026-11-23T05:43:05Z"
+    },
+    "us/sp500-tr": {
+      "start": "1871-01",
+      "end": "2026-10",
+      "count": 1870,
+      "source": "Robert J. Shiller, 'Irrational Exuberance' online data (ie_data.xls, shillerdata.com)",
+      "retrievedAt": "2026-11-23T05:43:05Z"
+    },
+    "us/tbill-3m": {
+      "start": "1934-01",
+      "end": "2026-10",
+      "count": 1114,
+      "source": "Board of Governors of the Federal Reserve System (H.15) via FRED (series TB3MS)",
+      "retrievedAt": "2026-11-23T05:43:05Z"
+    },
+    "us/case-shiller": {
+      "start": "1987-01",
+      "end": "2026-08",
+      "count": 476,
+      "source": "S&P Dow Jones Indices LLC via FRED (series CSUSHPINSA)",
+      "retrievedAt": "2026-11-23T05:43:05Z"
+    },
+    "us/gold-usd": {
+      "start": "1960-01",
+      "end": "2026-10",
+      "count": 802,
+      "source": "World Bank Commodity Price Data (The Pink Sheet), Updated on November 03, 2026",
+      "retrievedAt": "2026-11-23T05:43:05Z"
+    },
+    "ca/cpi": {
+      "start": "1914-01",
+      "end": "2026-10",
+      "count": 1354,
+      "source": "Statistics Canada, Table 18-10-0004-01 (vector v41690973)",
+      "retrievedAt": "2026-11-23T05:43:06Z"
+    },
+    "ca/gic-1y": {
+      "start": "1980-11",
+      "end": "2026-10",
+      "count": 552,
+      "source": "Bank of Canada, Valet API series V80691339 (Guaranteed investment certificates, 1-year)",
+      "retrievedAt": "2026-11-23T05:43:06Z"
+    },
+    "ca/tsx-tr": {
+      "start": "1956-01",
+      "end": "2026-10",
+      "count": 850,
+      "source": "2001-02 onward: S&P/TSX Capped Composite Index (total return) levels published in BlackRock Canada's iShares XIC fund data workbook; before that: reconstructed from Statistics Canada Table 10-10-0125-01 (v122620 close, v122628 dividend yield)",
+      "retrievedAt": "2026-11-23T05:43:08Z"
+    },
+    "ca/house": {
+      "start": "1970-01",
+      "end": "2026-04",
+      "count": 226,
+      "source": "Bank for International Settlements, Residential property prices (WS_SPP, Q.CA.N.628)",
+      "retrievedAt": "2026-11-23T05:43:11Z"
+    },
+    "fx/cad-per-usd": {
+      "start": "1971-01",
+      "end": "2026-10",
+      "count": 670,
+      "source": "Board of Governors of the Federal Reserve System (H.10) via FRED (series EXCAUS)",
+      "retrievedAt": "2026-11-23T05:43:11Z"
+    }
+  },
+  "rawFiles": {
+    "bis_WS_SPP_Q.CA.N.628.csv": {
+      "bytes": 12123,
+      "retrievedAt": "2026-11-23T05:43:11Z",
+      "sha256": "8b73387ef570632e37e7b9dfc104ae670e7be58e85d7a89fbf5422f15ded13ee",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CA.N.628?format=csv"
+    },
+    "boc_FXAUSDCAD.json": {
+      "bytes": 1675,
+      "retrievedAt": "2026-11-23T05:43:11Z",
+      "sha256": "65f93b6bfcdd266e082e38b35445e88a1b6ba7ac4af4ff2c84bb018dd7907f5e",
+      "url": "https://www.bankofcanada.ca/valet/observations/FXAUSDCAD/json"
+    },
+    "boc_FXMUSDCAD.json": {
+      "bytes": 15085,
+      "retrievedAt": "2026-11-23T05:43:11Z",
+      "sha256": "3096be48d260a3893430e64afc7f8e33377ab00a5eca9b60fd02d31df68de9e2",
+      "url": "https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json"
+    },
+    "boc_V122524.json": {
+      "bytes": 56261,
+      "retrievedAt": "2026-11-23T05:43:06Z",
+      "sha256": "021a52814559d0fea818f76844b7c2eb801a7a6333f8f180645d29e5a8c3f215",
+      "url": "https://www.bankofcanada.ca/valet/observations/V122524/json"
+    },
+    "boc_V80691339.json": {
+      "bytes": 291407,
+      "retrievedAt": "2026-11-23T05:43:06Z",
+      "sha256": "ea84ec60e9aeefc329992d4cc02648d7206bc9a2dfe43aef690efed35b4954e5",
+      "url": "https://www.bankofcanada.ca/valet/observations/V80691339/json"
+    },
+    "damodaran_histretSP.xls": {
+      "bytes": 527872,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "28b8110916a15a4dcc11c87c6422510704608ddedcdfa67a1298abdc22e49c69",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls"
+    },
+    "fred_CANCPIALLMINMEI.csv": {
+      "bytes": 41096,
+      "retrievedAt": "2026-11-23T05:43:06Z",
+      "sha256": "e1b335f40b26951c317d71c5cdcbf4d45b3fd25dca96504d3b5e1c6f489440af",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI"
+    },
+    "fred_CPIAUCNS.csv": {
+      "bytes": 25112,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "0e1fc35d62c4b76698418b4e6a8f259ca23407a52bf3f5971597afe0388cadfc",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS"
+    },
+    "fred_CSUSHPINSA.csv": {
+      "bytes": 8916,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "c7ae914665e244fcab38f3fe511e763178d5b505a040d7cab5fda108bf5169da",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA"
+    },
+    "fred_EXCAUS.csv": {
+      "bytes": 12084,
+      "retrievedAt": "2026-11-23T05:43:11Z",
+      "sha256": "3dc1aa3ea4633400352c3621d0fbc0219895d2b100ab286d3a8ff4dc3621b899",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXCAUS"
+    },
+    "fred_QCAN628BIS.csv": {
+      "bytes": 4371,
+      "retrievedAt": "2026-11-23T05:43:11Z",
+      "sha256": "1ad4531ade34ca417a7c3a0a8ffb8007a7c8fa876441eda639e4e73f5532397f",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAN628BIS"
+    },
+    "fred_TB3MS.csv": {
+      "bytes": 17881,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "33fae406051a658c316580f8e8b5e461157e6663bc03b35648cc7cd3e89ee26b",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS"
+    },
+    "ishares_XIC_fund.xml": {
+      "bytes": 2615106,
+      "retrievedAt": "2026-11-23T05:43:08Z",
+      "sha256": "1314bfeee4fdc678deec941bb9cfc3b6d3a3eaab7b95e12fb1d689a70fa32ed1",
+      "url": "https://www.blackrock.com/ca/investors/en/products/239837/ishares-sptsx-capped-composite-index-etf/1515395013957.ajax?fileType=xls&fileName=iShares-Core-SPTSX-Capped-Composite-Index-ETF_fund&dataType=fund"
+    },
+    "shiller_ie_data.xls": {
+      "bytes": 1666048,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "89c5c210ae1ddd9b22bd2ad1d732ace653675060babf29891d7bd54526f506d7",
+      "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406"
+    },
+    "shiller_page.html": {
+      "bytes": 121652,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "efcadd329fefdeb336f8edbca69989fafdf6ce4a0ebfbae64022e82e558189b4",
+      "url": "https://shillerdata.com/"
+    },
+    "statcan_v122620.json": {
+      "bytes": 187867,
+      "retrievedAt": "2026-11-23T05:43:09Z",
+      "sha256": "be4dc8b7d639702e396cdbf9d4804d047edbbb603f35acedef6c8a3b4e03c10c",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"122620\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
+    },
+    "statcan_v122620_info.json": {
+      "bytes": 401,
+      "retrievedAt": "2026-11-23T05:43:08Z",
+      "sha256": "c9af65e733665c3aabca277cf978e498548cf5bc88c1c7cbe773b116db7577cc",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
+    },
+    "statcan_v122628.json": {
+      "bytes": 166279,
+      "retrievedAt": "2026-11-23T05:43:10Z",
+      "sha256": "2a25b190a7b392e33700b8a825259eebb2d7ad9a526674565ac0fbb069bf4624",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"122628\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
+    },
+    "statcan_v122628_info.json": {
+      "bytes": 456,
+      "retrievedAt": "2026-11-23T05:43:10Z",
+      "sha256": "709ba76eb14050a1a9733b307dbc18dcb68cb1c4f7f9f979af8c7d99247f5fdd",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
+    },
+    "statcan_v41690973.json": {
+      "bytes": 308778,
+      "retrievedAt": "2026-11-23T05:43:06Z",
+      "sha256": "ed2d0edfe3fcd219a287eaa461c27372dd6b959009f08aeefd20aa4fd8e3fa6c",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"41690973\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
+    },
+    "statcan_v41690973_info.json": {
+      "bytes": 287,
+      "retrievedAt": "2026-11-23T05:43:06Z",
+      "sha256": "46ab8ced94ee6577a77dd338a312da5800db75c8841399c6369ba263eaf11f17",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
+    },
+    "worldbank_CMO-Historical-Data-Monthly.xlsx": {
+      "bytes": 587760,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+    },
+    "worldbank_commodity_markets.html": {
+      "bytes": 56230,
+      "retrievedAt": "2026-11-23T05:43:05Z",
+      "sha256": "bfd6dbac15b86a15665ff709c13d3238152862ae0ef449fbb0d79df5c7c0c20b",
+      "url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+  },
+  "tables": {
+    "S&P 500 TR: Shiller-based Dec-avg to Dec-avg vs Damodaran year-end (calendar years)": [
+      {
+        "year": 1928,
+        "ours": 0.3812953049888399,
+        "damodaran": 0.43811155152887893,
+        "diff": -0.05681624654003903
+      },
+      {
+        "year": 1929,
+        "ours": -0.04206106247432284,
+        "damodaran": -0.0829794661190966,
+        "diff": 0.040918403644773754
+      },
+      {
+        "year": 1930,
+        "ours": -0.24012919599086158,
+        "damodaran": -0.25123636363636365,
+        "diff": 0.01110716764550207
+      },
+      {
+        "year": 1931,
+        "ours": -0.41775862758062154,
+        "damodaran": -0.4383754889178619,
+        "diff": 0.020616861337240333
+      },
+      {
+        "year": 1932,
+        "ours": -0.11045355729053752,
+        "damodaran": -0.08642364532019696,
+        "diff": -0.02402991197034056
+      },
+      {
+        "year": 1933,
+        "ours": 0.5441716375944972,
+        "damodaran": 0.49982225433526023,
+        "diff": 0.04434938325923693
+      },
+      {
+        "year": 1934,
+        "ours": -0.028001016782678967,
+        "damodaran": -0.011885656970912803,
+        "diff": -0.016115359811766164
+      },
+      {
+        "year": 1935,
+        "ours": 0.47015576323166486,
+        "damodaran": 0.4674042105263158,
+        "diff": 0.0027515527053490474
+      },
+      {
+        "year": 1936,
+        "ours": 0.3575055133991971,
+        "damodaran": 0.3194341027550261,
+        "diff": 0.03807141064417102
+      },
+      {
+        "year": 1937,
+        "ours": -0.3192989320907811,
+        "damodaran": -0.3533672875436554,
+        "diff": 0.03406835545287429
+      },
+      {
+        "year": 1938,
+        "ours": 0.2248425869304611,
+        "damodaran": 0.29282654028436017,
+        "diff": -0.06798395335389906
+      },
+      {
+        "year": 1939,
+        "ours": 0.02010271264529684,
+        "damodaran": -0.010975646879756443,
+        "diff": 0.031078359525053282
+      },
+      {
+        "year": 1940,
+        "ours": -0.09664887419856583,
+        "damodaran": -0.10672873194221515,
+        "diff": 0.01007985774364932
+      },
+      {
+        "year": 1941,
+        "ours": -0.1074229691409957,
+        "damodaran": -0.1277145557655955,
+        "diff": 0.020291586624599817
+      },
+      {
+        "year": 1942,
+        "ours": 0.17159749804925784,
+        "damodaran": 0.19173762945914843,
+        "diff": -0.0201401314098906
+      },
+      {
+        "year": 1943,
+        "ours": 0.2700295947160798,
+        "damodaran": 0.25061310133060394,
+        "diff": 0.019416493385475853
+      },
+      {
+        "year": 1944,
+        "ours": 0.2001828951684239,
+        "damodaran": 0.1903067694944301,
+        "diff": 0.009876125673993819
+      },
+      {
+        "year": 1945,
+        "ours": 0.38139670690595273,
+        "damodaran": 0.358210843373494,
+        "diff": 0.023185863532458717
+      },
+      {
+        "year": 1946,
+        "ours": -0.09086036237649198,
+        "damodaran": -0.08429147465437781,
+        "diff": -0.0065688877221141695
+      },
+      {
+        "year": 1947,
+        "ours": 0.04482210976988554,
+        "damodaran": 0.052,
+        "diff": -0.0071778902301144545
+      },
+      {
+        "year": 1948,
+        "ours": 0.0687134378719354,
+        "damodaran": 0.057045751633986834,
+        "diff": 0.011667686237948567
+      },
+      {
+        "year": 1949,
+        "ours": 0.16467677073390274,
+        "damodaran": 0.18303223684210526,
+        "diff": -0.018355466108202517
+      },
+      {
+        "year": 1950,
+        "ours": 0.27872200826890947,
+        "damodaran": 0.30805539011316263,
+        "diff": -0.02933338184425316
+      },
+      {
+        "year": 1951,
+        "ours": 0.26797816319840884,
+        "damodaran": 0.2367846304454234,
+        "diff": 0.031193532752985448
+      },
+      {
+        "year": 1952,
+        "ours": 0.1792155782821896,
+        "damodaran": 0.18150988641144306,
+        "diff": -0.002294308129253464
+      },
+      {
+        "year": 1953,
+        "ours": 0.009886772166765256,
+        "damodaran": -0.012082047421904465,
+        "diff": 0.02196881958866972
+      },
+      {
+        "year": 1954,
+        "ours": 0.4805558266365024,
+        "damodaran": 0.525633212414349,
+        "diff": -0.04507738577784659
+      },
+      {
+        "year": 1955,
+        "ours": 0.3495317879418114,
+        "damodaran": 0.3259733185102835,
+        "diff": 0.023558469431527895
+      },
+      {
+        "year": 1956,
+        "ours": 0.06312078059632786,
+        "damodaran": 0.07439511873350935,
+        "diff": -0.011274338137181483
+      },
+      {
+        "year": 1957,
+        "ours": -0.09658892015027953,
+        "damodaran": -0.1045736018855796,
+        "diff": 0.007984681735300064
+      },
+      {
+        "year": 1958,
+        "ours": 0.37779324081714316,
+        "damodaran": 0.43719954988747184,
+        "diff": -0.05940630907032868
+      },
+      {
+        "year": 1959,
+        "ours": 0.13915393154712397,
+        "damodaran": 0.12056457163557326,
+        "diff": 0.01858935991155071
+      },
+      {
+        "year": 1960,
+        "ours": -0.004348918908978372,
+        "damodaran": 0.00336535314743695,
+        "diff": -0.0077142720564153215
+      },
+      {
+        "year": 1961,
+        "ours": 0.3009502392517249,
+        "damodaran": 0.2663771295818275,
+        "diff": 0.034573109669897406
+      },
+      {
+        "year": 1962,
+        "ours": -0.0972091434961947,
+        "damodaran": -0.08811460517120888,
+        "diff": -0.009094538324985815
+      },
+      {
+        "year": 1963,
+        "ours": 0.22189218666955268,
+        "damodaran": 0.22611927099841514,
+        "diff": -0.004227084328862457
+      },
+      {
+        "year": 1964,
+        "ours": 0.1657651545642167,
+        "damodaran": 0.16415455878432425,
+        "diff": 0.0016105957798924486
+      },
+      {
+        "year": 1965,
+        "ours": 0.12542336261429843,
+        "damodaran": 0.12399242477876114,
+        "diff": 0.0014309378355372854
+      },
+      {
+        "year": 1966,
+        "ours": -0.0833384893125294,
+        "damodaran": -0.0997095423563779,
+        "diff": 0.01637105304384849
+      },
+      {
+        "year": 1967,
+        "ours": 0.20939603295899367,
+        "damodaran": 0.23802966513133328,
+        "diff": -0.028633632172339607
+      },
+      {
+        "year": 1968,
+        "ours": 0.15201453994606529,
+        "damodaran": 0.10814862651601535,
+        "diff": 0.04386591343004993
+      },
+      {
+        "year": 1969,
+        "ours": -0.11670507993815304,
+        "damodaran": -0.08241371076449064,
+        "diff": -0.034291369173662406
+      },
+      {
+        "year": 1970,
+        "ours": 0.0268723079383959,
+        "damodaran": 0.03561144905496419,
+        "diff": -0.008739141116568289
+      },
+      {
+        "year": 1971,
+        "ours": 0.13653047574296373,
+        "damodaran": 0.14221150298426474,
+        "diff": -0.005681027241301012
+      },
+      {
+        "year": 1972,
+        "ours": 0.21878133629655516,
+        "damodaran": 0.18755362915074925,
+        "diff": 0.031227707145805916
+      },
+      {
+        "year": 1973,
+        "ours": -0.16858418201885683,
+        "damodaran": -0.14308047437526472,
+        "diff": -0.02550370764359211
+      },
+      {
+        "year": 1974,
+        "ours": -0.2609544236254553,
+        "damodaran": -0.2590178575089697,
+        "diff": -0.0019365661164855719
+      },
+      {
+        "year": 1975,
+        "ours": 0.38042799091937063,
+        "damodaran": 0.36995137106184356,
+        "diff": 0.01047661985752707
+      },
+      {
+        "year": 1976,
+        "ours": 0.22519213217310696,
+        "damodaran": 0.23830999002106662,
+        "diff": -0.013117857847959657
+      },
+      {
+        "year": 1977,
+        "ours": -0.06305244416709954,
+        "damodaran": -0.06979704075935232,
+        "diff": 0.00674459659225278
+      },
+      {
+        "year": 1978,
+        "ours": 0.07820935072149515,
+        "damodaran": 0.0650928391167193,
+        "diff": 0.013116511604775852
+      },
+      {
+        "year": 1979,
+        "ours": 0.18159969683516364,
+        "damodaran": 0.18519490167516386,
+        "diff": -0.0035952048400002268
+      },
+      {
+        "year": 1980,
+        "ours": 0.3022895211596057,
+        "damodaran": 0.3173524550676301,
+        "diff": -0.015062933908024378
+      },
+      {
+        "year": 1981,
+        "ours": -0.024992234436277516,
+        "damodaran": -0.04702390247495576,
+        "diff": 0.022031668038678245
+      },
+      {
+        "year": 1982,
+        "ours": 0.1920459152095031,
+        "damodaran": 0.20419055079559353,
+        "diff": -0.012144635586090441
+      },
+      {
+        "year": 1983,
+        "ours": 0.23170662118134122,
+        "damodaran": 0.22337155858930619,
+        "diff": 0.008335062592035036
+      },
+      {
+        "year": 1984,
+        "ours": 0.04721854661252389,
+        "damodaran": 0.0614614199963621,
+        "diff": -0.014242873383838207
+      },
+      {
+        "year": 1985,
+        "ours": 0.31357704322227886,
+        "damodaran": 0.3123514948576895,
+        "diff": 0.0012255483645893794
+      },
+      {
+        "year": 1986,
+        "ours": 0.24119235832244623,
+        "damodaran": 0.18494578758046187,
+        "diff": 0.05624657074198436
+      },
+      {
+        "year": 1987,
+        "ours": -0.001050465923245314,
+        "damodaran": 0.05812721641821871,
+        "diff": -0.059177682341464026
+      },
+      {
+        "year": 1988,
+        "ours": 0.18795832689502712,
+        "damodaran": 0.16537192812044688,
+        "diff": 0.02258639877458024
+      },
+      {
+        "year": 1989,
+        "ours": 0.30210802434205175,
+        "damodaran": 0.31475183638196724,
+        "diff": -0.012643812039915492
+      },
+      {
+        "year": 1990,
+        "ours": -0.023500245564229694,
+        "damodaran": -0.03064451612903212,
+        "diff": 0.007144270564802425
+      },
+      {
+        "year": 1991,
+        "ours": 0.2206944744627417,
+        "damodaran": 0.3023484313487976,
+        "diff": -0.08165395688605587
+      },
+      {
+        "year": 1992,
+        "ours": 0.15505602121062978,
+        "damodaran": 0.07493727972380064,
+        "diff": 0.08011874148682914
+      },
+      {
+        "year": 1993,
+        "ours": 0.09960391171568439,
+        "damodaran": 0.0996705147919488,
+        "diff": -6.660307626440987e-05
+      },
+      {
+        "year": 1994,
+        "ours": 0.00456819322446278,
+        "damodaran": 0.013259206774573897,
+        "diff": -0.008691013550111117
+      },
+      {
+        "year": 1995,
+        "ours": 0.38419772197444413,
+        "damodaran": 0.3719519890260631,
+        "diff": 0.01224573294838105
+      },
+      {
+        "year": 1996,
+        "ours": 0.23562919975963958,
+        "damodaran": 0.2268096601886579,
+        "diff": 0.008819539570981694
+      },
+      {
+        "year": 1997,
+        "ours": 0.3177150029833682,
+        "damodaran": 0.33103653103653097,
+        "diff": -0.013321528053162779
+      },
+      {
+        "year": 1998,
+        "ours": 0.2549245963109217,
+        "damodaran": 0.28337953278443584,
+        "diff": -0.02845493647351416
+      },
+      {
+        "year": 1999,
+        "ours": 0.2155798719452966,
+        "damodaran": 0.20885350992084475,
+        "diff": 0.006726362024451843
+      },
+      {
+        "year": 2000,
+        "ours": -0.05754530730020457,
+        "damodaran": -0.09031818955249278,
+        "diff": 0.03277288225228821
+      },
+      {
+        "year": 2001,
+        "ours": -0.1282068327371617,
+        "damodaran": -0.11849759142000185,
+        "diff": -0.009709241317159861
+      },
+      {
+        "year": 2002,
+        "ours": -0.20186080980093402,
+        "damodaran": -0.219660479579127,
+        "diff": 0.017799669778192972
+      },
+      {
+        "year": 2003,
+        "ours": 0.22263035818217825,
+        "damodaran": 0.2835580005001023,
+        "diff": -0.06092764231792408
+      },
+      {
+        "year": 2004,
+        "ours": 0.12816034620628458,
+        "damodaran": 0.10742775944096193,
+        "diff": 0.02073258676532265
+      },
+      {
+        "year": 2005,
+        "ours": 0.07085511936281352,
+        "damodaran": 0.048344775232688535,
+        "diff": 0.02251034413012499
+      },
+      {
+        "year": 2006,
+        "ours": 0.14266539628540853,
+        "damodaran": 0.15612557979315703,
+        "diff": -0.013460183507748497
+      },
+      {
+        "year": 2007,
+        "ours": 0.06313479744736727,
+        "damodaran": 0.054847352464217694,
+        "diff": 0.00828744498314958
+      },
+      {
+        "year": 2008,
+        "ours": -0.39232806986334334,
+        "damodaran": -0.3655234411179819,
+        "diff": -0.026804628745361436
+      },
+      {
+        "year": 2009,
+        "ours": 0.3003007486401992,
+        "damodaran": 0.2593523387766398,
+        "diff": 0.040948409863559354
+      },
+      {
+        "year": 2010,
+        "ours": 0.14016132293607542,
+        "damodaran": 0.14821092278719414,
+        "diff": -0.008049599851118722
+      },
+      {
+        "year": 2011,
+        "ours": 0.021045256087038,
+        "damodaran": 0.0209837473362805,
+        "diff": 6.150875075749962e-05
+      },
+      {
+        "year": 2012,
+        "ours": 0.16799077615573,
+        "damodaran": 0.15890585241730293,
+        "diff": 0.009084923738427064
+      },
+      {
+        "year": 2013,
+        "ours": 0.2971480385691472,
+        "damodaran": 0.32145085858125483,
+        "diff": -0.02430282001210765
+      },
+      {
+        "year": 2014,
+        "ours": 0.15863400121076876,
+        "damodaran": 0.13524421649462237,
+        "diff": 0.02338978471614639
+      },
+      {
+        "year": 2015,
+        "ours": 0.020379230337262966,
+        "damodaran": 0.013788916411676138,
+        "diff": 0.006590313925586828
+      },
+      {
+        "year": 2016,
+        "ours": 0.11731441807475518,
+        "damodaran": 0.11773080874798171,
+        "diff": -0.00041639067322653267
+      },
+      {
+        "year": 2017,
+        "ours": 0.20912104851745617,
+        "damodaran": 0.2160548143449928,
+        "diff": -0.006933765827536631
+      },
+      {
+        "year": 2018,
+        "ours": -0.01820958928274896,
+        "damodaran": -0.04226869289088544,
+        "diff": 0.024059103608136477
+      },
+      {
+        "year": 2019,
+        "ours": 0.26152904889797135,
+        "damodaran": 0.31211679996808755,
+        "diff": -0.050587751070116205
+      },
+      {
+        "year": 2020,
+        "ours": 0.18498732394424056,
+        "damodaran": 0.18023201827422478,
+        "diff": 0.00475530567001578
+      },
+      {
+        "year": 2021,
+        "ours": 0.2826065741300492,
+        "damodaran": 0.2846885175196416,
+        "diff": -0.002081943389592389
+      },
+      {
+        "year": 2022,
+        "ours": -0.14985094257894627,
+        "damodaran": -0.18037505927178585,
+        "diff": 0.03052411669283958
+      },
+      {
+        "year": 2023,
+        "ours": 0.21692225080139305,
+        "damodaran": 0.26060684985024096,
+        "diff": -0.043684599048847916
+      },
+      {
+        "year": 2024,
+        "ours": 0.3002650359822432,
+        "damodaran": 0.24878611262526726,
+        "diff": 0.05147892335697593
+      },
+      {
+        "year": 2025,
+        "ours": 0.15442482956299752,
+        "damodaran": 0.17723658237597398,
+        "diff": -0.022811752812976455
+      }
+    ],
+    "Shiller CPI column vs FRED CPIAUCNS (informational)": [
+      {
+        "month": "2025-10",
+        "shiller": 325.21200000000005,
+        "fred": 324.4608229047076
+      },
+      {
+        "month": "2026-09",
+        "shiller": 337.511,
+        "fred": 336.94
+      },
+      {
+        "month": "2026-10",
+        "shiller": 338.77650000000006,
+        "fred": 337.511
+      }
+    ],
+    "3-month T-bill: our index (Dec to Dec) vs Damodaran annual T-bill return": [
+      {
+        "year": 1935,
+        "ours": 0.0017680809153257648,
+        "damodaran": 0.001675,
+        "diff": 9.308091532576478e-05
+      },
+      {
+        "year": 1936,
+        "ours": 0.0017765572680314978,
+        "damodaran": 0.001725,
+        "diff": 5.1557268031497856e-05
+      },
+      {
+        "year": 1937,
+        "ours": 0.002811044711685584,
+        "damodaran": 0.002758333333333333,
+        "diff": 5.2711378352250995e-05
+      },
+      {
+        "year": 1938,
+        "ours": 0.0007270037106523741,
+        "damodaran": 0.00065,
+        "diff": 7.700371065237415e-05
+      },
+      {
+        "year": 1939,
+        "ours": 0.0004564163972191615,
+        "damodaran": 0.0004583333333333333,
+        "diff": -1.916936114171829e-06
+      },
+      {
+        "year": 1940,
+        "ours": 0.00038032315747349443,
+        "damodaran": 0.00035833333333333333,
+        "diff": 2.19898241401611e-05
+      },
+      {
+        "year": 1941,
+        "ours": 0.001048552708326822,
+        "damodaran": 0.0012916666666666669,
+        "diff": -0.00024311395833984486
+      },
+      {
+        "year": 1942,
+        "ours": 0.003438724067168497,
+        "damodaran": 0.003425,
+        "diff": 1.3724067168497008e-05
+      },
+      {
+        "year": 1943,
+        "ours": 0.0038633059922503765,
+        "damodaran": 0.0038,
+        "diff": 6.330599225037653e-05
+      },
+      {
+        "year": 1944,
+        "ours": 0.0038633059922503765,
+        "damodaran": 0.0038,
+        "diff": 6.330599225037653e-05
+      },
+      {
+        "year": 1945,
+        "ours": 0.0038633059922503765,
+        "damodaran": 0.0038,
+        "diff": 6.330599225037653e-05
+      },
+      {
+        "year": 1946,
+        "ours": 0.0038633059922503765,
+        "damodaran": 0.0038,
+        "diff": 6.330599225037653e-05
+      },
+      {
+        "year": 1947,
+        "ours": 0.0056335080839180485,
+        "damodaran": 0.006008333333333333,
+        "diff": -0.00037482524941528494
+      },
+      {
+        "year": 1948,
+        "ours": 0.010495056099967481,
+        "damodaran": 0.01045,
+        "diff": 4.5056099967482124e-05
+      },
+      {
+        "year": 1949,
+        "ours": 0.011447497727434808,
+        "damodaran": 0.01115,
+        "diff": 0.00029749772743480757
+      },
+      {
+        "year": 1950,
+        "ours": 0.012100441137651075,
+        "damodaran": 0.012033333333333333,
+        "diff": 6.710780431774116e-05
+      },
+      {
+        "year": 1951,
+        "ours": 0.015218331643559457,
+        "damodaran": 0.015175000000000001,
+        "diff": 4.3331643559456345e-05
+      },
+      {
+        "year": 1952,
+        "ours": 0.01737081092566739,
+        "damodaran": 0.017225,
+        "diff": 0.00014581092566738965
+      },
+      {
+        "year": 1953,
+        "ours": 0.019860979812530877,
+        "damodaran": 0.018908333333333333,
+        "diff": 0.0009526464791975442
+      },
+      {
+        "year": 1954,
+        "ours": 0.009964747196829604,
+        "damodaran": 0.0093752,
+        "diff": 0.000589547196829604
+      },
+      {
+        "year": 1955,
+        "ours": 0.016508664864368416,
+        "damodaran": 0.017243426294820716,
+        "diff": -0.0007347614304522992
+      },
+      {
+        "year": 1956,
+        "ours": 0.02656361092581827,
+        "damodaran": 0.026213888888888887,
+        "diff": 0.0003497220369293834
+      },
+      {
+        "year": 1957,
+        "ours": 0.03362053038525614,
+        "damodaran": 0.03224566929133858,
+        "diff": 0.0013748610939175593
+      },
+      {
+        "year": 1958,
+        "ours": 0.01843192829908258,
+        "damodaran": 0.017665461847389558,
+        "diff": 0.0007664664516930202
+      },
+      {
+        "year": 1959,
+        "ours": 0.03366142860639054,
+        "damodaran": 0.0338601593625498,
+        "diff": -0.00019873075615926133
+      },
+      {
+        "year": 1960,
+        "ours": 0.031838991520418025,
+        "damodaran": 0.028729718875502006,
+        "diff": 0.0031092726449160196
+      },
+      {
+        "year": 1961,
+        "ours": 0.023971812052379082,
+        "damodaran": 0.023524899598393576,
+        "diff": 0.00044691245398550614
+      },
+      {
+        "year": 1962,
+        "ours": 0.028450189570755846,
+        "damodaran": 0.027723694779116466,
+        "diff": 0.0007264947916393802
+      },
+      {
+        "year": 1963,
+        "ours": 0.032197110830212816,
+        "damodaran": 0.03156024096385542,
+        "diff": 0.0006368698663573938
+      },
+      {
+        "year": 1964,
+        "ours": 0.03660963446243093,
+        "damodaran": 0.035457370517928286,
+        "diff": 0.0011522639445026434
+      },
+      {
+        "year": 1965,
+        "ours": 0.040719355026061166,
+        "damodaran": 0.03949076305220883,
+        "diff": 0.0012285919738523332
+      },
+      {
+        "year": 1966,
+        "ours": 0.050548738832635776,
+        "damodaran": 0.048557199999999995,
+        "diff": 0.001991538832635781
+      },
+      {
+        "year": 1967,
+        "ours": 0.045044925451670714,
+        "damodaran": 0.04293453815261044,
+        "diff": 0.002110387299060275
+      },
+      {
+        "year": 1968,
+        "ours": 0.05536394319348914,
+        "damodaran": 0.053376,
+        "diff": 0.0019879431934891403
+      },
+      {
+        "year": 1969,
+        "ours": 0.06923569103175709,
+        "damodaran": 0.06668467741935484,
+        "diff": 0.0025510136124022448
+      },
+      {
+        "year": 1970,
+        "ours": 0.070645610316445,
+        "damodaran": 0.06391,
+        "diff": 0.006735610316445012
+      },
+      {
+        "year": 1971,
+        "ours": 0.04610944286357066,
+        "damodaran": 0.0433425702811245,
+        "diff": 0.0027668725824461574
+      },
+      {
+        "year": 1972,
+        "ours": 0.04158335191271756,
+        "damodaran": 0.0406184,
+        "diff": 0.0009649519127175599
+      },
+      {
+        "year": 1973,
+        "ours": 0.07285515459642289,
+        "damodaran": 0.07035443548387096,
+        "diff": 0.0025007191125519246
+      },
+      {
+        "year": 1974,
+        "ours": 0.08435531052716727,
+        "damodaran": 0.07845783132530121,
+        "diff": 0.005897479201866063
+      },
+      {
+        "year": 1975,
+        "ours": 0.06264454625679527,
+        "damodaran": 0.05786385542168675,
+        "diff": 0.004780690835108528
+      },
+      {
+        "year": 1976,
+        "ours": 0.053278912126876854,
+        "damodaran": 0.049766000000000005,
+        "diff": 0.0035129121268768493
+      },
+      {
+        "year": 1977,
+        "ours": 0.053950298428928845,
+        "damodaran": 0.05260963855421687,
+        "diff": 0.0013406598747119775
+      },
+      {
+        "year": 1978,
+        "ours": 0.07400521587760278,
+        "damodaran": 0.07178306451612904,
+        "diff": 0.0022221513614737454
+      },
+      {
+        "year": 1979,
+        "ours": 0.10706420561677144,
+        "damodaran": 0.10054274193548388,
+        "diff": 0.006521463681287559
+      },
+      {
+        "year": 1980,
+        "ours": 0.12284376684142817,
+        "damodaran": 0.1139188,
+        "diff": 0.00892496684142817
+      },
+      {
+        "year": 1981,
+        "ours": 0.16268858895178417,
+        "damodaran": 0.14036184738955823,
+        "diff": 0.022326741562225944
+      },
+      {
+        "year": 1982,
+        "ours": 0.11934909171891728,
+        "damodaran": 0.1109,
+        "diff": 0.008449091718917279
+      },
+      {
+        "year": 1983,
+        "ours": 0.09198000390208749,
+        "damodaran": 0.0895,
+        "diff": 0.0024800039020874964
+      },
+      {
+        "year": 1984,
+        "ours": 0.10446142820299009,
+        "damodaran": 0.0992,
+        "diff": 0.0052614282029900955
+      },
+      {
+        "year": 1985,
+        "ours": 0.08100061221063015,
+        "damodaran": 0.07719999999999999,
+        "diff": 0.003800612210630161
+      },
+      {
+        "year": 1986,
+        "ours": 0.06476899798702518,
+        "damodaran": 0.061500000000000006,
+        "diff": 0.0032689979870251726
+      },
+      {
+        "year": 1987,
+        "ours": 0.06084599846347527,
+        "damodaran": 0.0596,
+        "diff": 0.0012459984634752702
+      },
+      {
+        "year": 1988,
+        "ours": 0.06884278504435026,
+        "damodaran": 0.0689,
+        "diff": -5.7214955649739774e-05
+      },
+      {
+        "year": 1989,
+        "ours": 0.08769478940272912,
+        "damodaran": 0.0839,
+        "diff": 0.0037947894027291207
+      },
+      {
+        "year": 1990,
+        "ours": 0.08109007052963757,
+        "damodaran": 0.0775,
+        "diff": 0.0035900705296375707
+      },
+      {
+        "year": 1991,
+        "ours": 0.05911742098940409,
+        "damodaran": 0.0554,
+        "diff": 0.0037174209894040924
+      },
+      {
+        "year": 1992,
+        "ours": 0.03642677437476993,
+        "damodaran": 0.0351,
+        "diff": 0.0013267743747699332
+      },
+      {
+        "year": 1993,
+        "ours": 0.031198197533246486,
+        "damodaran": 0.030699999999999998,
+        "diff": 0.0004981975332464875
+      },
+      {
+        "year": 1994,
+        "ours": 0.04213573968203477,
+        "damodaran": 0.0437,
+        "diff": -0.0015642603179652353
+      },
+      {
+        "year": 1995,
+        "ours": 0.05835093605307895,
+        "damodaran": 0.056600000000000004,
+        "diff": 0.0017509360530789456
+      },
+      {
+        "year": 1996,
+        "ours": 0.05284172246773511,
+        "damodaran": 0.051500000000000004,
+        "diff": 0.0013417224677351042
+      },
+      {
+        "year": 1997,
+        "ours": 0.05300530309333484,
+        "damodaran": 0.052000000000000005,
+        "diff": 0.001005303093334839
+      },
+      {
+        "year": 1998,
+        "ours": 0.05083862317895815,
+        "damodaran": 0.049100000000000005,
+        "diff": 0.0017386231789581486
+      },
+      {
+        "year": 1999,
+        "ours": 0.04790672123018891,
+        "damodaran": 0.0478,
+        "diff": 0.00010672123018890672
+      },
+      {
+        "year": 2000,
+        "ours": 0.06100250410827379,
+        "damodaran": 0.06,
+        "diff": 0.001002504108273794
+      },
+      {
+        "year": 2001,
+        "ours": 0.03886445869790145,
+        "damodaran": 0.0348,
+        "diff": 0.004064458697901452
+      },
+      {
+        "year": 2002,
+        "ours": 0.01686902985894334,
+        "damodaran": 0.016399999999999998,
+        "diff": 0.0004690298589433428
+      },
+      {
+        "year": 2003,
+        "ours": 0.010572435625249454,
+        "damodaran": 0.0103,
+        "diff": 0.00027243562524945433
+      },
+      {
+        "year": 2004,
+        "ours": 0.012937578153190188,
+        "damodaran": 0.013999999999999999,
+        "diff": -0.0010624218468098107
+      },
+      {
+        "year": 2005,
+        "ours": 0.031142159173446426,
+        "damodaran": 0.0322,
+        "diff": -0.001057840826553573
+      },
+      {
+        "year": 2006,
+        "ours": 0.04872983623685401,
+        "damodaran": 0.048499999999999995,
+        "diff": 0.00022983623685401272
+      },
+      {
+        "year": 2007,
+        "ours": 0.04722654532511261,
+        "damodaran": 0.044800000000000006,
+        "diff": 0.0024265453251126057
+      },
+      {
+        "year": 2008,
+        "ours": 0.016552621741021234,
+        "damodaran": 0.013999999999999999,
+        "diff": 0.0025526217410212354
+      },
+      {
+        "year": 2009,
+        "ours": 0.0015056466124780954,
+        "damodaran": 0.0015,
+        "diff": 5.646612478095361e-06
+      },
+      {
+        "year": 2010,
+        "ours": 0.0013108501259606609,
+        "damodaran": 0.0014000000000000002,
+        "diff": -8.914987403933934e-05
+      },
+      {
+        "year": 2011,
+        "ours": 0.000642475423818123,
+        "damodaran": 0.0005,
+        "diff": 0.00014247542381812294
+      },
+      {
+        "year": 2012,
+        "ours": 0.000820053345105487,
+        "damodaran": 0.0009,
+        "diff": -7.994665489451298e-05
+      },
+      {
+        "year": 2013,
+        "ours": 0.0005916930717699831,
+        "damodaran": 0.0006,
+        "diff": -8.306928230016855e-06
+      },
+      {
+        "year": 2014,
+        "ours": 0.0003634080457231015,
+        "damodaran": 0.0003,
+        "diff": 6.34080457231015e-05
+      },
+      {
+        "year": 2015,
+        "ours": 0.000363421218874338,
+        "damodaran": 0.0005,
+        "diff": -0.00013657878112566203
+      },
+      {
+        "year": 2016,
+        "ours": 0.00298889434339622,
+        "damodaran": 0.0032,
+        "diff": -0.0002111056566037801
+      },
+      {
+        "year": 2017,
+        "ours": 0.008808951092257988,
+        "damodaran": 0.0095,
+        "diff": -0.0006910489077420114
+      },
+      {
+        "year": 2018,
+        "ours": 0.019028068237452178,
+        "damodaran": 0.0197,
+        "diff": -0.0006719317625478206
+      },
+      {
+        "year": 2019,
+        "ours": 0.021932036090543727,
+        "damodaran": 0.021099999999999997,
+        "diff": 0.00083203609054373
+      },
+      {
+        "year": 2020,
+        "ours": 0.004950865962744633,
+        "damodaran": 0.0036,
+        "diff": 0.0013508659627446329
+      },
+      {
+        "year": 2021,
+        "ours": 0.00047331527691318875,
+        "damodaran": 0.0004,
+        "diff": 7.331527691318873e-05
+      },
+      {
+        "year": 2022,
+        "ours": 0.017205444129028358,
+        "damodaran": 0.0209,
+        "diff": -0.0036945558709716407
+      },
+      {
+        "year": 2023,
+        "ours": 0.05241746391740065,
+        "damodaran": 0.0528,
+        "diff": -0.0003825360825993468
+      },
+      {
+        "year": 2024,
+        "ours": 0.05308900488252988,
+        "damodaran": 0.0518,
+        "diff": 0.0012890048825298789
+      },
+      {
+        "year": 2025,
+        "ours": 0.04307469464446956,
+        "damodaran": 0.0421,
+        "diff": 0.0009746946444695592
+      }
+    ],
+    "Case-Shiller national (Dec to Dec) vs Damodaran 'Real Estate' column": [
+      {
+        "year": 1988,
+        "ours": 0.07218003306849274,
+        "damodaran": 0.07221035380878682,
+        "diff": -3.0320740294076387e-05
+      },
+      {
+        "year": 1989,
+        "ours": 0.04394344669468864,
+        "damodaran": 0.04394284700519946,
+        "diff": 5.996894891779903e-07
+      },
+      {
+        "year": 1990,
+        "ours": -0.00686310395314782,
+        "damodaran": -0.0068630142358537816,
+        "diff": -8.97172940383939e-08
+      },
+      {
+        "year": 1991,
+        "ours": -0.0017506680180596756,
+        "damodaran": -0.001684831253619734,
+        "diff": -6.583676443994158e-05
+      },
+      {
+        "year": 1992,
+        "ours": 0.008280809093066832,
+        "damodaran": 0.008174674331522747,
+        "diff": 0.00010613476154408552
+      },
+      {
+        "year": 1993,
+        "ours": 0.02157821776998925,
+        "damodaran": 0.0215657041222026,
+        "diff": 1.2513647786649429e-05
+      },
+      {
+        "year": 1994,
+        "ours": 0.025129294894771892,
+        "damodaran": 0.02515586394070124,
+        "diff": -2.6569045929347723e-05
+      },
+      {
+        "year": 1995,
+        "ours": 0.017907316524931716,
+        "damodaran": 0.017920027972726515,
+        "diff": -1.2711447794799824e-05
+      },
+      {
+        "year": 1996,
+        "ours": 0.024266067989155093,
+        "damodaran": 0.02425380000735955,
+        "diff": 1.2267981795544003e-05
+      },
+      {
+        "year": 1997,
+        "ours": 0.04021990394174235,
+        "damodaran": 0.04022038567493125,
+        "diff": -4.81733188895106e-07
+      },
+      {
+        "year": 1998,
+        "ours": 0.06442215799836504,
+        "damodaran": 0.06442289977892424,
+        "diff": -7.417805591991566e-07
+      },
+      {
+        "year": 1999,
+        "ours": 0.07678161914239978,
+        "damodaran": 0.07679326720249358,
+        "diff": -1.1648060093794044e-05
+      },
+      {
+        "year": 2000,
+        "ours": 0.0929356452552692,
+        "damodaran": 0.09292559924453991,
+        "diff": 1.004601072929212e-05
+      },
+      {
+        "year": 2001,
+        "ours": 0.06675061814638816,
+        "damodaran": 0.06676042356055589,
+        "diff": -9.80541416772951e-06
+      },
+      {
+        "year": 2002,
+        "ours": 0.09562707337038479,
+        "damodaran": 0.0956098401619836,
+        "diff": 1.723320840119058e-05
+      },
+      {
+        "year": 2003,
+        "ours": 0.09811801530439701,
+        "damodaran": 0.09813528796470417,
+        "diff": -1.7272660307154908e-05
+      },
+      {
+        "year": 2004,
+        "ours": 0.13636851943364192,
+        "damodaran": 0.1363828431056595,
+        "diff": -1.4323672017590994e-05
+      },
+      {
+        "year": 2005,
+        "ours": 0.1351232116972334,
+        "damodaran": 0.13509629928406475,
+        "diff": 2.6912413168656002e-05
+      },
+      {
+        "year": 2006,
+        "ours": 0.01731164288490361,
+        "damodaran": 0.017328491793812573,
+        "diff": -1.6848908908961846e-05
+      },
+      {
+        "year": 2007,
+        "ours": -0.05398192416006298,
+        "damodaran": -0.05399254484825555,
+        "diff": 1.0620688192575223e-05
+      },
+      {
+        "year": 2008,
+        "ours": -0.11996284693977621,
+        "damodaran": -0.11995200073845091,
+        "diff": -1.0846201325298566e-05
+      },
+      {
+        "year": 2009,
+        "ours": -0.038526841611873475,
+        "damodaran": -0.03853970002097773,
+        "diff": 1.2858409104254953e-05
+      },
+      {
+        "year": 2010,
+        "ours": -0.041209278223991785,
+        "damodaran": -0.04117546790303772,
+        "diff": -3.381032095406411e-05
+      },
+      {
+        "year": 2011,
+        "ours": -0.03887727382628614,
+        "damodaran": -0.03885483481006358,
+        "diff": -2.2439016222564057e-05
+      },
+      {
+        "year": 2012,
+        "ours": 0.06440013318042248,
+        "damodaran": 0.06435980527070462,
+        "diff": 4.0327909717863264e-05
+      },
+      {
+        "year": 2013,
+        "ours": 0.10717438603076612,
+        "damodaran": 0.1071867983678767,
+        "diff": -1.2412337110578875e-05
+      },
+      {
+        "year": 2014,
+        "ours": 0.04501591566892915,
+        "damodaran": 0.04503361982910703,
+        "diff": -1.7704160177878236e-05
+      },
+      {
+        "year": 2015,
+        "ours": 0.05191442320979034,
+        "damodaran": 0.05194828601294654,
+        "diff": -3.3862803156203825e-05
+      },
+      {
+        "year": 2016,
+        "ours": 0.05304189893082345,
+        "damodaran": 0.05305509391722518,
+        "diff": -1.3194986401732223e-05
+      },
+      {
+        "year": 2017,
+        "ours": 0.0620149152542373,
+        "damodaran": 0.062069189927930646,
+        "diff": -5.4274673693344155e-05
+      },
+      {
+        "year": 2018,
+        "ours": 0.04522264043021518,
+        "damodaran": 0.04517555505626647,
+        "diff": 4.70853739487076e-05
+      },
+      {
+        "year": 2019,
+        "ours": 0.03679201031935264,
+        "damodaran": 0.03685210789366988,
+        "diff": -6.009757431724161e-05
+      },
+      {
+        "year": 2020,
+        "ours": 0.1042159533257303,
+        "damodaran": 0.10426620677957033,
+        "diff": -5.025345384002122e-05
+      },
+      {
+        "year": 2021,
+        "ours": 0.1886405927241066,
+        "damodaran": 0.1886462360360821,
+        "diff": -5.643311975500609e-06
+      },
+      {
+        "year": 2022,
+        "ours": 0.0562748646358453,
+        "damodaran": 0.0565184302350592,
+        "diff": -0.00024356559921390186
+      },
+      {
+        "year": 2023,
+        "ours": 0.05666239492013436,
+        "damodaran": 0.05678404936325232,
+        "diff": -0.00012165444311795781
+      },
+      {
+        "year": 2024,
+        "ours": 0.03997104712884014,
+        "damodaran": 0.039634107131377494,
+        "diff": 0.0003369399974626486
+      },
+      {
+        "year": 2025,
+        "ours": 0.011606217616580317,
+        "damodaran": 0.015757065938450054,
+        "diff": -0.004150848321869738
+      }
+    ],
+    "Gold: World Bank monthly average (Dec to Dec) vs Damodaran gold column": [
+      {
+        "year": 1961,
+        "ours": 0.0,
+        "damodaran": -0.0005670541536717533,
+        "diff": 0.0005670541536717533
+      },
+      {
+        "year": 1962,
+        "ours": 0.0,
+        "damodaran": -0.0005673758865248901,
+        "diff": 0.0005673758865248901
+      },
+      {
+        "year": 1963,
+        "ours": 0.0,
+        "damodaran": -0.003973885892704865,
+        "diff": 0.003973885892704865
+      },
+      {
+        "year": 1964,
+        "ours": 0.0,
+        "damodaran": 0.00028498147620403813,
+        "diff": -0.00028498147620403813
+      },
+      {
+        "year": 1965,
+        "ours": 0.0,
+        "damodaran": 0.0005698005698004938,
+        "diff": -0.0005698005698004938
+      },
+      {
+        "year": 1966,
+        "ours": 0.0,
+        "damodaran": 0.0002847380410024858,
+        "diff": -0.0002847380410024858
+      },
+      {
+        "year": 1967,
+        "ours": 0.0,
+        "damodaran": -0.005123825789923098,
+        "diff": 0.005123825789923098
+      },
+      {
+        "year": 1968,
+        "ours": 0.17142857142857149,
+        "damodaran": 0.12474964234620889,
+        "diff": 0.0466789290823626
+      },
+      {
+        "year": 1969,
+        "ours": -0.14634146341463417,
+        "damodaran": 0.05011447468837438,
+        "diff": -0.19645593810300854
+      },
+      {
+        "year": 1970,
+        "ours": 0.05714285714285716,
+        "damodaran": -0.09447674418604646,
+        "diff": 0.15161960132890362
+      },
+      {
+        "year": 1971,
+        "ours": 0.16216216216216206,
+        "damodaran": 0.1669341894060994,
+        "diff": -0.004772027243937327
+      },
+      {
+        "year": 1972,
+        "ours": 0.4883720930232558,
+        "damodaran": 0.4878496102705183,
+        "diff": 0.0005224827527374742
+      },
+      {
+        "year": 1973,
+        "ours": 0.671875,
+        "damodaran": 0.7295839753466871,
+        "diff": -0.057708975346687064
+      },
+      {
+        "year": 1974,
+        "ours": 0.719626168224299,
+        "damodaran": 0.6614699331848553,
+        "diff": 0.05815623503944378
+      },
+      {
+        "year": 1975,
+        "ours": -0.24456521739130432,
+        "damodaran": -0.24798927613941024,
+        "diff": 0.003424058748105918
+      },
+      {
+        "year": 1976,
+        "ours": -0.03597122302158273,
+        "damodaran": -0.04099821746880572,
+        "diff": 0.005026994447222988
+      },
+      {
+        "year": 1977,
+        "ours": 0.19402985074626855,
+        "damodaran": 0.2263940520446095,
+        "diff": -0.032364201298340944
+      },
+      {
+        "year": 1978,
+        "ours": 0.30000000000000004,
+        "damodaran": 0.3701121551985451,
+        "diff": -0.07011215519854508
+      },
+      {
+        "year": 1979,
+        "ours": 1.1875,
+        "damodaran": 1.2654867256637168,
+        "diff": -0.07798672566371678
+      },
+      {
+        "year": 1980,
+        "ours": 0.18241758241758244,
+        "damodaran": 0.15185546875,
+        "diff": 0.030562113667582436
+      },
+      {
+        "year": 1981,
+        "ours": -0.2379182156133829,
+        "damodaran": -0.3259855871131836,
+        "diff": 0.0880673714998007
+      },
+      {
+        "year": 1982,
+        "ours": 0.08536585365853666,
+        "damodaran": 0.15622641509433977,
+        "diff": -0.0708605614358031
+      },
+      {
+        "year": 1983,
+        "ours": -0.12808988764044948,
+        "damodaran": -0.16797214969538743,
+        "diff": 0.039882262054937945
+      },
+      {
+        "year": 1984,
+        "ours": -0.17525773195876293,
+        "damodaran": -0.193776150627615,
+        "diff": 0.018518418668852066
+      },
+      {
+        "year": 1985,
+        "ours": 0.006250000000000089,
+        "damodaran": 0.0600064871878041,
+        "diff": -0.053756487187804014
+      },
+      {
+        "year": 1986,
+        "ours": 0.2142857142857142,
+        "damodaran": 0.18956548347613222,
+        "diff": 0.024720230809581967
+      },
+      {
+        "year": 1987,
+        "ours": 0.24296675191815864,
+        "damodaran": 0.24527331189710622,
+        "diff": -0.0023065599789475755
+      },
+      {
+        "year": 1988,
+        "ours": -0.13786008230452673,
+        "damodaran": -0.1525511258004545,
+        "diff": 0.014691043495927758
+      },
+      {
+        "year": 1989,
+        "ours": -0.023866348448687402,
+        "damodaran": -0.028397318708104802,
+        "diff": 0.0045309702594173995
+      },
+      {
+        "year": 1990,
+        "ours": -0.07823960880195602,
+        "damodaran": -0.031108881083793394,
+        "diff": -0.047130727718162624
+      },
+      {
+        "year": 1991,
+        "ours": -0.03978779840848812,
+        "damodaran": -0.08557742102537547,
+        "diff": 0.04578962261688735
+      },
+      {
+        "year": 1992,
+        "ours": -0.074585635359116,
+        "damodaran": -0.057341073198357684,
+        "diff": -0.017244562160758314
+      },
+      {
+        "year": 1993,
+        "ours": 0.14328358208955216,
+        "damodaran": 0.17677981375788532,
+        "diff": -0.033496231668333154
+      },
+      {
+        "year": 1994,
+        "ours": -0.010443864229765065,
+        "damodaran": -0.02169751116783658,
+        "diff": 0.011253646938071515
+      },
+      {
+        "year": 1995,
+        "ours": 0.02110817941952514,
+        "damodaran": 0.009784735812133016,
+        "diff": 0.011323443607392125
+      },
+      {
+        "year": 1996,
+        "ours": -0.046511627906976716,
+        "damodaran": -0.04586563307493541,
+        "diff": -0.0006459948320413078
+      },
+      {
+        "year": 1997,
+        "ours": -0.21680216802168017,
+        "damodaran": -0.21408259986459044,
+        "diff": -0.0027195681570897356
+      },
+      {
+        "year": 1998,
+        "ours": 0.01038062283737018,
+        "damodaran": -0.008270158511371362,
+        "diff": 0.01865078134874154
+      },
+      {
+        "year": 1999,
+        "ours": -0.03082191780821919,
+        "damodaran": 0.00851285615010422,
+        "diff": -0.03933477395832341
+      },
+      {
+        "year": 2000,
+        "ours": -0.04240282685512364,
+        "damodaran": -0.05443583118001727,
+        "diff": 0.012033004324893626
+      },
+      {
+        "year": 2001,
+        "ours": 0.01845018450184499,
+        "damodaran": 0.007469484423392236,
+        "diff": 0.010980700078452754
+      },
+      {
+        "year": 2002,
+        "ours": 0.2028985507246377,
+        "damodaran": 0.2556962025316456,
+        "diff": -0.052797651807007906
+      },
+      {
+        "year": 2003,
+        "ours": 0.22590361445783125,
+        "damodaran": 0.1988767281105992,
+        "diff": 0.02702688634723205
+      },
+      {
+        "year": 2004,
+        "ours": 0.08599508599508598,
+        "damodaran": 0.046486486486486456,
+        "diff": 0.03950859950859953
+      },
+      {
+        "year": 2005,
+        "ours": 0.15384615384615374,
+        "damodaran": 0.1776859504132231,
+        "diff": -0.02383979656706936
+      },
+      {
+        "year": 2006,
+        "ours": 0.23529411764705888,
+        "damodaran": 0.23196881091617927,
+        "diff": 0.003325306730879607
+      },
+      {
+        "year": 2007,
+        "ours": 0.2746031746031745,
+        "damodaran": 0.3192246835443038,
+        "diff": -0.04462150894112926
+      },
+      {
+        "year": 2008,
+        "ours": 0.016189290161892966,
+        "damodaran": 0.04317841079460272,
+        "diff": -0.02698912063270975
+      },
+      {
+        "year": 2009,
+        "ours": 0.39093137254901955,
+        "damodaran": 0.25035929864903705,
+        "diff": 0.1405720738999825
+      },
+      {
+        "year": 2010,
+        "ours": 0.2255506607929516,
+        "damodaran": 0.2924137931034483,
+        "diff": -0.06686313231049668
+      },
+      {
+        "year": 2011,
+        "ours": 0.17900790797987054,
+        "damodaran": 0.1202419067947349,
+        "diff": 0.05876600118513564
+      },
+      {
+        "year": 2012,
+        "ours": 0.027439024390243816,
+        "damodaran": 0.056843442362654706,
+        "diff": -0.02940441797241089
+      },
+      {
+        "year": 2013,
+        "ours": -0.2747774480712166,
+        "damodaran": -0.27614182692307687,
+        "diff": 0.0013643788518602484
+      },
+      {
+        "year": 2014,
+        "ours": -0.017184942716857665,
+        "damodaran": 0.001245330012453305,
+        "diff": -0.01843027272931097
+      },
+      {
+        "year": 2015,
+        "ours": -0.10407993338884258,
+        "damodaran": -0.12106135986733002,
+        "diff": 0.016981426478487438
+      },
+      {
+        "year": 2016,
+        "ours": 0.07527881040892193,
+        "damodaran": 0.0810377358490566,
+        "diff": -0.005758925440134677
+      },
+      {
+        "year": 2017,
+        "ours": 0.09248055315471038,
+        "damodaran": 0.12662535997905566,
+        "diff": -0.034144806824345286
+      },
+      {
+        "year": 2018,
+        "ours": -0.011075949367088556,
+        "damodaran": -0.009295120061967421,
+        "diff": -0.0017808293051211344
+      },
+      {
+        "year": 2019,
+        "ours": 0.18320000000000003,
+        "damodaran": 0.19077404222048466,
+        "diff": -0.007574042220484634
+      },
+      {
+        "year": 2020,
+        "ours": 0.2562542258282623,
+        "damodaran": 0.2416940249507551,
+        "diff": 0.014560200877507201
+      },
+      {
+        "year": 2021,
+        "ours": -0.03659849300322926,
+        "damodaran": -0.037544286394162185,
+        "diff": 0.0009457933909329252
+      },
+      {
+        "year": 2022,
+        "ours": 0.004469273743016755,
+        "damodaran": 0.005494203615185933,
+        "diff": -0.001024929872169178
+      },
+      {
+        "year": 2023,
+        "ours": 0.12680756395995552,
+        "damodaran": 0.13262116824217252,
+        "diff": -0.005813604282217
+      },
+      {
+        "year": 2024,
+        "ours": 0.30700888450148067,
+        "damodaran": 0.25957034171004567,
+        "diff": 0.047438542791435
+      },
+      {
+        "year": 2025,
+        "ours": 0.6272658610271904,
+        "damodaran": 0.6621579179194517,
+        "diff": -0.03489205689226127
+      }
+    ],
+    "TSX: StatCan close+yield method vs S&P/TSX Capped Composite TR (overlap years)": [
+      {
+        "year": 2002,
+        "statcan_backfill": -0.1243001803469378,
+        "xic_index": -0.12437897000563258,
+        "diff": 7.878965869478893e-05
+      },
+      {
+        "year": 2003,
+        "statcan_backfill": 0.2660399940577223,
+        "xic_index": 0.26724551526325846,
+        "diff": -0.0012055212055361864
+      },
+      {
+        "year": 2004,
+        "statcan_backfill": 0.14414086652312008,
+        "xic_index": 0.14484280100730684,
+        "diff": -0.0007019344841867614
+      },
+      {
+        "year": 2005,
+        "statcan_backfill": 0.23999175398225203,
+        "xic_index": 0.24126559999890995,
+        "diff": -0.0012738460166579202
+      },
+      {
+        "year": 2006,
+        "statcan_backfill": 0.1722126053476123,
+        "xic_index": 0.172610437719247,
+        "diff": -0.00039783237163470986
+      },
+      {
+        "year": 2007,
+        "statcan_backfill": 0.09791113572609755,
+        "xic_index": 0.09831866740137807,
+        "diff": -0.0004075316752805147
+      },
+      {
+        "year": 2008,
+        "statcan_backfill": -0.32991702105901444,
+        "xic_index": -0.33003484943212835,
+        "diff": 0.00011782837311391514
+      },
+      {
+        "year": 2009,
+        "statcan_backfill": 0.349449056789606,
+        "xic_index": 0.35054955413686395,
+        "diff": -0.0011004973472579227
+      },
+      {
+        "year": 2010,
+        "statcan_backfill": 0.1756321073668925,
+        "xic_index": 0.17607331956478434,
+        "diff": -0.0004412121978918382
+      },
+      {
+        "year": 2011,
+        "statcan_backfill": -0.08760930620083163,
+        "xic_index": -0.08710554059992481,
+        "diff": -0.0005037656009068137
+      },
+      {
+        "year": 2012,
+        "statcan_backfill": 0.07152818701362706,
+        "xic_index": 0.07187863276727313,
+        "diff": -0.000350445753646067
+      },
+      {
+        "year": 2013,
+        "statcan_backfill": 0.13029899058438188,
+        "xic_index": 0.12991814123954715,
+        "diff": 0.00038084934483473276
+      },
+      {
+        "year": 2014,
+        "statcan_backfill": 0.10537769976187694,
+        "xic_index": 0.10553660598465653,
+        "diff": -0.00015890622277958677
+      },
+      {
+        "year": 2015,
+        "statcan_backfill": -0.08350468318268112,
+        "xic_index": -0.0831845161046052,
+        "diff": -0.00032016707807591693
+      }
+    ],
+    "CAD per USD: mean of FRED monthly averages vs Bank of Canada annual average": [
+      {
+        "year": 2017,
+        "ours_mean_of_months": 1.2978583333333333,
+        "boc_annual": 1.2986,
+        "diff": -0.0007416666666666405
+      },
+      {
+        "year": 2018,
+        "ours_mean_of_months": 1.2960583333333333,
+        "boc_annual": 1.2957,
+        "diff": 0.00035833333333323836
+      },
+      {
+        "year": 2019,
+        "ours_mean_of_months": 1.3268416666666667,
+        "boc_annual": 1.3269,
+        "diff": -5.83333333332714e-05
+      },
+      {
+        "year": 2020,
+        "ours_mean_of_months": 1.3413583333333332,
+        "boc_annual": 1.3415,
+        "diff": -0.00014166666666670658
+      },
+      {
+        "year": 2021,
+        "ours_mean_of_months": 1.2535833333333333,
+        "boc_annual": 1.2535,
+        "diff": 8.333333333321313e-05
+      },
+      {
+        "year": 2022,
+        "ours_mean_of_months": 1.301725,
+        "boc_annual": 1.3013,
+        "diff": 0.0004250000000001197
+      },
+      {
+        "year": 2023,
+        "ours_mean_of_months": 1.349175,
+        "boc_annual": 1.3497,
+        "diff": -0.0005249999999998867
+      },
+      {
+        "year": 2024,
+        "ours_mean_of_months": 1.369975,
+        "boc_annual": 1.3698,
+        "diff": 0.00017500000000003624
+      },
+      {
+        "year": 2025,
+        "ours_mean_of_months": 1.397675,
+        "boc_annual": 1.3978,
+        "diff": -0.00012499999999993072
+      }
+    ]
+  }
+}

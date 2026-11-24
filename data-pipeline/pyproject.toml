@@ -1,0 +1,19 @@
+[project]
+name = "real-return-data-pipeline"
+version = "0.1.0"
+description = "Builds the historical index series used by Real Return Analyzer"
+requires-python = ">=3.12"
+dependencies = [
+    "defusedxml>=0.7.1",
+    "pandas>=3.1.1",
+    "python-calamine>=0.9.1",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
