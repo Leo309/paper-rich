@@ -16,7 +16,7 @@ describe("hits sent to GA", () => {
   function fakeBrowser(href: string) {
     calls.length = 0;
     g.window = { location: { href }, gtag: (...args: unknown[]) => calls.push(args) };
-    g.document = { title: "Real Return" };
+    g.document = { title: "Paper Rich" };
   }
 
   afterEach(() => {
@@ -35,7 +35,7 @@ describe("hits sent to GA", () => {
     trackPageView();
     expect(calls).toEqual([
       ["set", { page_location: "https://example.com/r" }],
-      ["event", "page_view", { page_location: "https://example.com/r", page_title: "Real Return" }],
+      ["event", "page_view", { page_location: "https://example.com/r", page_title: "Paper Rich" }],
     ]);
   });
 });

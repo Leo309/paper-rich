@@ -1,7 +1,7 @@
 [project]
-name = "real-return-data-pipeline"
+name = "paper-rich-data-pipeline"
 version = "0.1.0"
-description = "Builds the historical index series used by Real Return Analyzer"
+description = "Builds the historical index series used by Paper Rich"
 requires-python = ">=3.12"
 dependencies = [
     "defusedxml>=0.7.1",

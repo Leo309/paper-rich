@@ -38,5 +38,5 @@ cd data-pipeline && uv run python build_series.py && uv run pytest   # refresh d
 ```
 
 ## Deployment
-Vercel project `real_return_analyzer`. Production domain `paperrich.app` (DNS on Cloudflare,
+Vercel project `paper-rich`. Production domain `paperrich.app` (DNS on Cloudflare,
 CNAME records with proxy off); `www` redirects to the apex.

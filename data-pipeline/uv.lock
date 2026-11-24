@@ -467,7 +467,7 @@ wheels = [
 ]
 
 [[package]]
-name = "real-return-data-pipeline"
+name = "paper-rich-data-pipeline"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

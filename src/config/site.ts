@@ -7,6 +7,6 @@ export const siteConfig = {
   // Taken from the previous site's metadata — confirm it matches the incorporation record.
   legalName: "SKYNEX GLOBAL COMMERCE & TECH INC",
   contactUrl: "https://www.skynexdigital.com",
-  // Registered on Cloudflare; the old realreturns.skynexdigital.com redirects here once live.
+  // Registered on Cloudflare; the old realreturns.skynexdigital.com redirects here.
   url: "https://paperrich.app",
 } as const;

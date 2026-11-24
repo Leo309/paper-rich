@@ -31,7 +31,7 @@ MANIFEST_PATH = RAW_DIR / "manifest.json"
 # requests' default token plus ours. FRED's bot filter silently stalls some custom
 # User-Agents (both "Mozilla/5.0 (compatible; ...)" and a bare "name/0.1" hang for
 # minutes) but accepts this one; all other sources accept it too. Generic on purpose.
-USER_AGENT = f"{requests.utils.default_user_agent()} real-return-data-pipeline/0.1"
+USER_AGENT = f"{requests.utils.default_user_agent()} paper-rich-data-pipeline/0.1"
 
 # Set by build_series.py from the --offline flag.
 OFFLINE = False
