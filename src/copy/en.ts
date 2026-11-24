@@ -70,7 +70,7 @@ export const en = {
     paid: "What you paid",
     worth: "What it's worth now",
     worthSold: "What you sold it for",
-    amountHint: "Shorthand works: 400k, 1.2m",
+    amountHint: "Commas are added for you. On a keyboard, 400k or 1.2m works too",
     // Indexes publish on different lags; "today" means the latest month all of them cover.
     dataThrough: (month: string) => `"Today" uses data through ${month}`,
     // The optional costs section, worded for each kind of asset (same math underneath).
@@ -141,7 +141,8 @@ export const en = {
     real: "After inflation",
     you: "You",
     youNote: "Your line is smoothed: we only know your start and end values.",
-    inflation: "Inflation line (just keeping up)",
+    inflation: "Inflation line",
+    inflationZone: "below this: losing buying power",
     replay: "Replay",
     comments: {
       start: () => "Day one. Feeling smart.",

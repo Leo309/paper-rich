@@ -9,7 +9,7 @@ import { costFieldsByAsset } from "@/lib/cost-fields";
 import { dataRange } from "@/lib/data";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import { monthsBetween } from "@/lib/engine/months";
-import { formatMonth, parseAmount } from "@/lib/format";
+import { formatAmountInput, formatMonth, parseAmount } from "@/lib/format";
 import type { InvestmentValues } from "@/lib/url-state";
 
 export type FormValues = InvestmentValues;
@@ -129,8 +129,8 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
   const [asset, setAsset] = useState<AssetClass>(initial.asset ?? "house");
   const [buyYear, setBuyYear] = useState(initial.buyMonth?.slice(0, 4) ?? "2010");
   const [buyMon, setBuyMon] = useState(initial.buyMonth?.slice(5, 7) ?? "01");
-  const [paid, setPaid] = useState(initial.price ? String(initial.price) : "");
-  const [worth, setWorth] = useState(initial.currentValue ? String(initial.currentValue) : "");
+  const [paid, setPaid] = useState(initial.price ? formatAmountInput(String(initial.price)) : "");
+  const [worth, setWorth] = useState(initial.currentValue ? formatAmountInput(String(initial.currentValue)) : "");
   const wasSold = initial.endMonth !== undefined && initial.endMonth !== range.last;
   const [sold, setSold] = useState(wasSold);
   const [soldYear, setSoldYear] = useState(initial.endMonth?.slice(0, 4) ?? range.last.slice(0, 4));
@@ -244,8 +244,8 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
           label={en.form.aria.paid}
           sign={CURRENCY_SIGN[market]}
           value={paid}
-          placeholder="350k"
-          onChange={setPaid}
+          placeholder="e.g. 350,000"
+          onChange={(v) => setPaid(formatAmountInput(v))}
           error={Boolean(errors.paid)}
           describedBy={messages.length ? errorId : undefined}
         />
@@ -269,8 +269,8 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
           label={sold ? en.form.worthSold : en.form.aria.worth}
           sign={CURRENCY_SIGN[market]}
           value={worth}
-          placeholder="700k"
-          onChange={setWorth}
+          placeholder="e.g. 700,000"
+          onChange={(v) => setWorth(formatAmountInput(v))}
           error={Boolean(errors.worth)}
           describedBy={messages.length ? errorId : undefined}
         />
@@ -395,7 +395,11 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
                         inputMode="decimal"
                         placeholder={COST_PLACEHOLDERS[asset][key]}
                         value={costs[key]}
-                        onChange={(e) => setCosts((prev) => ({ ...prev, [key]: e.target.value }))}
+                        onChange={(e) => {
+                          // Money fields get thousands separators; percentages stay as typed.
+                          const value = key === "monthlyRentIncome" ? formatAmountInput(e.target.value) : e.target.value;
+                          setCosts((prev) => ({ ...prev, [key]: value }));
+                        }}
                         className={`${fieldClass} tabular`}
                       />
                     </label>

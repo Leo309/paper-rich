@@ -28,6 +28,18 @@ export function formatMonth(month: MonthKey): string {
   });
 }
 
+/**
+ * Live formatting for a money field typed on a phone's number pad: "350000" -> "350,000".
+ * Anything that isn't plain digits (e.g. "400k" typed on a keyboard) is left as typed.
+ */
+export function formatAmountInput(raw: string): string {
+  const digits = raw.replace(/,/g, "");
+  const match = /^(\d+)(\.\d*)?$/.exec(digits);
+  if (!match) return raw;
+  const whole = match[1].replace(/^0+(?=\d)/, "");
+  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (match[2] ?? "");
+}
+
 /** Parse what people type for money: "1,200,000", "$350000", "400k", "1.2M". */
 export function parseAmount(input: string): number | null {
   const cleaned = input.trim().replace(/[$,\s]/g, "").toLowerCase();

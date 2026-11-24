@@ -27,7 +27,7 @@ interface Line {
 
 // SVG drawing area (the viewBox scales to the container width).
 const W = 360;
-const H = 220;
+const H = 240;
 const PAD = { left: 8, right: 8, top: 12, bottom: 8 };
 
 function prefersReducedMotion() {
@@ -159,7 +159,12 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
           <line key={f} x1={PAD.left} x2={W - PAD.right} y1={y(yMax * f)} y2={y(yMax * f)} stroke="#E3E8F3" />
         ))}
         {inflationLine && (
-          <path d={pathFor(inflationLine)} fill="none" stroke={inflationColor} strokeWidth={2} strokeDasharray="5 4" />
+          // Red zone under the inflation line: anything in it lost buying power.
+          <path
+            d={`${pathFor(inflationLine)} L ${x(progress).toFixed(1)} ${H - PAD.bottom} L ${x(0)} ${H - PAD.bottom} Z`}
+            fill={inflationColor}
+            fillOpacity={0.12}
+          />
         )}
         {lines.map((l) => (
           <g key={l.id}>
@@ -170,6 +175,7 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
               strokeWidth={l.id === "user" ? 4 : 3}
               strokeLinecap="round"
               strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
             />
             <circle
               cx={x(progress)}
@@ -181,6 +187,44 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
             />
           </g>
         ))}
+        {inflationLine && (
+          // Drawn last, on a white halo: the line often runs right along "You" or savings,
+          // and underneath them it disappeared on phones.
+          <g>
+            <path
+              d={pathFor(inflationLine)}
+              fill="none"
+              stroke="#fff"
+              strokeWidth={5}
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              strokeOpacity={0.85}
+            />
+            <path
+              d={pathFor(inflationLine)}
+              fill="none"
+              stroke={inflationColor}
+              strokeWidth={3}
+              strokeDasharray="8 6"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              cx={x(progress)}
+              cy={y(valueAt(inflationLine, progress))}
+              r={4}
+              fill={inflationColor}
+              stroke="#fff"
+              strokeWidth={1.5}
+            />
+            {/* Only label the zone when it is tall enough to hold the text. */}
+            {H - PAD.bottom - y(inflationLine[0]) >= 16 && (
+              <text x={PAD.left + 5} y={H - PAD.bottom - 5} fill={inflationColor} fontSize={11} fontWeight={700}>
+                {en.race.inflationZone}
+              </text>
+            )}
+          </g>
+        )}
       </svg>
 
       <ul className="mt-3 space-y-1.5 text-sm">
@@ -197,10 +241,16 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
           </li>
         ))}
         {inflationLine && (
-          <li className="flex items-center justify-between gap-3 text-muted">
+          <li className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2">
-              <span className="h-0.5 w-2.5 border-t-2 border-dashed" style={{ borderColor: inflationColor }} aria-hidden="true" />
-              {en.race.inflation}
+              <span
+                className="h-2.5 w-4 rounded-sm border-t-[3px] border-dashed"
+                style={{ borderColor: inflationColor, background: "rgb(200 30 54 / 0.12)" }}
+                aria-hidden="true"
+              />
+              <span className="font-semibold" style={{ color: inflationColor }}>
+                {en.race.inflation}
+              </span>
             </span>
             <span className="tabular font-semibold">
               {formatMoney(valueAt(inflationLine, progress), currency, true)}
