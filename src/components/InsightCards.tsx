@@ -20,7 +20,7 @@ export default function InsightCards({ analysis, buyMonth, currency, costs, hasI
 
   if (analysis.inflationBreakEven !== null && pricesRosePct !== null) {
     // With a mortgage the money went in over many months, so this is not simply price growth × amount.
-    const keepUp = analysis.inflationBreakEven - analysis.totalPutIn;
+    const keepUp = analysis.inflationBreakEven - (analysis.totalPutIn - analysis.totalTakenOut);
     const pricesRose = pricesRosePct;
     if (keepUp > 0) {
       cards.push(en.insights.inflationTax(`${pricesRose.toFixed(0)}%`, buyMonth.slice(0, 4), formatMoney(keepUp, currency)));

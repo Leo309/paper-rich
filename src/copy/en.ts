@@ -4,16 +4,17 @@ import type { Tier, CommentKey } from "@/lib/verdict";
 // All user-facing English copy lives here. When Chinese arrives, add zh.ts with the
 // same shape (written natively, not translated) and wire up next-intl routing.
 
+// Names use a non-breaking space in "S&P 500" so it never splits across lines.
 // `phrase` reads naturally mid-sentence: "Did you beat inflation and the S&P 500?"
 export const baselineNames: Record<string, { full: string; short: string; phrase: string }> = {
   "us-tbill": { full: "Savings (3-month T-bills)", short: "Savings", phrase: "a savings account" },
   "us-house": { full: "Average US home (Case-Shiller)", short: "Avg US home", phrase: "the average US home" },
-  "us-sp500": { full: "S&P 500, dividends reinvested", short: "S&P 500", phrase: "the S&P 500" },
+  "us-sp500": { full: "S&P\u00a0500, dividends reinvested", short: "S&P\u00a0500", phrase: "the S&P\u00a0500" },
   "us-gold": { full: "Gold", short: "Gold", phrase: "gold" },
   "ca-gic-1y": { full: "1-year GIC (big-bank rate)", short: "GIC", phrase: "a GIC" },
   "ca-house": { full: "Average Canadian home", short: "Avg CA home", phrase: "the average Canadian home" },
   "ca-tsx": { full: "TSX, dividends reinvested", short: "TSX", phrase: "the TSX" },
-  "ca-sp500": { full: "S&P 500 in CAD, dividends reinvested", short: "S&P 500", phrase: "the S&P 500" },
+  "ca-sp500": { full: "S&P\u00a0500 in CAD, dividends reinvested", short: "S&P\u00a0500", phrase: "the S&P\u00a0500" },
   "ca-gold": { full: "Gold in CAD", short: "Gold", phrase: "gold" },
 };
 
@@ -130,6 +131,33 @@ export const en = {
       "Mortgage payments count as money you put in, and every comparison got the same payments on the same months. Leverage cuts both ways.",
     dividends:
       "Index numbers here include reinvested dividends. Skip those and you'd badly undersell what the market did.",
+  },
+  share: {
+    subject: (year: string, asset: AssetClass) =>
+      `My ${year} ${({ house: "home", stocks: "stocks", gold: "gold", other: "investment" } as const)[asset]}`,
+    lines: {
+      "actually-rich": () => "Beat inflation and everything else.",
+      "rich-ish": (rival: string) => `Beat inflation. Lost to ${rival}.`,
+      "paper-rich": () => "Up on paper. Down in real life.",
+      "not-even-paper": () => "Down even on paper.",
+    } satisfies Record<Tier, (rival: string) => string>,
+    realGain: "real gain, after inflation",
+    onPaper: "on paper",
+    me: "Me",
+    won: "I won",
+    lost: "I lost",
+    cta: "Did yours actually make you rich?",
+    panelTitle: "Share it",
+    showAmounts: "Show my amounts",
+    privacyNote: "Off: only percentages are shared, and the link hides your amounts.",
+    native: "Share",
+    download: "Download image",
+    copy: "Copy link",
+    copied: "Link copied",
+    previewAlt: "Preview of your share image",
+    landingKicker: "Someone checked their investment",
+    landingCta: "Check yours",
+    landingNote: "Takes 30 seconds. Nothing you type leaves your browser.",
   },
   again: "Try another investment",
   footer: {

@@ -5,19 +5,11 @@ import { en } from "@/copy/en";
 import type { AssetClass, Market } from "@/data/markets";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import { monthsBetween } from "@/lib/engine/months";
-import type { MonthKey } from "@/lib/engine/types";
 import { dataRange } from "@/lib/data";
 import { formatMonth, parseAmount } from "@/lib/format";
+import type { InvestmentValues } from "@/lib/url-state";
 
-export interface FormValues {
-  market: Market;
-  asset: AssetClass;
-  buyMonth: MonthKey;
-  endMonth: MonthKey;
-  price: number;
-  currentValue: number;
-  costs?: HoldingCosts;
-}
+export type FormValues = InvestmentValues;
 
 interface Props {
   initial: Partial<FormValues>;

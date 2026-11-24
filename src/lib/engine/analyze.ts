@@ -18,7 +18,10 @@ export interface BaselineResult {
 }
 
 export interface Analysis {
+  /** All money the user put in (purchase, payments, fees). */
   totalPutIn: number;
+  /** All money the user got out along the way (rent), as a positive number. */
+  totalTakenOut: number;
   nominal: { endValue: number; gainPct: number; annualizedPct: number | null };
   /** Same numbers after removing inflation (in money of the purchase month). */
   real: { gainPct: number | null; annualizedPct: number | null };
@@ -43,23 +46,32 @@ function toFlows(contributions: Contribution[], endMonth: MonthKey, endValue: nu
 
 const toPct = (rate: number | null) => (rate === null ? null : rate * 100);
 
-function sumOrNull(values: (number | null)[]): number | null {
-  if (values.some((v) => v === null)) return null;
-  return (values as number[]).reduce((a, b) => a + b, 0);
+// Split flows into money in and money out. Measuring the gain against money *in* keeps the
+// percentage meaningful even when rent covers most of the mortgage (net money in near zero).
+function totals(amounts: number[]) {
+  let putIn = 0;
+  let takenOut = 0;
+  for (const amount of amounts) {
+    if (amount > 0) putIn += amount;
+    else takenOut -= amount;
+  }
+  return { putIn, takenOut };
 }
+
+const gainPct = (endValue: number, putIn: number, takenOut: number) => ((endValue + takenOut) / putIn - 1) * 100;
 
 export function analyzeInvestment({ market, asset, investment, series }: AnalyzeInput): Analysis {
   const def = markets[market];
   const cpi = series[def.cpiSeriesId];
   const { buyMonth, endMonth } = investment;
   const { contributions, endValue } = buildCashflows(investment);
-  const totalPutIn = contributions.reduce((sum, c) => sum + c.amount, 0);
+  const { putIn, takenOut } = totals(contributions.map((c) => c.amount));
 
   // Real terms: restate every flow in purchase-month money, then measure as usual.
   const realContributions = contributions.map((c) => toBaseMonthMoney(c.amount, c.month, buyMonth, cpi));
   const realEnd = toBaseMonthMoney(endValue, endMonth, buyMonth, cpi);
-  const realPutIn = sumOrNull(realContributions);
-  const realReady = realPutIn !== null && realEnd !== null;
+  const realReady = realEnd !== null && realContributions.every((v) => v !== null);
+  const realTotals = realReady ? totals(realContributions as number[]) : null;
   const realFlows = realReady
     ? toFlows(
         contributions.map((c, i) => ({ month: c.month, amount: realContributions[i] as number })),
@@ -94,14 +106,15 @@ export function analyzeInvestment({ market, asset, investment, series }: Analyze
 
   const { baselines, national } = selectBaselines(market, asset);
   return {
-    totalPutIn,
+    totalPutIn: putIn,
+    totalTakenOut: takenOut,
     nominal: {
       endValue,
-      gainPct: (endValue / totalPutIn - 1) * 100,
+      gainPct: gainPct(endValue, putIn, takenOut),
       annualizedPct: toPct(xirr(toFlows(contributions, endMonth, endValue))),
     },
     real: {
-      gainPct: realReady ? (realEnd / realPutIn - 1) * 100 : null,
+      gainPct: realTotals && realEnd !== null ? gainPct(realEnd, realTotals.putIn, realTotals.takenOut) : null,
       annualizedPct: realFlows ? toPct(xirr(realFlows)) : null,
     },
     inflationBreakEven: inflationBreakEven(contributions, endMonth, cpi),

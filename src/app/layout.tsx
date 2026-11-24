@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Bricolage_Grotesque, Space_Grotesk } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import Analytics from "@/components/Analytics";
 import { siteConfig } from "@/config/site";
 import { en } from "@/copy/en";
 import "./globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${bricolage.variable} ${space.variable} ${anton.variable} h-full antialiased`}>
       <body className="min-h-full">
         <NuqsAdapter>{children}</NuqsAdapter>
+        <Analytics />
       </body>
     </html>
   );

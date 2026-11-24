@@ -60,6 +60,24 @@ describe("analyzeInvestment", () => {
     expect(result.national?.difference).toBeCloseTo(-120, 6);
   });
 
+  it("counts rent received as part of the return instead of shrinking the money put in", () => {
+    const flat = monthly("ca/cpi", null, Object.fromEntries(
+      Array.from({ length: 13 }, (_, i) => [`${i === 12 ? "2021-01" : `2020-${String(i + 1).padStart(2, "0")}`}`, 100]),
+    ));
+    const result = analyzeInvestment({
+      market: "ca",
+      asset: "house",
+      // flat price, 1 a month of rent for 12 months
+      investment: { buyMonth: "2020-01", endMonth: "2021-01", price: 100, currentValue: 100, costs: { monthlyRentIncome: 1 } },
+      series: { ...series, "ca/cpi": flat },
+    });
+    expect(result.totalPutIn).toBe(100);
+    expect(result.totalTakenOut).toBe(12);
+    // (100 left + 12 received) / 100 put in - 1 = 12%, not 100 / 88 - 1
+    expect(result.nominal.gainPct).toBeCloseTo(12, 6);
+    expect(result.real.gainPct).toBeCloseTo(12, 6);
+  });
+
   it("marks a baseline as not enough data instead of guessing", () => {
     const shortTsx = monthly("ca/tsx-tr", "CAD", { "2012-01": 1200, "2025-01": 2600 });
     const result = run({ ...series, "ca/tsx-tr": shortTsx });

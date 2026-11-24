@@ -12,6 +12,7 @@ const baseline = (id: string, outcome: BaselineResult["outcome"], difference: nu
 
 const analysis = (nominalGain: number, realGain: number | null, baselines: BaselineResult[]): Analysis => ({
   totalPutIn: 100,
+  totalTakenOut: 0,
   nominal: { endValue: 100 + nominalGain, gainPct: nominalGain, annualizedPct: 3 },
   real: { gainPct: realGain, annualizedPct: realGain === null ? null : 1 },
   inflationBreakEven: 150,

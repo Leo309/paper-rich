@@ -1,70 +1,35 @@
 "use client";
 
-import { parseAsFloat, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
 import { baselineNames, en } from "@/copy/en";
 import { markets, selectBaselines } from "@/data/markets";
+import { track } from "@/lib/analytics";
 import { shadeFor } from "@/lib/colors";
 import { allSeries } from "@/lib/data";
 import { analyzeInvestment } from "@/lib/engine/analyze";
-import type { HoldingCosts } from "@/lib/engine/cashflows";
 import { toBaseMonthMoney } from "@/lib/engine/real";
 import { buildTimeline } from "@/lib/engine/timeline";
+import { buildShareSummary } from "@/lib/share-summary";
+import { urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@/lib/url-state";
 import { verdictFor } from "@/lib/verdict";
 import BaselineList from "./BaselineList";
 import GuessStep, { type Guess } from "./GuessStep";
 import InsightCards from "./InsightCards";
-import InvestmentForm, { type FormValues } from "./InvestmentForm";
+import InvestmentForm from "./InvestmentForm";
 import RaceChart from "./RaceChart";
 import ResultBars from "./ResultBars";
+import SharePanel from "./SharePanel";
 import VerdictCard from "./VerdictCard";
 
-// Short URL keys keep shared links readable; the URL *is* the input, so links reproduce results.
-const urlParsers = {
-  m: parseAsStringLiteral(["us", "ca"] as const),
-  a: parseAsStringLiteral(["house", "stocks", "gold", "other"] as const),
-  b: parseAsString, // buy month, YYYY-MM
-  e: parseAsString, // end month, YYYY-MM
-  p: parseAsFloat, // price paid
-  v: parseAsFloat, // value now / sale price
-  dp: parseAsFloat, // down payment %
-  r: parseAsFloat, // mortgage rate %
-  t: parseAsFloat, // mortgage term, years
-  f: parseAsFloat, // one-time fees %
-  h: parseAsFloat, // yearly upkeep %
-  rent: parseAsFloat, // monthly rent
-};
-
 type Phase = "form" | "guess" | "reveal";
-
-function costsFromUrl(q: { dp: number | null; r: number | null; t: number | null; f: number | null; h: number | null; rent: number | null }) {
-  const costs: HoldingCosts = {};
-  if (q.dp !== null) costs.downPaymentPct = q.dp;
-  if (q.r !== null) costs.mortgageRatePct = q.r;
-  if (q.t !== null) costs.mortgageYears = q.t;
-  if (q.f !== null) costs.upfrontFeesPct = q.f;
-  if (q.h !== null) costs.annualHoldingCostPct = q.h;
-  if (q.rent !== null) costs.monthlyRentIncome = q.rent;
-  return Object.keys(costs).length > 0 ? costs : undefined;
-}
 
 export default function Calculator() {
   const [query, setQuery] = useQueryStates(urlParsers, { history: "replace" });
   const [phase, setPhase] = useState<Phase>("form");
   const [guess, setGuess] = useState<Guess>(null);
 
-  const values: FormValues | null =
-    query.m && query.a && query.b && query.e && query.p && query.v
-      ? {
-          market: query.m,
-          asset: query.a,
-          buyMonth: query.b,
-          endMonth: query.e,
-          price: query.p,
-          currentValue: query.v,
-          costs: costsFromUrl(query),
-        }
-      : null;
+  const values = useMemo(() => valuesFromUrl(query), [query]);
 
   const result = useMemo(() => {
     if (!values || phase === "form") return null;
@@ -78,28 +43,13 @@ export default function Calculator() {
     const input = { market: values.market, asset: values.asset, investment, series: allSeries };
     const analysis = analyzeInvestment(input);
     return { analysis, timeline: buildTimeline(input), verdict: verdictFor(analysis) };
-    // `values` is rebuilt from `query` each render; depend on the query itself.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, phase]);
+  }, [values, phase]);
 
-  function handleSubmit(next: FormValues) {
-    const c = next.costs ?? {};
-    setQuery({
-      m: next.market,
-      a: next.asset,
-      b: next.buyMonth,
-      e: next.endMonth,
-      p: next.price,
-      v: next.currentValue,
-      dp: c.downPaymentPct ?? null,
-      r: c.mortgageRatePct ?? null,
-      t: c.mortgageYears ?? null,
-      f: c.upfrontFeesPct ?? null,
-      h: c.annualHoldingCostPct ?? null,
-      rent: c.monthlyRentIncome ?? null,
-    });
+  function handleSubmit(next: InvestmentValues) {
+    setQuery({ ...urlStateFor(next), amt: null });
     setGuess(null);
     setPhase("guess");
+    track("calculator_submit", { market: next.market, asset: next.asset, has_costs: Boolean(next.costs) });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -130,6 +80,8 @@ export default function Calculator() {
         onGuess={(g) => {
           setGuess(g);
           setPhase("reveal");
+          track("guess", { answer: g ?? "skip" });
+          track("result_view", { market: values.market, asset: values.asset, tier: verdict.tier });
         }}
       />
     );
@@ -155,6 +107,14 @@ export default function Calculator() {
           ? en.guess.results.humble
           : en.guess.results.right;
 
+  const summary = buildShareSummary({
+    asset: values.asset,
+    buyMonth: values.buyMonth,
+    currency: def.currency,
+    analysis,
+    showAmounts: false,
+  });
+
   const bars = [
     { id: "user", label: en.race.you, value: analysis.nominal.endValue, shade: shadeFor("user") },
     ...analysis.baselines
@@ -177,6 +137,8 @@ export default function Calculator() {
         currency={def.currency}
       />
       <VerdictCard analysis={analysis} verdict={verdict} currency={def.currency} guessLine={guessLine} />
+      {/* Share right after the verdict: that's when the reaction is strongest. */}
+      <SharePanel values={values} headline={`${summary.subject}: ${summary.title} ${summary.line}`} />
       <ResultBars items={bars} currency={def.currency} />
       <BaselineList baselines={analysis.baselines} national={analysis.national} currency={def.currency} />
       <InsightCards
