@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig, motion } from "motion/react";
 import { useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
 import { baselineNames, en } from "@/copy/en";
@@ -23,6 +24,9 @@ import SharePanel from "./SharePanel";
 import VerdictCard from "./VerdictCard";
 
 type Phase = "form" | "guess" | "reveal";
+
+// A soft "ease out" used for every entrance so the motion feels consistent.
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Calculator() {
   const [query, setQuery] = useQueryStates(urlParsers, { history: "replace" });
@@ -54,15 +58,31 @@ export default function Calculator() {
   }
 
   if (phase === "form" || !values || !result) {
+    const [before, marked, after] = en.hero.titleParts;
     return (
-      <>
-        <section className="space-y-3">
+      <MotionConfig reducedMotion="user">
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="space-y-3"
+        >
           <p className="font-meme text-sm uppercase tracking-widest text-you-side">{en.hero.kicker}</p>
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{en.hero.title}</h1>
+          <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+            {before}
+            <span className="marker">{marked}</span>
+            {after}
+          </h1>
           <p className="text-base leading-relaxed text-muted">{en.hero.body}</p>
-        </section>
-        <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} />
-      </>
+        </motion.section>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
+        >
+          <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} />
+        </motion.div>
+      </MotionConfig>
     );
   }
 
@@ -75,15 +95,17 @@ export default function Calculator() {
 
   if (phase === "guess") {
     return (
-      <GuessStep
-        rival={rivalPhrase}
-        onGuess={(g) => {
-          setGuess(g);
-          setPhase("reveal");
-          track("guess", { answer: g ?? "skip" });
-          track("result_view", { market: values.market, asset: values.asset, tier: verdict.tier });
-        }}
-      />
+      <MotionConfig reducedMotion="user">
+        <GuessStep
+          rival={rivalPhrase}
+          onGuess={(g) => {
+            setGuess(g);
+            setPhase("reveal");
+            track("guess", { answer: g ?? "skip" });
+            track("result_view", { market: values.market, asset: values.asset, tier: verdict.tier });
+          }}
+        />
+      </MotionConfig>
     );
   }
 
@@ -127,35 +149,60 @@ export default function Calculator() {
       })),
   ];
 
+  const sections = [
+    <RaceChart
+      key="race"
+      points={timeline.points}
+      baselineIds={baselines.map((b) => b.id)}
+      buyMonth={values.buyMonth}
+      cpi={allSeries[def.cpiSeriesId]}
+      currency={def.currency}
+    />,
+    <VerdictCard key="verdict" analysis={analysis} verdict={verdict} currency={def.currency} guessLine={guessLine} />,
+    // Share right after the verdict: that's when the reaction is strongest.
+    <SharePanel key="share" values={values} headline={`${summary.subject}: ${summary.title} ${summary.line}`} />,
+    <ResultBars key="bars" items={bars} currency={def.currency} />,
+    <BaselineList key="list" baselines={analysis.baselines} national={analysis.national} currency={def.currency} />,
+    <InsightCards
+      key="insights"
+      analysis={analysis}
+      buyMonth={values.buyMonth}
+      currency={def.currency}
+      costs={values.costs}
+      hasIndexBaseline={baselines.some((b) => b.assetClass === "stocks" || b.assetClass === "foreign-stocks")}
+      pricesRosePct={pricesRosePct}
+    />,
+    <button
+      key="again"
+      type="button"
+      onClick={() => setPhase("form")}
+      className="h-12 w-full rounded-2xl border-2 border-ink bg-card/80 font-semibold"
+    >
+      {en.again}
+    </button>,
+  ];
+
+  // Sections float in one after another instead of the whole page appearing at once.
   return (
-    <div className="space-y-6">
-      <RaceChart
-        points={timeline.points}
-        baselineIds={baselines.map((b) => b.id)}
-        buyMonth={values.buyMonth}
-        cpi={allSeries[def.cpiSeriesId]}
-        currency={def.currency}
-      />
-      <VerdictCard analysis={analysis} verdict={verdict} currency={def.currency} guessLine={guessLine} />
-      {/* Share right after the verdict: that's when the reaction is strongest. */}
-      <SharePanel values={values} headline={`${summary.subject}: ${summary.title} ${summary.line}`} />
-      <ResultBars items={bars} currency={def.currency} />
-      <BaselineList baselines={analysis.baselines} national={analysis.national} currency={def.currency} />
-      <InsightCards
-        analysis={analysis}
-        buyMonth={values.buyMonth}
-        currency={def.currency}
-        costs={values.costs}
-        hasIndexBaseline={baselines.some((b) => b.assetClass === "stocks" || b.assetClass === "foreign-stocks")}
-        pricesRosePct={pricesRosePct}
-      />
-      <button
-        type="button"
-        onClick={() => setPhase("form")}
-        className="h-12 w-full rounded-2xl border-2 border-ink bg-card font-semibold"
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.12 } } }}
+        className="space-y-6"
       >
-        {en.again}
-      </button>
-    </div>
+        {sections.map((section) => (
+          <motion.div
+            key={section.key}
+            variants={{
+              hidden: { opacity: 0, y: 28 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+            }}
+          >
+            {section}
+          </motion.div>
+        ))}
+      </motion.div>
+    </MotionConfig>
   );
 }

@@ -46,7 +46,7 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
   }
 
   return (
-    <section className="rounded-3xl bg-card p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
+    <section className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
       <h2 className="text-lg font-bold">{en.share.panelTitle}</h2>
       <div className="mt-3 flex flex-col gap-4 sm:flex-row">
         <Image

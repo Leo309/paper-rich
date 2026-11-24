@@ -1,4 +1,8 @@
+"use client";
+
+import { motion } from "motion/react";
 import { baselineNames, en } from "@/copy/en";
+import CountUp from "./CountUp";
 import type { Analysis } from "@/lib/engine/analyze";
 import type { Currency } from "@/lib/engine/types";
 import { formatMoney, formatPct } from "@/lib/format";
@@ -27,13 +31,18 @@ export default function VerdictCard({ analysis, verdict, currency, guessLine }: 
       aria-live="polite"
       className="relative overflow-hidden rounded-3xl border-[3px] border-ink bg-meme p-5 shadow-[6px_6px_0_var(--color-ink)] sm:p-6"
     >
-      <p
-        className={`absolute right-3 top-4 rotate-12 rounded-full border-4 px-3 py-1 font-meme text-sm uppercase tracking-wide ${
+      {/* The stamp "slams" onto the card a beat after it appears. */}
+      <motion.p
+        initial={{ scale: 3, opacity: 0, rotate: -25 }}
+        whileInView={{ scale: 1, opacity: 1, rotate: 12 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 520, damping: 17, delay: 0.45 }}
+        className={`absolute right-3 top-4 rounded-full border-4 px-3 py-1 font-meme text-sm uppercase tracking-wide ${
           good ? "border-win text-win" : "border-lose text-lose"
         } bg-white/70`}
       >
         {en.verdict.stamps[verdict.tier]}
-      </p>
+      </motion.p>
 
       <h2 className="max-w-[70%] font-meme text-4xl uppercase leading-none sm:text-5xl">
         {en.verdict.titles[verdict.tier]}
@@ -44,7 +53,7 @@ export default function VerdictCard({ analysis, verdict, currency, guessLine }: 
         <div className="rounded-2xl border-2 border-ink bg-white p-3">
           <p className="text-xs font-semibold text-muted">{en.verdict.realGain}</p>
           <p className="tabular mt-1 text-3xl font-bold leading-none">
-            {analysis.real.gainPct === null ? "—" : formatPct(analysis.real.gainPct)}
+            {analysis.real.gainPct === null ? "—" : <CountUp value={analysis.real.gainPct} />}
           </p>
           {analysis.real.annualizedPct !== null && (
             <p className="tabular mt-1 text-xs text-muted">

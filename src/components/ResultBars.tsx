@@ -40,7 +40,7 @@ function Bar({ item, height, currency }: { item: BarItem; height: number; curren
 export default function ResultBars({ items, currency }: { items: BarItem[]; currency: Currency }) {
   const max = Math.max(...items.map((i) => i.value), 1);
   return (
-    <figure className="rounded-3xl bg-card p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
+    <figure className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
       <figcaption className="text-sm text-muted">{en.bars.title}</figcaption>
       <div className="mt-2 flex items-end justify-around gap-1" style={{ minHeight: MAX_HEIGHT + 70 }}>
         {items.map((item) => (

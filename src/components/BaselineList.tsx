@@ -42,7 +42,7 @@ export default function BaselineList({
   currency: Currency;
 }) {
   return (
-    <section className="rounded-3xl bg-card p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
+    <section className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
       <h2 className="text-lg font-bold">{en.list.title}</h2>
       <ul className="divide-y divide-line">
         {baselines.map((b) => (

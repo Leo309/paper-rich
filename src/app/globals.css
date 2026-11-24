@@ -2,7 +2,7 @@
 
 /* Design tokens: tactile 3D look (style B) with meme accents (style C). */
 @theme {
-  --color-ground: #dde3ee;
+  --color-ground: #eaeef6;
   --color-surface: #f4f6fb;
   --color-card: #ffffff;
   --color-ink: #141a2e;
@@ -28,6 +28,62 @@
 :root {
   /* The page is designed light-first; dark mode comes later. */
   color-scheme: light;
+}
+
+/* Frosted glass for the input and guess cards. Solid fallback where blur isn't supported. */
+.glass {
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow:
+    0 24px 60px -24px rgb(20 26 46 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgb(255 255 255 / 0.92);
+  }
+}
+
+/* Slowly drifting color blobs behind everything. Transform-only, so it stays cheap. */
+@keyframes drift-a {
+  to { transform: translate3d(12vw, 8vh, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  to { transform: translate3d(-10vw, 12vh, 0) scale(0.9); }
+}
+@keyframes drift-c {
+  to { transform: translate3d(8vw, -10vh, 0) scale(1.1); }
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+  animation: 22s ease-in-out infinite alternate;
+}
+
+/* Highlighter sweep under "paper rich" in the headline. */
+@keyframes marker {
+  from { background-size: 0% 42%; }
+  to { background-size: 100% 42%; }
+}
+.marker {
+  background-image: linear-gradient(var(--color-meme), var(--color-meme));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 42%;
+  animation: marker 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Nudge a field that needs fixing. */
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.shake {
+  animation: shake 0.4s ease-in-out;
 }
 
 body {

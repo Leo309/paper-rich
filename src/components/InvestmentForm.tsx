@@ -1,11 +1,14 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useState, type FormEvent } from "react";
-import { en } from "@/copy/en";
-import type { AssetClass, Market } from "@/data/markets";
+import { baselineNames, en } from "@/copy/en";
+import { selectBaselines, type AssetClass, type Market } from "@/data/markets";
+import { inflationColor, shadeFor } from "@/lib/colors";
+import { costFieldsByAsset } from "@/lib/cost-fields";
+import { dataRange } from "@/lib/data";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import { monthsBetween } from "@/lib/engine/months";
-import { dataRange } from "@/lib/data";
 import { formatMonth, parseAmount } from "@/lib/format";
 import type { InvestmentValues } from "@/lib/url-state";
 
@@ -17,13 +20,102 @@ interface Props {
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTH_OPTIONS = MONTHS.map((label, i) => ({ value: String(i + 1).padStart(2, "0"), label }));
 const MARKETS: Market[] = ["us", "ca"];
 const ASSETS: AssetClass[] = ["house", "stocks", "gold", "other"];
 const CURRENCY_SIGN: Record<Market, string> = { us: "US$", ca: "C$" };
 
-const inputClass =
-  "h-12 w-full rounded-xl border-2 border-line bg-surface px-3 text-base text-ink placeholder:text-muted/70 focus:border-ink";
-const labelClass = "mb-1.5 block text-sm font-semibold text-ink";
+// Typical values as hints, so people know the scale each field expects.
+const COST_PLACEHOLDERS: Record<AssetClass, Partial<Record<keyof HoldingCosts, string>>> = {
+  house: { downPaymentPct: "20", mortgageRatePct: "5.5", mortgageYears: "30", upfrontFeesPct: "3", annualHoldingCostPct: "1", monthlyRentIncome: "0" },
+  stocks: { upfrontFeesPct: "0", annualHoldingCostPct: "0.1", monthlyRentIncome: "0" },
+  gold: { upfrontFeesPct: "4", annualHoldingCostPct: "0.5" },
+  other: { upfrontFeesPct: "0", annualHoldingCostPct: "0", monthlyRentIncome: "0" },
+};
+
+const fieldClass =
+  "h-11 w-full rounded-xl border border-white/80 bg-white/70 px-3 text-base text-ink placeholder:text-muted/60 focus:bg-white";
+
+// Underlined "blank" styling shared by the inline dropdowns and amount fields.
+const chipClass = (error: boolean) =>
+  `relative inline-flex items-baseline gap-1 rounded-xl border-b-[3px] px-2 py-0.5 align-baseline leading-[1.2] transition-colors ${
+    error ? "shake border-lose bg-lose-bg" : "border-you bg-white/70 hover:bg-white focus-within:bg-white"
+  }`;
+
+/** An inline dropdown that reads as part of the sentence; a real <select> sits invisibly on top. */
+function ChoiceChip({
+  label,
+  value,
+  options,
+  onChange,
+  error = false,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+  error?: boolean;
+}) {
+  const current = options.find((o) => o.value === value)?.label ?? value;
+  return (
+    <span className={`${chipClass(error)} has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-you`}>
+      <span className="text-you-side">{current}</span>
+      <svg viewBox="0 0 12 12" className="size-[0.45em] self-center text-you-side" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+      {/* Font size 16px+ keeps iOS from zooming in when the picker opens. */}
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="absolute inset-0 cursor-pointer text-base opacity-0"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </span>
+  );
+}
+
+/** A money blank that grows with what you type. */
+function AmountChip({
+  label,
+  sign,
+  value,
+  placeholder,
+  onChange,
+  error,
+  describedBy,
+}: {
+  label: string;
+  sign: string;
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  error: boolean;
+  describedBy?: string;
+}) {
+  return (
+    <span className={chipClass(error)}>
+      <span className="text-[0.55em] font-semibold text-muted">{sign}</span>
+      <input
+        aria-label={label}
+        inputMode="decimal"
+        autoComplete="off"
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={error}
+        aria-describedby={describedBy}
+        style={{ width: `${Math.max(placeholder.length, value.length) + 0.6}ch` }}
+        className="tabular bg-transparent text-you-side placeholder:text-you/45"
+      />
+    </span>
+  );
+}
 
 // Draft fields are kept as strings so people can type freely; we parse on submit.
 function costString(value: number | undefined) {
@@ -51,11 +143,22 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
     annualHoldingCostPct: costString(initial.costs?.annualHoldingCostPct),
     monthlyRentIncome: costString(initial.costs?.monthlyRentIncome),
   });
+  const [fineTuneOpen, setFineTuneOpen] = useState(wasSold || Boolean(initial.costs));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Bumped on every submit so the "shake" animation replays on repeated mistakes.
+  const [attempt, setAttempt] = useState(0);
 
   const firstYear = Number(range.first.slice(0, 4));
   const lastYear = Number(range.last.slice(0, 4));
-  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => String(lastYear - i));
+  const yearOptions = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => {
+    const year = String(lastYear - i);
+    return { value: year, label: year };
+  });
+  const { baselines } = selectBaselines(market, asset);
+  const rivals = [
+    { id: "inflation", name: en.form.inflation, color: inflationColor },
+    ...baselines.map((b) => ({ id: b.id, name: baselineNames[b.id]?.short ?? b.id, color: shadeFor(b.id).main })),
+  ];
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -72,23 +175,28 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
       found.when = en.form.errors.range(formatMonth(range.first), formatMonth(range.last));
     }
 
-    // Optional costs: blank means "not used".
+    // Optional costs: blank means "not used". Only fields shown for this asset are read,
+    // so a mortgage typed while "a home" was selected never leaks into a stock result.
+    const shown = new Set(costFieldsByAsset[asset]);
+    const filled = (key: keyof HoldingCosts) => shown.has(key) && costs[key] !== "";
     const parsed: HoldingCosts = {};
     const percentKeys = ["downPaymentPct", "upfrontFeesPct", "annualHoldingCostPct", "mortgageRatePct"] as const;
     for (const key of percentKeys) {
-      if (costs[key] === "") continue;
+      if (!filled(key)) continue;
       const value = Number(costs[key]);
       if (!Number.isFinite(value) || value < 0 || value > 100) found.costs = en.form.errors.percent;
       else parsed[key] = value;
     }
-    if (costs.mortgageYears !== "") {
+    if (filled("mortgageYears")) {
       const years = Math.round(Number(costs.mortgageYears));
       if (!Number.isFinite(years) || years < 1 || years > 50) found.costs = en.form.errors.term;
       else parsed.mortgageYears = years;
     }
-    if (costs.monthlyRentIncome !== "") parsed.monthlyRentIncome = parseAmount(costs.monthlyRentIncome) ?? 0;
+    if (filled("monthlyRentIncome")) parsed.monthlyRentIncome = parseAmount(costs.monthlyRentIncome) ?? 0;
 
     setErrors(found);
+    setAttempt((a) => a + 1);
+    if (found.costs) setFineTuneOpen(true);
     if (Object.keys(found).length > 0 || !price || !currentValue) return;
     onSubmit({
       market,
@@ -101,213 +209,216 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
     });
   }
 
-  const errorFor = (key: string) =>
-    errors[key] ? (
-      <p id={`${formId}-${key}-error`} className="mt-1.5 text-sm font-medium text-lose">
-        {errors[key]}
-      </p>
-    ) : null;
+  const messages = Object.values(errors);
+  const errorId = `${formId}-errors`;
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="space-y-5 rounded-3xl bg-card p-5 shadow-[0_8px_0_var(--color-line)] sm:p-6"
-    >
-      <fieldset>
-        <legend className={labelClass}>{en.form.market}</legend>
-        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-chip p-1">
-          {MARKETS.map((m) => (
-            <label
-              key={m}
-              className="flex h-11 cursor-pointer items-center justify-center rounded-xl text-sm font-semibold has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-you"
-            >
-              <input
-                type="radio"
-                name="market"
-                value={m}
-                checked={market === m}
-                onChange={() => setMarket(m)}
-                className="sr-only"
-              />
-              {en.form.markets[m]}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+    <form onSubmit={handleSubmit} noValidate className="glass rounded-[28px] p-5 sm:p-7">
+      <p className="text-[1.55rem] font-extrabold leading-[2.15] tracking-tight sm:text-[2rem]">
+        {en.form.sentence.in}{" "}
+        <ChoiceChip
+          key={`year-${errors.when ? attempt : 0}`}
+          label={en.form.aria.year}
+          value={buyYear}
+          options={yearOptions}
+          onChange={setBuyYear}
+          error={Boolean(errors.when)}
+        />
+        {en.form.sentence.bought}{" "}
+        <ChoiceChip
+          label={en.form.aria.asset}
+          value={asset}
+          options={ASSETS.map((a) => ({ value: a, label: en.form.assetPhrases[a] }))}
+          onChange={(v) => setAsset(v as AssetClass)}
+        />{" "}
+        {en.form.sentence.inMarket}{" "}
+        <ChoiceChip
+          label={en.form.aria.market}
+          value={market}
+          options={MARKETS.map((m) => ({ value: m, label: en.form.marketPhrases[m] }))}
+          onChange={(v) => setMarket(v as Market)}
+        />{" "}
+        {en.form.sentence.for}{" "}
+        <AmountChip
+          key={`paid-${errors.paid ? attempt : 0}`}
+          label={en.form.aria.paid}
+          sign={CURRENCY_SIGN[market]}
+          value={paid}
+          placeholder="350k"
+          onChange={setPaid}
+          error={Boolean(errors.paid)}
+          describedBy={messages.length ? errorId : undefined}
+        />
+        {sold ? (
+          <>
+            {en.form.sentence.soldIn}{" "}
+            <ChoiceChip
+              label={en.form.aria.soldYear}
+              value={soldYear}
+              options={yearOptions}
+              onChange={setSoldYear}
+              error={Boolean(errors.when)}
+            />{" "}
+            {en.form.sentence.soldFor}{" "}
+          </>
+        ) : (
+          <>{en.form.sentence.today} </>
+        )}
+        <AmountChip
+          key={`worth-${errors.worth ? attempt : 0}`}
+          label={sold ? en.form.worthSold : en.form.aria.worth}
+          sign={CURRENCY_SIGN[market]}
+          value={worth}
+          placeholder="700k"
+          onChange={setWorth}
+          error={Boolean(errors.worth)}
+          describedBy={messages.length ? errorId : undefined}
+        />
+        {en.form.sentence.end}
+      </p>
+      <p className="mt-1 text-xs text-muted">{en.form.amountHint}</p>
 
-      <fieldset>
-        <legend className={labelClass}>{en.form.asset}</legend>
-        <div className="grid grid-cols-2 gap-2">
-          {ASSETS.map((a) => (
-            <label
-              key={a}
-              className="flex h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-line bg-surface text-sm font-semibold transition-transform active:translate-y-0.5 has-[:checked]:border-ink has-[:checked]:bg-meme has-[:checked]:shadow-[0_4px_0_var(--color-ink)] has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-you"
-            >
-              <input
-                type="radio"
-                name="asset"
-                value={a}
-                checked={asset === a}
-                onChange={() => setAsset(a)}
-                className="sr-only"
-              />
-              {en.form.assets[a]}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <AnimatePresence>
+        {messages.length > 0 && (
+          <motion.ul
+            id={errorId}
+            role="alert"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="mt-3 space-y-1 text-sm font-semibold text-lose"
+          >
+            {messages.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
 
-      <fieldset aria-describedby={errors.when ? `${formId}-when-error` : undefined}>
-        <legend className={labelClass}>{en.form.bought}</legend>
-        <div className="grid grid-cols-2 gap-2">
-          <label>
-            <span className="sr-only">{en.form.month}</span>
-            <select className={inputClass} value={buyMon} onChange={(e) => setBuyMon(e.target.value)}>
-              {MONTHS.map((name, i) => (
-                <option key={name} value={String(i + 1).padStart(2, "0")}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="sr-only">{en.form.year}</span>
-            <select className={inputClass} value={buyYear} onChange={(e) => setBuyYear(e.target.value)}>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        {errorFor("when")}
-      </fieldset>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor={`${formId}-paid`} className={labelClass}>
-            {en.form.paid}
-          </label>
-          <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">
-              {CURRENCY_SIGN[market]}
-            </span>
-            <input
-              id={`${formId}-paid`}
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="350k"
-              value={paid}
-              onChange={(e) => setPaid(e.target.value)}
-              aria-invalid={Boolean(errors.paid)}
-              aria-describedby={errors.paid ? `${formId}-paid-error` : `${formId}-hint`}
-              className={`${inputClass} pl-12 tabular`}
-            />
-          </div>
-          {errorFor("paid")}
-        </div>
-        <div>
-          <label htmlFor={`${formId}-worth`} className={labelClass}>
-            {sold ? en.form.worthSold : en.form.worth}
-          </label>
-          <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">
-              {CURRENCY_SIGN[market]}
-            </span>
-            <input
-              id={`${formId}-worth`}
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="700k"
-              value={worth}
-              onChange={(e) => setWorth(e.target.value)}
-              aria-invalid={Boolean(errors.worth)}
-              aria-describedby={errors.worth ? `${formId}-worth-error` : `${formId}-hint`}
-              className={`${inputClass} pl-12 tabular`}
-            />
-          </div>
-          {errorFor("worth")}
-        </div>
-        <p id={`${formId}-hint`} className="-mt-2 text-xs text-muted sm:col-span-2">
-          {en.form.amountHint}
-        </p>
+      <div className="mt-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{en.form.racing}</p>
+        <ul className="mt-2 flex flex-wrap gap-2">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {rivals.map((r) => (
+              <motion.li
+                key={r.id}
+                layout
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.6 }}
+                transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                className="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-3 py-1 text-sm font-semibold"
+              >
+                <span className="size-2.5 rounded-full" style={{ background: r.color }} aria-hidden="true" />
+                {r.name}
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
       </div>
 
-      <details className="group rounded-2xl border-2 border-dashed border-line p-4 open:border-solid open:bg-surface">
-        <summary className="cursor-pointer list-none text-sm font-semibold">
-          <span className="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>
-          {en.form.extras}
-          <span className="mt-1 block pl-5 text-xs font-normal text-muted">{en.form.extrasHint}</span>
-        </summary>
-        <div className="mt-4 space-y-4">
-          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
-            <input
-              type="checkbox"
-              checked={sold}
-              onChange={(e) => setSold(e.target.checked)}
-              className="size-5 accent-ink"
-            />
-            {en.form.sold}
-          </label>
-          {sold && (
-            <div className="grid grid-cols-2 gap-2">
-              <label>
-                <span className={labelClass}>{en.form.soldIn}</span>
-                <select className={inputClass} value={soldMon} onChange={(e) => setSoldMon(e.target.value)}>
-                  {MONTHS.map((name, i) => (
-                    <option key={name} value={String(i + 1).padStart(2, "0")}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span className={`${labelClass} invisible`}>{en.form.year}</span>
-                <select className={inputClass} value={soldYear} onChange={(e) => setSoldYear(e.target.value)}>
-                  {years.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          )}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                ["downPaymentPct", en.form.downPayment, "20"],
-                ["mortgageRatePct", en.form.rate, "5.5"],
-                ["mortgageYears", en.form.term, "30"],
-                ["upfrontFeesPct", en.form.fees, "3"],
-                ["annualHoldingCostPct", en.form.upkeep, "1"],
-                ["monthlyRentIncome", en.form.rent, "0"],
-              ] as const
-            ).map(([key, label, placeholder]) => (
-              <label key={key} className="block">
-                <span className="mb-1 block text-xs font-semibold text-muted">{label}</span>
-                <input
-                  inputMode="decimal"
-                  placeholder={placeholder}
-                  value={costs[key]}
-                  onChange={(e) => setCosts((prev) => ({ ...prev, [key]: e.target.value }))}
-                  className={`${inputClass} h-11 tabular`}
-                />
-              </label>
-            ))}
-          </div>
-          {errorFor("costs")}
-        </div>
-      </details>
-
       <button
-        type="submit"
-        className="h-14 w-full rounded-2xl bg-ink font-meme text-xl uppercase tracking-wider text-meme shadow-[0_6px_0_#000] transition-transform active:translate-y-1 active:shadow-[0_2px_0_#000]"
+        type="button"
+        aria-expanded={fineTuneOpen}
+        aria-controls={`${formId}-fine`}
+        onClick={() => setFineTuneOpen((open) => !open)}
+        className="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold"
       >
-        {en.form.submit}
+        <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
+          <path d="M3 6h9M15 6h2M3 14h3M9 14h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="13.5" cy="6" r="2" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="7.5" cy="14" r="2" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        {en.form.fineTune}
+        <span className="font-normal text-muted">· {en.form.fineTuneHint}</span>
+        <motion.span animate={{ rotate: fineTuneOpen ? 90 : 0 }} aria-hidden="true">
+          ▸
+        </motion.span>
       </button>
+
+      <AnimatePresence initial={false}>
+        {fineTuneOpen && (
+          <motion.div
+            id={`${formId}-fine`}
+            key="fine-tune"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-4 pb-1 pt-2">
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-muted">{en.form.buyMonth}</span>
+                  <select className={fieldClass} value={buyMon} onChange={(e) => setBuyMon(e.target.value)}>
+                    {MONTH_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex items-end gap-3 pb-2 text-sm font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={sold}
+                    onChange={(e) => setSold(e.target.checked)}
+                    className="size-5 accent-ink"
+                  />
+                  {en.form.sold}
+                </label>
+                {sold && (
+                  <label className="col-span-2 block sm:col-span-1">
+                    <span className="mb-1 block text-xs font-semibold text-muted">{en.form.soldIn}</span>
+                    <select className={fieldClass} value={soldMon} onChange={(e) => setSoldMon(e.target.value)}>
+                      {MONTH_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+
+              <div>
+                <p className="text-sm font-semibold">{en.form.extras[asset]}</p>
+                <p className="text-xs text-muted">{en.form.extrasHint[asset]}</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {costFieldsByAsset[asset].map((key) => (
+                    <label key={key} className="block">
+                      <span className="mb-1 block text-xs font-semibold text-muted">{en.form.costLabels[asset][key]}</span>
+                      <input
+                        inputMode="decimal"
+                        placeholder={COST_PLACEHOLDERS[asset][key]}
+                        value={costs[key]}
+                        onChange={(e) => setCosts((prev) => ({ ...prev, [key]: e.target.value }))}
+                        className={`${fieldClass} tabular`}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.button
+        type="submit"
+        whileHover={{ y: -2 }}
+        whileTap={{ y: 4, boxShadow: "0 2px 0 #000" }}
+        className="group relative mt-5 flex h-16 w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-ink font-meme text-2xl uppercase tracking-wider text-meme shadow-[0_6px_0_#000]"
+      >
+        {/* A light sweep across the button on hover. */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/15 transition-transform duration-700 group-hover:translate-x-[520%]"
+        />
+        {en.form.submit}
+        <span aria-hidden="true">→</span>
+      </motion.button>
     </form>
   );
 }

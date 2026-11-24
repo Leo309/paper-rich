@@ -10,6 +10,8 @@ import {
   type inferParserType,
 } from "nuqs/server";
 import type { AssetClass, Market } from "@/data/markets";
+import { pickCosts } from "@/lib/cost-fields";
+import { dataRange } from "@/lib/data";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import type { MonthKey } from "@/lib/engine/types";
 
@@ -45,9 +47,28 @@ export type UrlState = inferParserType<typeof urlParsers>;
 export const loadUrlState = createLoader(urlParsers);
 const serialize = createSerializer(urlParsers);
 
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+const MAX_AMOUNT = 1e12;
+const within = (n: number, min: number, max: number) => Number.isFinite(n) && n >= min && n <= max;
+
+/**
+ * Turn URL state into investment values, or null when anything is missing or out of
+ * bounds. The URL is untrusted input (anyone can craft a share link), so months must sit
+ * inside the market's data and every number must be finite and sane — this keeps the
+ * work per request small and stops broken links from crashing the page.
+ */
 export function valuesFromUrl(q: UrlState): InvestmentValues | null {
-  if (!q.m || !q.a || !q.b || !q.e || !q.p || !q.v) return null;
+  if (!q.m || !q.a || !q.b || !q.e || q.p === null || q.v === null) return null;
+  if (!MONTH.test(q.b) || !MONTH.test(q.e)) return null;
+  const range = dataRange(q.m);
+  if (q.b < range.first || q.e > range.last || q.e <= q.b) return null;
+  if (!within(q.p, Number.MIN_VALUE, MAX_AMOUNT) || !within(q.v, 0, MAX_AMOUNT)) return null;
+
   const costs: HoldingCosts = {};
+  const percent = (n: number | null) => n === null || within(n, 0, 100);
+  if (!percent(q.dp) || !percent(q.r) || !percent(q.f) || !percent(q.h)) return null;
+  if (q.t !== null && !within(q.t, 1, 50)) return null;
+  if (q.rent !== null && !within(q.rent, 0, MAX_AMOUNT)) return null;
   if (q.dp !== null) costs.downPaymentPct = q.dp;
   if (q.r !== null) costs.mortgageRatePct = q.r;
   if (q.t !== null) costs.mortgageYears = q.t;
@@ -61,7 +82,7 @@ export function valuesFromUrl(q: UrlState): InvestmentValues | null {
     endMonth: q.e,
     price: q.p,
     currentValue: q.v,
-    costs: Object.keys(costs).length > 0 ? costs : undefined,
+    costs: pickCosts(q.a, costs),
   };
 }
 

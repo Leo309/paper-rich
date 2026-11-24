@@ -128,7 +128,7 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
   const done = progress >= n - 1;
 
   return (
-    <section className="rounded-3xl bg-card p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
+    <section className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div className="tabular text-5xl font-bold leading-none tracking-tight sm:text-6xl">
           {points[Math.min(index, n - 1)].month.slice(0, 4)}

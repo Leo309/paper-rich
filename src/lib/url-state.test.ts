@@ -55,9 +55,38 @@ describe("shareQuery", () => {
   });
 });
 
+describe("valuesFromUrl rejects links that are broken or abusive", () => {
+  // Every case would otherwise reach the engine; months far outside the data could
+  // make one request loop over thousands of years (cheap denial of service).
+  const base = "m=us&a=house&b=2010-01&e=2025-12&p=100&v=200";
+  const read = (query: string) => valuesFromUrl(loadUrlState(`?${query}`));
+
+  it("accepts a normal link", () => {
+    expect(read(base)).not.toBeNull();
+  });
+
+  it.each([
+    ["months outside the available data", "m=us&a=house&b=0001-01&e=9999-12&p=100&v=200"],
+    ["an impossible month", "m=us&a=house&b=2010-13&e=2025-12&p=100&v=200"],
+    ["an end that is not after the purchase", "m=us&a=house&b=2020-01&e=2020-01&p=100&v=200"],
+    ["a negative price", "m=us&a=house&b=2010-01&e=2025-12&p=-5&v=200"],
+    ["an absurdly large value", "m=us&a=house&b=2010-01&e=2025-12&p=100&v=1e20"],
+    ["a mortgage term of a million years", `${base}&dp=20&r=5&t=1000000`],
+    ["a percentage above 100", `${base}&dp=250`],
+    ["negative rent", `${base}&rent=-10`],
+  ])("rejects %s", (_label, query) => {
+    expect(read(query)).toBeNull();
+  });
+});
+
 describe("valuesFromUrl", () => {
   it("returns null until every required field is present", () => {
     expect(valuesFromUrl(loadUrlState("?m=us&a=house&b=2010-01&e=2025-12&p=100"))).toBeNull();
+  });
+
+  it("ignores cost fields that don't apply to the asset, like a mortgage on stocks", () => {
+    const read = valuesFromUrl(loadUrlState("?m=us&a=stocks&b=2010-01&e=2025-12&p=100&v=250&dp=20&r=5&t=30&h=0.2"));
+    expect(read?.costs).toEqual({ annualHoldingCostPct: 0.2 });
   });
 
   it("reads a link without costs as a plain purchase", () => {

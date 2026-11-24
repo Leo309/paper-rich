@@ -1,4 +1,5 @@
 import type { AssetClass, Market } from "@/data/markets";
+import type { HoldingCosts } from "@/lib/engine/cashflows";
 import type { Tier, CommentKey } from "@/lib/verdict";
 
 // All user-facing English copy lives here. When Chinese arrives, add zh.ts with the
@@ -22,9 +23,40 @@ export const en = {
   hero: {
     kicker: "The investment reality check",
     title: "Did it make you rich, or just paper rich?",
+    // Same headline split so "paper rich" can get the highlighter treatment.
+    titleParts: ["Did it make you rich, or just ", "paper rich", "?"] as const,
     body: "A number that went up isn't a win. We check yours against inflation and against what most people would have done with the same money.",
   },
   form: {
+    // The form reads as one sentence: "In [2010], I bought [a home] in [the US] for [$350k]. ..."
+    sentence: {
+      in: "In",
+      bought: ", I bought",
+      inMarket: "in",
+      for: "for",
+      today: ". Today it's worth",
+      soldIn: ". I sold it in",
+      soldFor: "for",
+      end: ".",
+    },
+    assetPhrases: { house: "a home", stocks: "stocks", gold: "gold", other: "something else" } satisfies Record<
+      AssetClass,
+      string
+    >,
+    marketPhrases: { us: "the US", ca: "Canada" } satisfies Record<Market, string>,
+    aria: {
+      year: "Year you bought it",
+      asset: "What you bought",
+      market: "Country",
+      paid: "What you paid",
+      worth: "What it's worth now",
+      soldYear: "Year you sold it",
+    },
+    racing: "We'll race it against",
+    inflation: "Inflation",
+    fineTune: "Fine-tune",
+    fineTuneHint: "Month, already sold, fees",
+    buyMonth: "Month you bought it",
     market: "Where",
     markets: { us: "United States", ca: "Canada" } satisfies Record<Market, string>,
     asset: "What did you buy?",
@@ -39,17 +71,47 @@ export const en = {
     worth: "What it's worth now",
     worthSold: "What you sold it for",
     amountHint: "Shorthand works: 400k, 1.2m",
-    extras: "Add real-world costs (optional)",
-    extrasHint: "Mortgage, fees, upkeep, rent. Leave blank to skip.",
+    // The optional costs section, worded for each kind of asset (same math underneath).
+    extras: {
+      house: "Add mortgage, fees, upkeep and rent (optional)",
+      stocks: "Add fees and cash dividends (optional)",
+      gold: "Add dealer premium and storage (optional)",
+      other: "Add fees and income (optional)",
+    } satisfies Record<AssetClass, string>,
+    extrasHint: {
+      house: "Leave blank to skip. Rent saved by living there counts too.",
+      stocks: "Leave blank to skip. Reinvested dividends are already in today's value, so only add dividends you took as cash.",
+      gold: "Leave blank to skip.",
+      other: "Leave blank to skip.",
+    } satisfies Record<AssetClass, string>,
     sold: "Already sold it?",
     soldIn: "Sold in",
-    downPayment: "Down payment (%)",
-    rate: "Mortgage rate (%)",
-    term: "Mortgage term (years)",
-    fees: "One-time buying fees (% of price)",
-    upkeep: "Yearly upkeep and taxes (% of price)",
-    rent: "Monthly rent received or saved",
-    submit: "Judge my investment",
+    costLabels: {
+      house: {
+        downPaymentPct: "Down payment (%)",
+        mortgageRatePct: "Mortgage rate (%)",
+        mortgageYears: "Mortgage term (years)",
+        upfrontFeesPct: "Closing costs and taxes (% of price)",
+        annualHoldingCostPct: "Yearly upkeep, insurance, property tax (% of price)",
+        monthlyRentIncome: "Monthly rent received or saved",
+      },
+      stocks: {
+        upfrontFeesPct: "Trading fees when buying (% of amount)",
+        annualHoldingCostPct: "Yearly fund fees / expense ratio (%)",
+        monthlyRentIncome: "Dividends taken as cash, per month",
+      },
+      gold: {
+        upfrontFeesPct: "Dealer premium over spot (% of price)",
+        annualHoldingCostPct: "Yearly storage and insurance (% of price)",
+      },
+      other: {
+        upfrontFeesPct: "One-time fees (% of price)",
+        annualHoldingCostPct: "Yearly costs (% of price)",
+        monthlyRentIncome: "Monthly income received",
+      },
+      // Widened on purpose so the form can look labels up by any cost key.
+    } as Record<AssetClass, Partial<Record<keyof HoldingCosts, string>>>,
+    submit: "Judge it",
     errors: {
       paid: "Enter what you paid, e.g. 350k.",
       worth: "Enter what it's worth, e.g. 600k.",
