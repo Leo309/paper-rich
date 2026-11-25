@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareLinks } from "./share-links";
+import { shareLinks, shareRoute } from "./share-links";
 
 const url = "https://paperrich.app/r?m=us&a=house&p=100&v=200";
 const text = "My 2010 home: Rich-ish. Did yours actually make you rich?";
@@ -33,5 +33,35 @@ describe("shareLinks", () => {
     // If the inner URL were not encoded, its "&a=house" would leak out as a separate parameter.
     expect(param(links.facebook, "a")).toBeNull();
     expect(new URL(param(links.facebook, "u") as string).searchParams.get("a")).toBe("house");
+  });
+});
+
+describe("shareRoute", () => {
+  const phone = { phone: true, canShareFiles: true, canShareUrl: true };
+  const computer = { phone: false, canShareFiles: true, canShareUrl: true };
+
+  it("hands Instagram the image through the phone's share sheet, where Stories live", () => {
+    expect(shareRoute("instagram", phone)).toBe("sheet-image");
+  });
+
+  it("saves the image for Instagram on a computer, since only the app can post Stories", () => {
+    expect(shareRoute("instagram", computer)).toBe("save-image");
+    expect(shareRoute("instagram", { ...phone, canShareFiles: false })).toBe("save-image");
+  });
+
+  it("opens Facebook from the phone's share sheet, because the web sharer fails in mobile browsers", () => {
+    expect(shareRoute("facebook", phone)).toBe("sheet-link");
+    expect(shareRoute("facebook", { ...phone, canShareUrl: false })).toBe("web-link");
+  });
+
+  it("keeps the web sharer for Facebook on a computer, where it works", () => {
+    expect(shareRoute("facebook", computer)).toBe("web-link");
+  });
+
+  it("keeps web links for platforms whose links open the app on phones", () => {
+    for (const p of ["x", "linkedin", "whatsapp", "reddit"] as const) {
+      expect(shareRoute(p, phone)).toBe("web-link");
+      expect(shareRoute(p, computer)).toBe("web-link");
+    }
   });
 });

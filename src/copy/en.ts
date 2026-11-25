@@ -228,6 +228,8 @@ export const en = {
     copied: "Copied!",
     newTab: "(opens in a new tab)",
     instagramHint: "Image saved. Open Instagram and add it to your Story or a post.",
+    instagramDesktopHint:
+      "Image saved. Instagram only posts Stories from its phone app: open this page on your phone and tap Instagram, or send yourself the image.",
     previewAlt: "Preview of your share image",
     landingKicker: "Someone checked their investment",
     landingCta: "Check yours",

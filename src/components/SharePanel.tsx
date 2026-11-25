@@ -2,10 +2,10 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { en } from "@/copy/en";
 import { track } from "@/lib/analytics";
-import { shareLinks } from "@/lib/share-links";
+import { shareLinks, shareRoute, type ShareDevice } from "@/lib/share-links";
 import { shareQuery, type InvestmentValues } from "@/lib/url-state";
 import BrandIcon from "./BrandIcon";
 
@@ -22,6 +22,19 @@ const INSTAGRAM_BG = "linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF)";
 const tileClass = "group flex flex-col items-center gap-1.5 text-xs font-semibold";
 const circleClass =
   "flex size-12 items-center justify-center rounded-full text-white shadow-[0_4px_0_rgb(20_26_46/0.25)] transition-transform group-hover:-translate-y-0.5 group-active:translate-y-0.5";
+
+const PNG_PROBE = typeof File === "undefined" ? null : new File([""], "probe.png", { type: "image/png" });
+
+function detectDevice(): ShareDevice {
+  const phone = window.matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints > 0;
+  return {
+    phone,
+    canShareFiles: !!PNG_PROBE && !!navigator.canShare?.({ files: [PNG_PROBE] }),
+    canShareUrl: typeof navigator.share === "function",
+  };
+}
+
+const isAbort = (error: unknown) => error instanceof DOMException && error.name === "AbortError";
 
 function Tile({ label, bg, icon, children }: { label: string; bg: string; icon: ReactNode; children?: ReactNode }) {
   return (
@@ -46,6 +59,28 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
   const text = `${headline} ${en.share.cta}`;
   const links = shareLinks(shareUrl, text);
 
+  // This panel only renders in the browser (it reads window above), so detect once up front.
+  const [device] = useState(detectDevice);
+
+  // iPhones only open the share sheet straight from a tap, so a download inside the tap handler
+  // makes it fail. Fetch the image ahead of time (the preview above already warms the cache).
+  const imageFile = useRef<File | null>(null);
+  const wantsImage = device.phone && device.canShareFiles;
+  useEffect(() => {
+    imageFile.current = null;
+    if (!wantsImage) return;
+    let live = true;
+    fetch(storyImage)
+      .then((r) => r.blob())
+      .then((blob) => {
+        if (live) imageFile.current = new File([blob], "paper-rich.png", { type: "image/png" });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [storyImage, wantsImage]);
+
   function saveImage() {
     const a = document.createElement("a");
     a.href = storyImage;
@@ -53,22 +88,39 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
     a.click();
   }
 
-  // Instagram has no web share link: hand the image to the phone's share sheet (where
-  // Instagram Stories and Feed appear); on a computer, save it and explain the last step.
+  // Instagram has no web share link and only its app can post a Story. On a phone, hand the
+  // image to the share sheet (pick Instagram, then Story); on a computer, save it and explain.
   async function shareToInstagram() {
     track("share", { method: "instagram", amounts: showAmounts });
-    try {
-      const blob = await (await fetch(storyImage)).blob();
-      const file = new File([blob], "paper-rich.png", { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text });
+    if (shareRoute("instagram", device) === "sheet-image") {
+      try {
+        const file =
+          imageFile.current ??
+          new File([await (await fetch(storyImage)).blob()], "paper-rich.png", { type: "image/png" });
+        // Files only: some apps, Instagram among them, drop out of the sheet when text is attached.
+        await navigator.share({ files: [file] });
         return;
+      } catch (error) {
+        if (isAbort(error)) return; // closed the sheet
       }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return; // closed the sheet
+      saveImage();
+      setHint(en.share.instagramHint);
+      return;
     }
     saveImage();
-    setHint(en.share.instagramHint);
+    setHint(en.share.instagramDesktopHint);
+  }
+
+  // Facebook's web sharer often fails in phone browsers; the share sheet opens the app instead.
+  async function shareLink(event: MouseEvent<HTMLAnchorElement>, id: (typeof LINK_TARGETS)[number]["id"]) {
+    track("share", { method: id, amounts: showAmounts });
+    if (shareRoute(id, device) !== "sheet-link") return; // follow the link
+    event.preventDefault();
+    try {
+      await navigator.share({ url: shareUrl });
+    } catch (error) {
+      if (!isAbort(error)) window.open(links[id], "_blank", "noopener,noreferrer");
+    }
   }
 
   async function copyLink() {
@@ -115,7 +167,7 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
               href={links[t.id]}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track("share", { method: t.id, amounts: showAmounts })}
+              onClick={(e) => shareLink(e, t.id)}
               className={tileClass}
             >
               <Tile label={t.label} bg={t.bg} icon={<BrandIcon name={t.id} className="size-5" />}>
@@ -135,7 +187,7 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
               href={links[t.id]}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track("share", { method: t.id, amounts: showAmounts })}
+              onClick={(e) => shareLink(e, t.id)}
               className={tileClass}
             >
               <Tile label={t.label} bg={t.bg} icon={<BrandIcon name={t.id} className="size-5" />}>
