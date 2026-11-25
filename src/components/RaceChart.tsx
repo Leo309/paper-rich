@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useInView } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { baselineNames, en } from "@/copy/en";
 import { inflationColor, shadeFor } from "@/lib/colors";
 import { toBaseMonthMoney } from "@/lib/engine/real";
@@ -45,10 +46,13 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
   const [mode, setMode] = useState<"paper" | "real">("paper");
   const [progress, setProgress] = useState(() => (prefersReducedMotion() ? n - 1 : 0));
   const [run, setRun] = useState(0);
+  // The chart sits below the verdict, so the race waits until it scrolls into view.
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
 
   // Play the race once per `run`: roughly a third of a second per year, 3–8 seconds total.
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (!inView || prefersReducedMotion()) return;
     const duration = Math.min(8000, Math.max(3000, n * 350));
     let start: number | null = null;
     let frame = 0;
@@ -60,7 +64,7 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [n, run]);
+  }, [n, run, inView]);
 
   const lines = useMemo(() => {
     // "After inflation" restates every value in money of the purchase month.
@@ -128,7 +132,7 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
   const done = progress >= n - 1;
 
   return (
-    <section className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
+    <section ref={ref} className="rounded-3xl bg-card/85 p-4 shadow-[0_8px_0_var(--color-line)] sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div className="tabular text-5xl font-bold leading-none tracking-tight sm:text-6xl">
           {points[Math.min(index, n - 1)].month.slice(0, 4)}

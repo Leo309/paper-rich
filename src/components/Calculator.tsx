@@ -133,6 +133,10 @@ export default function Calculator() {
   ];
 
   const sections = [
+    <VerdictCard key="verdict" analysis={analysis} verdict={verdict} currency={def.currency} guessLine={guessLine} />,
+    // Verdict first, share right under it: that's when the reaction is strongest.
+    <SharePanel key="share" values={values} headline={`${summary.subject}: ${summary.title} ${summary.line}`} />,
+    // The race replays how it happened, once the verdict and share buttons are in view.
     <RaceChart
       key="race"
       points={timeline.points}
@@ -141,9 +145,6 @@ export default function Calculator() {
       cpi={allSeries[def.cpiSeriesId]}
       currency={def.currency}
     />,
-    <VerdictCard key="verdict" analysis={analysis} verdict={verdict} currency={def.currency} guessLine={guessLine} />,
-    // Share right after the verdict: that's when the reaction is strongest.
-    <SharePanel key="share" values={values} headline={`${summary.subject}: ${summary.title} ${summary.line}`} />,
     <ResultBars key="bars" items={bars} currency={def.currency} />,
     <BaselineList key="list" baselines={analysis.baselines} national={analysis.national} currency={def.currency} />,
     <InsightCards

@@ -18,6 +18,7 @@ const analysis = (nominalGain: number, realGain: number | null, baselines: Basel
   inflationBreakEven: 150,
   baselines,
   national: null,
+  sp500: null,
 });
 
 describe("verdictFor", () => {

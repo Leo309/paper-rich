@@ -14,6 +14,7 @@ const analysis: Analysis = {
     { id: "us-gold", endValue: null, annualizedPct: null, difference: null, outcome: "insufficient" },
   ],
   national: null,
+  sp500: null,
 };
 
 describe("buildShareSummary", () => {

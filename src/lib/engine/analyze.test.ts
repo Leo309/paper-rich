@@ -60,6 +60,20 @@ describe("analyzeInvestment", () => {
     expect(result.national?.difference).toBeCloseTo(-120, 6);
   });
 
+  it("always measures the gap against the S&P 500, even when it is not in the comparison set", () => {
+    // 400 CAD = 380.95 USD in 2010 -> x5 = 1904.76 USD -> 2742.86 CAD in 2025.
+    const gold = analyzeInvestment({
+      market: "ca",
+      asset: "gold",
+      investment: { buyMonth: "2010-01", endMonth: "2025-01", price: 400, currentValue: 800 },
+      series: { ...series, "us/gold-usd": monthly("us/gold-usd", "USD", { "2010-01": 1, "2025-01": 2 }) },
+    });
+    expect(gold.baselines.map((b) => b.id)).not.toContain("ca-sp500");
+    expect(gold.sp500?.id).toBe("ca-sp500");
+    expect(gold.sp500?.difference).toBeCloseTo(800 - 2742.857, 2);
+    expect(gold.sp500?.outcome).toBe("lose");
+  });
+
   it("counts rent received as part of the return instead of shrinking the money put in", () => {
     const flat = monthly("ca/cpi", null, Object.fromEntries(
       Array.from({ length: 13 }, (_, i) => [`${i === 12 ? "2021-01" : `2020-${String(i + 1).padStart(2, "0")}`}`, 100]),

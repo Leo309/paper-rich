@@ -34,9 +34,16 @@ npm run dev          # dev server (port 3000)
 npx vitest run       # tests
 npm run lint
 npm run build
+npm run dev:vinext      # same app on vinext/Vite inside workerd (port 3001)
+npm run build:vinext    # Cloudflare Workers build (.cloudflare/output)
+npm run deploy:vinext   # build + deploy to Cloudflare Workers
 cd data-pipeline && uv run python build_series.py && uv run pytest   # refresh data
 ```
 
 ## Deployment
-Vercel project `paper-rich`. Production domain `paperrich.app` (DNS on Cloudflare,
-CNAME records with proxy off); `www` redirects to the apex.
+Moving from Vercel (Hobby forbids commercial use) to Cloudflare Workers free plan via vinext:
+`vite.config.ts` + `cloudflare.config.ts` (Worker `paper-rich`, logs redact query strings).
+`src/proxy.ts` redirects www and the old realreturns.skynexdigital.com to the apex, keeping
+the query. Steps and cut-over plan: `docs/cloudflare-迁移.md`. Until cut-over, production is
+still Vercel project `paper-rich`; domain `paperrich.app` (DNS on Cloudflare). Keep the
+app working under both `next build` and `vite build`.
