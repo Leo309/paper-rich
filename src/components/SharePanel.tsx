@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { en } from "@/copy/en";
 import { track } from "@/lib/analytics";
-import { shareLinks, shareRoute, type ShareDevice } from "@/lib/share-links";
+import { appLinks, shareLinks, shareRoute, type ShareDevice } from "@/lib/share-links";
 import { shareQuery, type InvestmentValues } from "@/lib/url-state";
 import BrandIcon from "./BrandIcon";
 
@@ -32,6 +32,22 @@ function detectDevice(): ShareDevice {
     canShareFiles: !!PNG_PROBE && !!navigator.canShare?.({ files: [PNG_PROBE] }),
     canShareUrl: typeof navigator.share === "function",
   };
+}
+
+/**
+ * Open an app link. If the app isn't installed the page stays in view, so fall back to the
+ * web link in the same tab after a moment.
+ */
+function openApp(appUrl: string, webUrl: string) {
+  const timer = window.setTimeout(() => {
+    if (document.visibilityState === "visible") window.location.assign(webUrl);
+  }, 1500);
+  const cancel = () => {
+    if (document.visibilityState === "hidden") window.clearTimeout(timer);
+  };
+  document.addEventListener("visibilitychange", cancel, { once: true });
+  window.addEventListener("pagehide", () => window.clearTimeout(timer), { once: true });
+  window.location.assign(appUrl);
 }
 
 const isAbort = (error: unknown) => error instanceof DOMException && error.name === "AbortError";
@@ -111,15 +127,22 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
     setHint(en.share.instagramDesktopHint);
   }
 
-  // Facebook's web sharer often fails in phone browsers; the share sheet opens the app instead.
+  // On a phone every button should land in the installed app, not a web page in the browser.
+  // WhatsApp and X open their app composer; the rest go through the share sheet.
   async function shareLink(event: MouseEvent<HTMLAnchorElement>, id: (typeof LINK_TARGETS)[number]["id"]) {
     track("share", { method: id, amounts: showAmounts });
-    if (shareRoute(id, device) !== "sheet-link") return; // follow the link
+    const route = shareRoute(id, device);
+    if (route === "web-link") return; // follow the link
     event.preventDefault();
+    if (route === "app-link") {
+      openApp(appLinks(shareUrl, text)[id as "whatsapp" | "x"], links[id]);
+      return;
+    }
     try {
-      await navigator.share({ url: shareUrl });
+      // Facebook ignores the text and builds the post from the link's preview.
+      await navigator.share(id === "facebook" ? { url: shareUrl } : { text, url: shareUrl });
     } catch (error) {
-      if (!isAbort(error)) window.open(links[id], "_blank", "noopener,noreferrer");
+      if (!isAbort(error)) window.location.assign(links[id]);
     }
   }
 
