@@ -7,7 +7,7 @@ people in their market would pick, then produces a shareable verdict. Live at pa
 English only; markets: US and Canada (China/Chinese and other countries come later).
 
 ## Architecture
-- **Next.js 16 App Router** with Cache Components. Read `node_modules/next/dist/docs/` before
+- **Next.js 16 App Router** (no `cacheComponents`: vinext on Workers would need a KV cache for it). Read `node_modules/next/dist/docs/` before
   using unfamiliar APIs (see AGENTS.md); e.g. middleware is `proxy.ts` in Next 16.
 - **Routes:** `/` (calculator), `/r` (share landing, dynamic metadata), `/api/og` (share
   images via `next/og`), `/privacy`, `/terms`.
