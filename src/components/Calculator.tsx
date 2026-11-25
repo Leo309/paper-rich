@@ -15,6 +15,7 @@ import { buildShareSummary } from "@/lib/share-summary";
 import { urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@/lib/url-state";
 import { verdictFor } from "@/lib/verdict";
 import BaselineList from "./BaselineList";
+import { ResultFeedback } from "./FeedbackLink";
 import GuessStep, { type Guess } from "./GuessStep";
 import Hero from "./Hero";
 import InsightCards from "./InsightCards";
@@ -147,6 +148,9 @@ export default function Calculator() {
     />,
     <ResultBars key="bars" items={bars} currency={def.currency} />,
     <BaselineList key="list" baselines={analysis.baselines} national={analysis.national} currency={def.currency} />,
+    // Right under the detailed numbers, where "that can't be right" happens. Not between the
+    // verdict and the share buttons, and not next to the footer's own contact line.
+    <ResultFeedback key="feedback" />,
     <InsightCards
       key="insights"
       analysis={analysis}

@@ -7,7 +7,8 @@ type EventName =
   | "result_view"
   | "share"
   | "share_landing_view"
-  | "share_landing_cta";
+  | "share_landing_cta"
+  | "feedback_click";
 
 type Params = Record<string, string | number | boolean>;
 
