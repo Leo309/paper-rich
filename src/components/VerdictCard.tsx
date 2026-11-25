@@ -17,14 +17,12 @@ interface Props {
 
 export default function VerdictCard({ analysis, verdict, currency, guessLine }: Props) {
   const worst = analysis.baselines.find((b) => b.id === verdict.worstBaselineId);
-  const line =
-    verdict.tier === "rich-ish" && worst
-      ? en.verdict.lines["rich-ish"](
-          baselineNames[worst.id]?.short ?? worst.id,
-          formatMoney(Math.abs(worst.difference ?? 0), currency),
-        )
-      : en.verdict.lines[verdict.tier]("", "");
+  const line = en.verdict.lines[verdict.tier](worst ? (baselineNames[worst.id]?.phrase ?? worst.id) : "");
   const good = verdict.tier === "actually-rich" || verdict.tier === "rich-ish";
+  // The S&P 500 gap is the number people brag (or wince) about, so it gets its own row in dollars.
+  const sp = analysis.sp500;
+  const spGap = sp && (sp.outcome === "win" || sp.outcome === "lose") && sp.difference !== null ? sp : null;
+  const spWon = spGap?.outcome === "win";
 
   return (
     <section
@@ -44,10 +42,28 @@ export default function VerdictCard({ analysis, verdict, currency, guessLine }: 
         {en.verdict.stamps[verdict.tier]}
       </motion.p>
 
-      <h2 className="max-w-[70%] font-meme text-4xl uppercase leading-none sm:text-5xl">
+      <h2 className="max-w-[78%] font-meme text-6xl uppercase leading-[0.9] sm:text-7xl">
         {en.verdict.titles[verdict.tier]}
       </h2>
-      <p className="mt-3 text-base font-semibold leading-snug">{line}</p>
+      <p className="mt-3 text-lg font-bold leading-snug">{line}</p>
+
+      {spGap && (
+        <div
+          className={`mt-5 rounded-2xl border-2 border-ink p-4 shadow-[4px_4px_0_var(--color-ink)] ${
+            spWon ? "bg-win-bg" : "bg-lose-bg"
+          }`}
+        >
+          <p className="text-xs font-bold uppercase tracking-wide text-muted">
+            {spWon ? en.verdict.sp500.wonLabel : en.verdict.sp500.lostLabel}
+          </p>
+          <p className={`tabular mt-1 text-4xl font-bold leading-none ${spWon ? "text-win" : "text-lose"}`}>
+            {formatMoney(Math.abs(spGap.difference as number), currency)}
+          </p>
+          <p className="mt-2 text-sm font-semibold leading-snug">
+            {spWon ? en.verdict.sp500.won : en.verdict.sp500.lost}
+          </p>
+        </div>
+      )}
 
       <div className="mt-5 grid grid-cols-2 gap-3">
         <div className="rounded-2xl border-2 border-ink bg-white p-3">

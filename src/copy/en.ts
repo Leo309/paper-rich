@@ -166,11 +166,19 @@ export const en = {
       "paper-rich": "Paper rich.",
       "not-even-paper": "Not even paper rich.",
     } satisfies Record<Tier, string>,
+    // One meme line under the big verdict: short enough to read in a screenshot.
     lines: {
-      "actually-rich": () => "You beat inflation and everything most people would have done instead. Screenshot this.",
-      "rich-ish": (rival: string, amount: string) => `You beat inflation. ${rival} beat you by ${amount}.`,
+      "actually-rich": () => "Beat inflation and everything most people would have done instead. Screenshot this.",
+      "rich-ish": (rival: string) => `You beat inflation. Then ${rival} lapped you.`,
       "paper-rich": () => "The number went up. Your buying power didn't.",
       "not-even-paper": () => "It's down even on paper. At least it's a great story.",
+    },
+    // The dollar gap against the S&P 500, with the same money on the same dates.
+    sp500: {
+      lostLabel: "The S&P\u00a0500 beat you by",
+      wonLabel: "You beat the S&P\u00a0500 by",
+      lost: "Same money, same dates, in a boring index fund.",
+      won: "Most fund managers can't say that.",
     },
     score: (beaten: number, total: number) => `You beat ${beaten} of ${total}`,
     realGain: "Real gain, after inflation",
@@ -223,7 +231,7 @@ export const en = {
     previewAlt: "Preview of your share image",
     landingKicker: "Someone checked their investment",
     landingCta: "Check yours",
-    landingNote: "Takes 30 seconds. Nothing you type leaves your browser.",
+    landingNote: "Takes 30 seconds. No sign-up, and we don't store what you type.",
   },
   again: "Try another investment",
   footer: {

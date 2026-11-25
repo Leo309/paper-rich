@@ -1,4 +1,4 @@
-import { fxRatesFrom, markets, selectBaselines, type AssetClass, type BaselineDef, type Market } from "@/data/markets";
+import { fxRatesFrom, markets, selectBaselines, sp500Baseline, type AssetClass, type BaselineDef, type Market } from "@/data/markets";
 import { mirrorBaseline } from "./baseline";
 import { buildCashflows, type InvestmentInput } from "./cashflows";
 import { inflationBreakEven, toBaseMonthMoney } from "./real";
@@ -29,6 +29,8 @@ export interface Analysis {
   inflationBreakEven: number | null;
   baselines: BaselineResult[];
   national: BaselineResult | null;
+  /** The user against the S&P 500 with the same cash flows, whether or not it is in the comparison set. */
+  sp500: BaselineResult | null;
 }
 
 interface AnalyzeInput {
@@ -105,6 +107,7 @@ export function analyzeInvestment({ market, asset, investment, series }: Analyze
   };
 
   const { baselines, national } = selectBaselines(market, asset);
+  const sp500 = sp500Baseline(market);
   return {
     totalPutIn: putIn,
     totalTakenOut: takenOut,
@@ -120,5 +123,6 @@ export function analyzeInvestment({ market, asset, investment, series }: Analyze
     inflationBreakEven: inflationBreakEven(contributions, endMonth, cpi),
     baselines: baselines.map(compare),
     national: national ? compare(national) : null,
+    sp500: sp500 ? compare(sp500) : null,
   };
 }

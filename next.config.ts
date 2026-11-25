@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // No cacheComponents: production runs on Cloudflare Workers via vinext, where it is only
+  // experimental and would require a KV cache for nothing (the app has no "use cache" data).
+  // Every page is rendered per request instead; the work is tiny.
   turbopack: {
     rules: {
       "*.css": {

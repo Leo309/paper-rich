@@ -7,7 +7,7 @@ people in their market would pick, then produces a shareable verdict. Live at pa
 English only; markets: US and Canada (China/Chinese and other countries come later).
 
 ## Architecture
-- **Next.js 16 App Router** with Cache Components. Read `node_modules/next/dist/docs/` before
+- **Next.js 16 App Router** (no `cacheComponents`: vinext on Workers would need a KV cache for it). Read `node_modules/next/dist/docs/` before
   using unfamiliar APIs (see AGENTS.md); e.g. middleware is `proxy.ts` in Next 16.
 - **Routes:** `/` (calculator), `/r` (share landing, dynamic metadata), `/api/og` (share
   images via `next/og`), `/privacy`, `/terms`.
@@ -34,9 +34,18 @@ npm run dev          # dev server (port 3000)
 npx vitest run       # tests
 npm run lint
 npm run build
+npm run dev:vinext      # same app on vinext/Vite inside workerd (port 3001)
+npm run build:vinext    # Cloudflare Workers build (.cloudflare/output)
+npm run deploy:vinext   # build + deploy to Cloudflare Workers
 cd data-pipeline && uv run python build_series.py && uv run pytest   # refresh data
 ```
 
 ## Deployment
-Vercel project `paper-rich`. Production domain `paperrich.app` (DNS on Cloudflare,
-CNAME records with proxy off); `www` redirects to the apex.
+Production is Cloudflare Workers **Paid** ($5/mo; the free plan's 10 ms CPU cap kills
+`/api/og`, which needs ~200-300 ms) via vinext, since 2026-11-25: `vite.config.ts` +
+`cloudflare.config.ts` (Worker `paper-rich`, logs redact query strings). Workers Builds deploys
+every push to `main` (`npm run deploy:vinext`). Custom domains `paperrich.app` and `www` are
+attached in the dashboard; `src/proxy.ts` redirects www to the apex, keeping the query.
+The old `realreturns.skynexdigital.com` still points at Vercel project `paper-rich`, which
+redirects it here, so don't delete that Vercel project. Details and rollback:
+`docs/cloudflare-迁移.md`. Keep the app working under both `next build` and `vite build`.

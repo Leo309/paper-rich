@@ -4,24 +4,28 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Privacy — ${siteConfig.name}`,
-  description: `How ${siteConfig.name} handles your data: what you type stays in your browser.`,
+  description: `How ${siteConfig.name} handles your data: no accounts, and we don't store what you type.`,
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="November 23, 2026">
+    <LegalPage title="Privacy" updated="November 25, 2026">
       <p>
         {siteConfig.name} ({new URL(siteConfig.url).host}) is operated by {siteConfig.legalName} (&quot;we&quot;). The
         short version: we don&apos;t want your financial details, so we built the tool not to collect them.
       </p>
 
-      <h2>What you type stays in your browser</h2>
+      <h2>What happens to what you type</h2>
       <ul>
         <li>The calculation runs in your browser. We have no accounts, no sign-up and no email list.</li>
-        <li>We don&apos;t store the amounts, dates or costs you enter on our servers.</li>
         <li>
-          Your inputs are kept in the page address (URL) so a refresh doesn&apos;t lose them. That address stays on
-          your device unless you share it.
+          Your inputs are kept in the page address (URL) so a refresh doesn&apos;t lose them. Like any web address,
+          it is sent to our server when the page loads, and when a share image or share page is drawn from it.
+        </li>
+        <li>
+          We use that address only to answer the request. We don&apos;t save it in a database or tie it to you. Our
+          hosting provider may keep standard request logs, which include addresses, for a short time to run and
+          protect the site.
         </li>
       </ul>
 
@@ -52,8 +56,8 @@ export default function PrivacyPage() {
 
       <h2>Hosting</h2>
       <p>
-        The site is hosted on Vercel and its domain name system is run by Cloudflare. Like any web host, they process
-        technical data such as IP addresses and request logs to deliver and protect the site.
+        The site is hosted on Cloudflare, which also runs its domain name system. Like any web host, Cloudflare
+        processes technical data such as IP addresses and request logs to deliver and protect the site.
       </p>
 
       <h2>Children</h2>

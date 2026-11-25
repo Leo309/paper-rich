@@ -80,3 +80,8 @@ export function selectBaselines(market: Market, asset: AssetClass) {
   const national = def.ranked.find((b) => b.assetClass === asset) ?? null;
   return { baselines: [def.safe, ...others.slice(0, 2)], national };
 }
+
+/** The S&P 500 baseline of a market: the yardstick every result is also measured against in dollars. */
+export function sp500Baseline(market: Market): BaselineDef | null {
+  return markets[market].ranked.find((b) => b.seriesId === "us/sp500-tr") ?? null;
+}

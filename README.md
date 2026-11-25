@@ -57,7 +57,8 @@ data-pipeline/ (Python)  ──►  src/data/series/*.json  ──►  src/lib/e
 ## Tech stack
 
 Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 ·
-Motion · nuqs · Vitest · Python (uv, pandas, pytest) for the data pipeline · Vercel.
+Motion · nuqs · Vitest · Python (uv, pandas, pytest) for the data pipeline · Cloudflare Workers
+(via vinext; see `docs/cloudflare-迁移.md`).
 
 ## Development
 
