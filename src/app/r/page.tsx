@@ -19,7 +19,7 @@ function toQuery(params: Record<string, string | string[] | undefined>) {
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const params = await searchParams;
-  const result = summaryFromUrl(loadUrlState(params));
+  const result = await summaryFromUrl(loadUrlState(params));
   const image = `/api/og?${toQuery(params)}`;
   const title = result ? `${result.summary.subject}: ${result.summary.title} ${result.summary.line}` : en.hero.title;
   return {
@@ -31,7 +31,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 }
 
 async function SharedResult({ searchParams }: { searchParams: SearchParams }) {
-  const result = summaryFromUrl(loadUrlState(await searchParams));
+  const result = await summaryFromUrl(loadUrlState(await searchParams));
   if (!result) {
     return (
       <section className="space-y-4 rounded-3xl bg-card p-6 shadow-[0_8px_0_var(--color-line)]">

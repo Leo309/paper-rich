@@ -1374,6 +1374,6 @@
   },
   "source": "U.S. Bureau of Labor Statistics via FRED (series CPIAUCNS)",
   "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCNS",
-  "retrievedAt": "2026-11-23T05:43:05Z",
+  "retrievedAt": "2026-11-25T03:26:47Z",
   "notes": "Official CPI-U index levels exactly as published (U.S. city average, all items, NSA). Not seasonally adjusted, which is the right choice for measuring purchasing power between two specific months. 2025-10 is NOT an official value: BLS never published October 2025 CPI: data collection stopped during the Oct 1 - Nov 12, 2025 federal government shutdown. We fill it with the geometric midpoint of 2025-09 and 2025-11 (324.461) so the series has no hole; any calculation starting or ending in that month is approximate."
 }

@@ -43,7 +43,7 @@ export default function TermsPage() {
 
       <h2>Third-party data and trademarks</h2>
       <p>
-        Index and data names (for example S&amp;P 500, S&amp;P/TSX Composite and S&amp;P CoreLogic Case-Shiller) belong
+        Index and data names (for example S&amp;P 500, S&amp;P/TSX Composite and the FHFA House Price Index) belong
         to their owners. {siteConfig.name} is not affiliated with or endorsed by them.
       </p>
 

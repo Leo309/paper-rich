@@ -1,4 +1,4 @@
-import { baselineNames, en } from "@/copy/en";
+import { baselineName, en } from "@/copy/en";
 import type { BaselineResult } from "@/lib/engine/analyze";
 import type { Currency } from "@/lib/engine/types";
 import { formatMoney, formatPct } from "@/lib/format";
@@ -11,7 +11,7 @@ const outcomeStyle: Record<BaselineResult["outcome"], string> = {
 };
 
 function Row({ result, currency }: { result: BaselineResult; currency: Currency }) {
-  const name = baselineNames[result.id]?.full ?? result.id;
+  const name = baselineName(result.id).full;
   const label = en.list[result.outcome];
   return (
     <li className="flex items-center justify-between gap-3 py-3">
@@ -51,7 +51,9 @@ export default function BaselineList({
       </ul>
       {national && (
         <>
-          <h3 className="mt-3 text-sm font-semibold text-muted">{en.list.national}</h3>
+          <h3 className="mt-3 text-sm font-semibold text-muted">
+            {national.id.startsWith("us-metro-") ? en.list.local : en.list.national}
+          </h3>
           <ul>
             <Row result={national} currency={currency} />
           </ul>

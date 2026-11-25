@@ -1122,6 +1122,6 @@
   },
   "source": "Board of Governors of the Federal Reserve System (H.15) via FRED (series TB3MS)",
   "sourceUrl": "https://fred.stlouisfed.org/series/TB3MS",
-  "retrievedAt": "2026-11-23T05:43:05Z",
+  "retrievedAt": "2026-11-25T03:24:19Z",
   "notes": "TB3MS is the monthly average of the 3-month bill secondary-market rate on a discount basis. Each month's rate is converted to a bond-equivalent yield (365*d/(360-91*d)) and accrued for one month: index[m+1] = index[m] * (1 + y[m]/12). Starts at 1.0. Models rolling short-term T-bills (a stand-in for savings accounts, CDs and money-market funds), before tax and fees."
 }

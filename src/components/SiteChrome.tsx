@@ -19,6 +19,7 @@ export function SiteFooter() {
     <footer className="space-y-3 text-center text-xs leading-relaxed text-muted">
       <FooterContact />
       <p>{en.footer.sources}</p>
+      <p>{en.footer.fhfa}</p>
       <p>{en.footer.disclaimer}</p>
       <nav aria-label="Legal" className="flex justify-center gap-4">
         <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4">

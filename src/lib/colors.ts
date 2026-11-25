@@ -29,7 +29,9 @@ const kindById: Record<string, keyof typeof shades> = {
 };
 
 export function shadeFor(id: string): Shade {
-  return id === "user" ? youShade : shades[kindById[id] ?? "safe"];
+  if (id === "user") return youShade;
+  // A city's average home ("us-metro-42644") is a house like the national one.
+  return shades[kindById[id] ?? (id.startsWith("us-metro-") ? "house" : "safe")];
 }
 
 export const inflationColor = "#C81E36";

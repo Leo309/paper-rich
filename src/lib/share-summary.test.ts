@@ -42,4 +42,9 @@ describe("buildShareSummary", () => {
     expect(hidden.amounts).toBeNull();
     expect(shown.amounts).toEqual({ putIn: "$100", endValue: "$200" });
   });
+
+  it("names the city in the subject when one was picked", () => {
+    const s = buildShareSummary({ asset: "house", buyMonth: "2005-01", currency: "USD", analysis, showAmounts: false, city: "42644" });
+    expect(s.subject).toBe("My 2005 Seattle home");
+  });
 });

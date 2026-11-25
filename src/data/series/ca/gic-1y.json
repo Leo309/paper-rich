@@ -560,6 +560,6 @@
   },
   "source": "Bank of Canada, Valet API series V80691339 (Guaranteed investment certificates, 1-year)",
   "sourceUrl": "https://www.bankofcanada.ca/valet/series/V80691339",
-  "retrievedAt": "2026-11-23T05:43:06Z",
+  "retrievedAt": "2026-11-25T03:24:24Z",
   "notes": "Weekly (Wednesday) posted rate for 1-year GICs at chartered banks; monthly value = last Wednesday of the month, the same rule as the Bank's discontinued monthly series V122524 (reproduced exactly for 1980-11..2019-09). Accrued monthly as index[m+1] = index[m] * (1 + r[m])^(1/12). Starts at 1.0. Earliest month available: 1980-11; there is no earlier data and no backfill, so purchases before 1980-11 get 'not enough data'. Approximation: a real GIC locks its rate for 12 months; this index earns each month's posted rate (like a ladder of GICs rolled monthly). Posted rates are typically below the promotional or online-bank rates savers can actually get."
 }

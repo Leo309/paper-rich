@@ -7,9 +7,9 @@ import caGic1y from "./ca/gic-1y.json";
 import caHouse from "./ca/house.json";
 import caTsxTr from "./ca/tsx-tr.json";
 import fxCadPerUsd from "./fx/cad-per-usd.json";
-import usCaseShiller from "./us/case-shiller.json";
 import usCpi from "./us/cpi.json";
 import usGoldUsd from "./us/gold-usd.json";
+import usHouse from "./us/house.json";
 import usSp500Tr from "./us/sp500-tr.json";
 import usTbill3m from "./us/tbill-3m.json";
 
@@ -34,7 +34,7 @@ const CURRENCIES: readonly Currency[] = ["USD", "CAD", "CNY"];
 
 // JSON imports are typed loosely (frequency is just `string`), so narrow them once here
 // and fail loudly at startup if a file is ever malformed, instead of computing nonsense.
-function toSeries(file: SeriesFile): Series {
+export function toSeries(file: SeriesFile): Series {
   const { id, frequency, currency, values } = file;
   if (frequency !== "monthly" && frequency !== "quarterly") {
     throw new Error(`series ${id}: unknown frequency "${frequency}"`);
@@ -49,7 +49,7 @@ const files: SeriesFile[] = [
   usCpi,
   usSp500Tr,
   usTbill3m,
-  usCaseShiller,
+  usHouse,
   usGoldUsd,
   caCpi,
   caGic1y,

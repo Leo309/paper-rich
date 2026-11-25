@@ -234,6 +234,6 @@
   },
   "source": "Bank for International Settlements, Residential property prices (WS_SPP, Q.CA.N.628)",
   "sourceUrl": "https://data.bis.org/topics/RPP/BIS%2CWS_SPP%2C1.0/Q.CA.N.628",
-  "retrievedAt": "2026-11-23T05:43:11Z",
+  "retrievedAt": "2026-11-25T03:24:31Z",
   "notes": "Quarterly, keyed by the first month of each quarter (Q1 = YYYY-01); the engine interpolates geometrically between quarters and never extrapolates past the last one. Nominal, price only (no rent, costs or taxes). The BIS compiles its 'selected' series from national sources and splices older and newer sources into one long history; see the BIS residential property price documentation for the Canadian components. FRED's copy is series QCAN628BIS (the ID 'QCANN628BIS' does not exist); identical values. Downloaded from the BIS SDMX API: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CA.N.628?format=csv"
 }

@@ -17,3 +17,5 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lets the unit tests import the pipeline modules (common, fetch_*).
+pythonpath = ["."]

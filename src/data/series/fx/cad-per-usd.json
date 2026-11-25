@@ -678,6 +678,6 @@
   },
   "source": "Board of Governors of the Federal Reserve System (H.10) via FRED (series EXCAUS)",
   "sourceUrl": "https://fred.stlouisfed.org/series/EXCAUS",
-  "retrievedAt": "2026-11-23T05:43:11Z",
+  "retrievedAt": "2026-11-25T03:24:33Z",
   "notes": "Monthly average of daily noon buying rates in New York, in Canadian dollars per US dollar (the engine's 'units of currency per 1 USD' convention). 'currency' is CAD because each level is the price of one US dollar in CAD. Cross-checked against the Bank of Canada's own monthly average (FXMUSDCAD)."
 }

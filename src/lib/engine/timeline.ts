@@ -21,14 +21,16 @@ export interface TimelinePoint {
 interface TimelineInput {
   market: Market;
   asset: AssetClass;
+  /** US metro (CBSA code) for a US home: its average replaces the national one. */
+  city?: string;
   investment: InvestmentInput;
   series: Record<string, Series>;
 }
 
 /** Year-by-year points for the "race" chart, from the purchase month to the end month. */
-export function buildTimeline({ market, asset, investment, series }: TimelineInput) {
+export function buildTimeline({ market, asset, city, investment, series }: TimelineInput) {
   const def = markets[market];
-  const { baselines, national } = selectBaselines(market, asset);
+  const { baselines, national } = selectBaselines(market, asset, city);
   const compared = national ? [...baselines, national] : baselines;
   const fx = fxRatesFrom(series);
 

@@ -9,7 +9,8 @@ import {
   parseAsStringLiteral,
   type inferParserType,
 } from "nuqs/server";
-import type { AssetClass, Market } from "@/data/markets";
+import { appliesCity, type AssetClass, type Market } from "@/data/markets";
+import { US_METROS } from "@/data/us-metros";
 import { pickCosts } from "@/lib/cost-fields";
 import { dataRange } from "@/lib/data";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
@@ -23,6 +24,8 @@ export interface InvestmentValues {
   price: number;
   currentValue: number;
   costs?: HoldingCosts;
+  /** US metro (CBSA code), only for a US home. */
+  city?: string;
 }
 
 // Short keys keep shared links readable; the URL *is* the input, so a link reproduces the result.
@@ -40,6 +43,7 @@ export const urlParsers = {
   h: parseAsFloat, // yearly upkeep %
   rent: parseAsFloat, // monthly rent
   amt: parseAsBoolean, // share link shows real amounts
+  c: parseAsString, // city: US metro CBSA code, only for a US home
 };
 
 export type UrlState = inferParserType<typeof urlParsers>;
@@ -60,7 +64,10 @@ const within = (n: number, min: number, max: number) => Number.isFinite(n) && n 
 export function valuesFromUrl(q: UrlState): InvestmentValues | null {
   if (!q.m || !q.a || !q.b || !q.e || q.p === null || q.v === null) return null;
   if (!MONTH.test(q.b) || !MONTH.test(q.e)) return null;
-  const range = dataRange(q.m);
+  // A city must be one we have, and only a US home can have one.
+  const city = q.c ?? undefined;
+  if (city !== undefined && (!appliesCity(q.m, q.a, city) || !US_METROS.some((m) => m.id === city))) return null;
+  const range = dataRange(q.m, city);
   if (q.b < range.first || q.e > range.last || q.e <= q.b) return null;
   if (!within(q.p, Number.MIN_VALUE, MAX_AMOUNT) || !within(q.v, 0, MAX_AMOUNT)) return null;
 
@@ -83,6 +90,7 @@ export function valuesFromUrl(q: UrlState): InvestmentValues | null {
     price: q.p,
     currentValue: q.v,
     costs: pickCosts(q.a, costs),
+    ...(city ? { city } : {}),
   };
 }
 
@@ -104,6 +112,7 @@ export function urlStateFor(values: InvestmentValues, scale = 1): Omit<UrlState,
     f: c.upfrontFeesPct ?? null,
     h: c.annualHoldingCostPct ?? null,
     rent: c.monthlyRentIncome === undefined ? null : round(c.monthlyRentIncome),
+    c: values.city ?? null,
   };
 }
 

@@ -1,6 +1,6 @@
 # Data pipeline build report
 
-Built 2026-11-23T05:43:04Z by `build_series.py`. Generated file: do not edit by hand.
+Built 2026-11-25T03:29:28Z by `build_series.py`. Generated file: do not edit by hand.
 
 ## Series
 
@@ -9,13 +9,113 @@ Built 2026-11-23T05:43:04Z by `build_series.py`. Generated file: do not edit by 
 | `us/cpi` | 1913-01 | 2026-10 | 1366 | U.S. Bureau of Labor Statistics via FRED (series CPIAUCNS) |
 | `us/sp500-tr` | 1871-01 | 2026-10 | 1870 | Robert J. Shiller, 'Irrational Exuberance' online data (ie_data.xls, shillerdata.com) |
 | `us/tbill-3m` | 1934-01 | 2026-10 | 1114 | Board of Governors of the Federal Reserve System (H.15) via FRED (series TB3MS) |
-| `us/case-shiller` | 1987-01 | 2026-08 | 476 | S&P Dow Jones Indices LLC via FRED (series CSUSHPINSA) |
+| `us/house` | 1991-01 | 2026-09 | 429 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, monthly) |
 | `us/gold-usd` | 1960-01 | 2026-10 | 802 | World Bank Commodity Price Data (The Pink Sheet), Updated on November 03, 2026 |
 | `ca/cpi` | 1914-01 | 2026-10 | 1354 | Statistics Canada, Table 18-10-0004-01 (vector v41690973) |
 | `ca/gic-1y` | 1980-11 | 2026-10 | 552 | Bank of Canada, Valet API series V80691339 (Guaranteed investment certificates, 1-year) |
 | `ca/tsx-tr` | 1956-01 | 2026-10 | 850 | 2001-02 onward: S&P/TSX Capped Composite Index (total return) levels published in BlackRock Canada's iShares XIC fund data workbook; before that: reconstructed from Statistics Canada Table 10-10-0125-01 (v122620 close, v122628 dividend yield) |
 | `ca/house` | 1970-01 | 2026-04 | 226 | Bank for International Settlements, Residential property prices (WS_SPP, Q.CA.N.628) |
 | `fx/cad-per-usd` | 1971-01 | 2026-10 | 670 | Board of Governors of the Federal Reserve System (H.10) via FRED (series EXCAUS) |
+| `us/metro/10580` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/10740` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/10900` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/11244` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/11694` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/12054` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/12420` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/12540` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/12580` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/12940` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/13820` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/14260` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/14454` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/14860` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/15380` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/15764` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/15804` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/15980` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/16700` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/16740` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/16984` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/17140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/17410` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/17820` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/17900` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/18140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/19124` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/19430` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/19740` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/19780` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/19804` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/20994` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/21340` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/21794` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/22744` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/23104` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/23224` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/23420` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/24340` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/24660` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/24860` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/25540` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/26420` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/26900` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/27260` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/28140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/28940` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/29460` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/29484` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/29820` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/30780` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/31084` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/31140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/31924` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/32820` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/33124` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/33340` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/33460` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/33874` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/34980` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/35004` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/35084` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/35380` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/35614` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/35840` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/36084` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/36420` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/36540` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/36740` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/37100` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/37964` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/38060` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/38300` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/38900` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/39300` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/39340` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/39580` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/40060` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/40140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/40380` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/40900` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41180` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41304` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41620` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41700` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41740` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41884` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/41940` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/42644` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/44700` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/45104` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/45294` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/46060` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/46140` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/47260` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/47664` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/47764` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/48424` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/48864` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
+| `us/metro/49340` | 1991-01 | 2026-07 | 143 | U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros) |
 
 ## Cross-checks
 
@@ -29,7 +129,7 @@ Built 2026-11-23T05:43:04Z by `build_series.py`. Generated file: do not edit by 
 | `us/sp500-tr` | annualised 2016-2025 vs Damodaran | PASS | ours 14.72% vs Damodaran 14.68% (tolerance ±0.60pp) |
 | `us/sp500-tr` | single calendar years vs Damodaran (monthly-average timing noise) | PASS | 98 years, mean abs diff 2.16pp, max abs diff 8.17pp (tolerance: mean < 3pp, max < 12pp) |
 | `us/tbill-3m` | calendar years vs Damodaran T-bill returns | PASS | 91 years, mean abs diff 0.18pp, max abs diff 2.23pp (tolerance: mean < 0.6pp, max < 2.5pp; we convert discount yields to investment yields and compound monthly, Damodaran averages the discount rate, so ours runs higher when rates are high) |
-| `us/case-shiller` | calendar years vs Damodaran real estate returns (same index) | PASS | 37 years 1988..2024, max abs diff 0.03pp (tolerance 0.1pp for revisions; Damodaran's newest year excluded as preliminary) |
+| `us/house` | FHFA original equals FRED mirror HPIPONM226N | PASS | 429 months compared, max abs diff 0.0000 index points (tolerance 0.001) |
 | `us/gold-usd` | calendar years 1975+ vs Damodaran gold returns | PASS | 51 years, mean abs diff 2.93pp (tolerance < 4pp: monthly average vs year-end) |
 | `ca/cpi` | monthly changes match OECD copy on FRED (CANCPIALLMINMEI) | PASS | 1334 months 1914-02..2025-03, largest diff 0.0001pp in 2017-10 (tolerance: one 0.1-point rounding step of the StatCan level) |
 | `ca/gic-1y` | monthly conversion reproduces discontinued BoC monthly series V122524 | PASS | 467/467 months identical (1980-11..2019-09) |
@@ -37,34 +137,39 @@ Built 2026-11-23T05:43:04Z by `build_series.py`. Generated file: do not edit by 
 | `ca/house` | BIS original equals FRED mirror QCAN628BIS | PASS | 226 quarters compared, max abs diff 0.0000 index points (tolerance 0.001) |
 | `fx/cad-per-usd` | FRED (Fed noon NY rates) vs Bank of Canada monthly average FXMUSDCAD | PASS | 118 months 2017-01..2026-10, max relative diff 0.150% (tolerance 0.4%) |
 | `fx/cad-per-usd` | annual means vs Bank of Canada annual averages (FXAUSDCAD) | PASS | 9 years 2017..2025, max abs diff 0.0007 CAD (tolerance 0.002) |
+| `us/metro/*` | metro file equals the metro rows of FHFA's master file | PASS | 100 metros, 14300 quarters compared, max abs diff 0.0000 (tolerance 0.001); missing from master: none |
+| `us/metro/*` | short city names are unique | PASS | duplicates: none |
 
 ## Raw files
 
 | file | retrieved | sha256 | url |
 |---|---|---|---|
-| bis_WS_SPP_Q.CA.N.628.csv | 2026-11-23T05:43:11Z | `8b73387ef570632e…` | https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CA.N.628?format=csv |
-| boc_FXAUSDCAD.json | 2026-11-23T05:43:11Z | `65f93b6bfcdd266e…` | https://www.bankofcanada.ca/valet/observations/FXAUSDCAD/json |
-| boc_FXMUSDCAD.json | 2026-11-23T05:43:11Z | `3096be48d260a389…` | https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json |
-| boc_V122524.json | 2026-11-23T05:43:06Z | `021a52814559d0fe…` | https://www.bankofcanada.ca/valet/observations/V122524/json |
-| boc_V80691339.json | 2026-11-23T05:43:06Z | `ea84ec60e9aeefc3…` | https://www.bankofcanada.ca/valet/observations/V80691339/json |
-| damodaran_histretSP.xls | 2026-11-23T05:43:05Z | `28b8110916a15a4d…` | https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls |
-| fred_CANCPIALLMINMEI.csv | 2026-11-23T05:43:06Z | `e1b335f40b26951c…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI |
-| fred_CPIAUCNS.csv | 2026-11-23T05:43:05Z | `0e1fc35d62c4b766…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS |
-| fred_CSUSHPINSA.csv | 2026-11-23T05:43:05Z | `c7ae914665e244fc…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA |
-| fred_EXCAUS.csv | 2026-11-23T05:43:11Z | `3dc1aa3ea4633400…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXCAUS |
-| fred_QCAN628BIS.csv | 2026-11-23T05:43:11Z | `1ad4531ade34ca41…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAN628BIS |
-| fred_TB3MS.csv | 2026-11-23T05:43:05Z | `33fae406051a658c…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS |
-| ishares_XIC_fund.xml | 2026-11-23T05:43:08Z | `1314bfeee4fdc678…` | https://www.blackrock.com/ca/investors/en/products/239837/ishares-sptsx-capped-composite-index-etf/1515395013957.ajax?fileType=xls&fileName=iShares-Core-SPTSX-Capped-Composite-Index-ETF_fund&dataType=fund |
-| shiller_ie_data.xls | 2026-11-23T05:43:05Z | `89c5c210ae1ddd9b…` | https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406 |
-| shiller_page.html | 2026-11-23T05:43:05Z | `efcadd329fefdeb3…` | https://shillerdata.com/ |
-| statcan_v122620.json | 2026-11-23T05:43:09Z | `be4dc8b7d639702e…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="122620"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
-| statcan_v122620_info.json | 2026-11-23T05:43:08Z | `c9af65e733665c3a…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
-| statcan_v122628.json | 2026-11-23T05:43:10Z | `2a25b190a7b392e3…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="122628"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
-| statcan_v122628_info.json | 2026-11-23T05:43:10Z | `709ba76eb14050a1…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
-| statcan_v41690973.json | 2026-11-23T05:43:06Z | `ed2d0edfe3fcd219…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="41690973"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
-| statcan_v41690973_info.json | 2026-11-23T05:43:06Z | `46ab8ced94ee6577…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
-| worldbank_CMO-Historical-Data-Monthly.xlsx | 2026-11-23T05:43:05Z | `3c8d9d8dbb48342f…` | https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx |
-| worldbank_commodity_markets.html | 2026-11-23T05:43:05Z | `bfd6dbac15b86a15…` | https://www.worldbank.org/en/research/commodity-markets |
+| bis_WS_SPP_Q.CA.N.628.csv | 2026-11-25T03:24:31Z | `8b73387ef570632e…` | https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CA.N.628?format=csv |
+| boc_FXAUSDCAD.json | 2026-11-25T03:24:34Z | `65f93b6bfcdd266e…` | https://www.bankofcanada.ca/valet/observations/FXAUSDCAD/json |
+| boc_FXMUSDCAD.json | 2026-11-25T03:24:33Z | `3096be48d260a389…` | https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json |
+| boc_V122524.json | 2026-11-25T03:24:25Z | `021a52814559d0fe…` | https://www.bankofcanada.ca/valet/observations/V122524/json |
+| boc_V80691339.json | 2026-11-25T03:24:24Z | `ea84ec60e9aeefc3…` | https://www.bankofcanada.ca/valet/observations/V80691339/json |
+| damodaran_histretSP.xls | 2026-11-25T03:26:45Z | `28b8110916a15a4d…` | https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls |
+| fhfa_hpi_master.csv | 2026-11-25T03:28:04Z | `a90f6cd7967de3e9…` | https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv |
+| fhfa_hpi_po_metro.txt | 2026-11-25T03:28:05Z | `59f67719637a756a…` | https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_metro.txt |
+| fred_CANCPIALLMINMEI.csv | 2026-11-25T03:24:23Z | `e1b335f40b26951c…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI |
+| fred_CPIAUCNS.csv | 2026-11-25T03:26:47Z | `0e1fc35d62c4b766…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS |
+| fred_CSUSHPINSA.csv | 2026-11-25T03:24:20Z | `1b320d8d863e3d6d…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA |
+| fred_EXCAUS.csv | 2026-11-25T03:24:33Z | `3dc1aa3ea4633400…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXCAUS |
+| fred_HPIPONM226N.csv | 2026-11-25T03:28:06Z | `82d41675c50d5a21…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=HPIPONM226N |
+| fred_QCAN628BIS.csv | 2026-11-25T03:24:32Z | `1ad4531ade34ca41…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAN628BIS |
+| fred_TB3MS.csv | 2026-11-25T03:24:19Z | `33fae406051a658c…` | https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS |
+| ishares_XIC_fund.xml | 2026-11-25T03:24:27Z | `81285f794de02f04…` | https://www.blackrock.com/ca/investors/en/products/239837/ishares-sptsx-capped-composite-index-etf/1515395013957.ajax?fileType=xls&fileName=iShares-Core-SPTSX-Capped-Composite-Index-ETF_fund&dataType=fund |
+| shiller_ie_data.xls | 2026-11-25T03:24:19Z | `89c5c210ae1ddd9b…` | https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406 |
+| shiller_page.html | 2026-11-25T03:24:18Z | `efcadd329fefdeb3…` | https://shillerdata.com/ |
+| statcan_v122620.json | 2026-11-25T03:24:29Z | `be4dc8b7d639702e…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="122620"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
+| statcan_v122620_info.json | 2026-11-25T03:24:28Z | `c9af65e733665c3a…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
+| statcan_v122628.json | 2026-11-25T03:24:31Z | `2a25b190a7b392e3…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="122628"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
+| statcan_v122628_info.json | 2026-11-25T03:24:30Z | `709ba76eb14050a1…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
+| statcan_v41690973.json | 2026-11-25T03:24:22Z | `ed2d0edfe3fcd219…` | https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds="41690973"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01 |
+| statcan_v41690973_info.json | 2026-11-25T03:24:21Z | `46ab8ced94ee6577…` | https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector |
+| worldbank_CMO-Historical-Data-Monthly.xlsx | 2026-11-25T03:24:21Z | `3c8d9d8dbb48342f…` | https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx |
+| worldbank_commodity_markets.html | 2026-11-25T03:24:20Z | `bdc83296f3f59baa…` | https://www.worldbank.org/en/research/commodity-markets |
 
 ## S&P 500 TR: Shiller-based Dec-avg to Dec-avg vs Damodaran year-end (calendar years)
 
@@ -272,49 +377,6 @@ Built 2026-11-23T05:43:04Z by `build_series.py`. Generated file: do not edit by 
 | 2023 | 5.24% | 5.28% | -0.04% |
 | 2024 | 5.31% | 5.18% | +0.13% |
 | 2025 | 4.31% | 4.21% | +0.10% |
-
-## Case-Shiller national (Dec to Dec) vs Damodaran 'Real Estate' column
-
-| year | ours | damodaran | diff |
-|---|---|---|---|
-| 1988 | 7.22% | 7.22% | -0.00% |
-| 1989 | 4.39% | 4.39% | +0.00% |
-| 1990 | -0.69% | -0.69% | -0.00% |
-| 1991 | -0.18% | -0.17% | -0.01% |
-| 1992 | 0.83% | 0.82% | +0.01% |
-| 1993 | 2.16% | 2.16% | +0.00% |
-| 1994 | 2.51% | 2.52% | -0.00% |
-| 1995 | 1.79% | 1.79% | -0.00% |
-| 1996 | 2.43% | 2.43% | +0.00% |
-| 1997 | 4.02% | 4.02% | -0.00% |
-| 1998 | 6.44% | 6.44% | -0.00% |
-| 1999 | 7.68% | 7.68% | -0.00% |
-| 2000 | 9.29% | 9.29% | +0.00% |
-| 2001 | 6.68% | 6.68% | -0.00% |
-| 2002 | 9.56% | 9.56% | +0.00% |
-| 2003 | 9.81% | 9.81% | -0.00% |
-| 2004 | 13.64% | 13.64% | -0.00% |
-| 2005 | 13.51% | 13.51% | +0.00% |
-| 2006 | 1.73% | 1.73% | -0.00% |
-| 2007 | -5.40% | -5.40% | +0.00% |
-| 2008 | -12.00% | -12.00% | -0.00% |
-| 2009 | -3.85% | -3.85% | +0.00% |
-| 2010 | -4.12% | -4.12% | -0.00% |
-| 2011 | -3.89% | -3.89% | -0.00% |
-| 2012 | 6.44% | 6.44% | +0.00% |
-| 2013 | 10.72% | 10.72% | -0.00% |
-| 2014 | 4.50% | 4.50% | -0.00% |
-| 2015 | 5.19% | 5.19% | -0.00% |
-| 2016 | 5.30% | 5.31% | -0.00% |
-| 2017 | 6.20% | 6.21% | -0.01% |
-| 2018 | 4.52% | 4.52% | +0.00% |
-| 2019 | 3.68% | 3.69% | -0.01% |
-| 2020 | 10.42% | 10.43% | -0.01% |
-| 2021 | 18.86% | 18.86% | -0.00% |
-| 2022 | 5.63% | 5.65% | -0.02% |
-| 2023 | 5.67% | 5.68% | -0.01% |
-| 2024 | 4.00% | 3.96% | +0.03% |
-| 2025 | 1.16% | 1.58% | -0.42% |
 
 ## Gold: World Bank monthly average (Dec to Dec) vs Damodaran gold column
 

@@ -1,4 +1,4 @@
-import { baselineNames, en } from "@/copy/en";
+import { baselineName, cityName, en } from "@/copy/en";
 import type { AssetClass } from "@/data/markets";
 import type { Analysis } from "@/lib/engine/analyze";
 import type { Currency, MonthKey } from "@/lib/engine/types";
@@ -24,26 +24,28 @@ interface Input {
   currency: Currency;
   analysis: Analysis;
   showAmounts: boolean;
+  /** US metro (CBSA code) of a US home, named in the subject. */
+  city?: string;
 }
 
 /** Everything the share image and the share landing page say, in one place. */
-export function buildShareSummary({ asset, buyMonth, currency, analysis, showAmounts }: Input): ShareSummary {
+export function buildShareSummary({ asset, buyMonth, currency, analysis, showAmounts, city }: Input): ShareSummary {
   const verdict = verdictFor(analysis);
   const worst = analysis.baselines.find((b) => b.id === verdict.worstBaselineId);
   const gainOn = (endValue: number) =>
     formatPct(((endValue + analysis.totalTakenOut) / analysis.totalPutIn - 1) * 100);
 
   return {
-    subject: en.share.subject(buyMonth.slice(0, 4), asset),
+    subject: en.share.subject(buyMonth.slice(0, 4), asset, city ? cityName(city) : null),
     tier: verdict.tier,
     title: en.verdict.titles[verdict.tier],
-    line: en.share.lines[verdict.tier](worst ? (baselineNames[worst.id]?.phrase ?? worst.id) : ""),
+    line: en.share.lines[verdict.tier](worst ? baselineName(worst.id).phrase : ""),
     realGain: analysis.real.gainPct === null ? "—" : formatPct(analysis.real.gainPct),
     paperGain: formatPct(analysis.nominal.gainPct),
     rows: analysis.baselines
       .filter((b) => b.endValue !== null)
       .map((b) => ({
-        name: baselineNames[b.id]?.short ?? b.id,
+        name: baselineName(b.id).short,
         gain: gainOn(b.endValue as number),
         won: b.outcome === "win" || b.outcome === "tie",
       })),

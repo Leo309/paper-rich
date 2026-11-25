@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const story = params.get("format") === "story";
   const size = story ? { width: 1080, height: 1440 } : { width: 1200, height: 630 };
-  const result = summaryFromUrl(loadUrlState(params));
+  const result = await summaryFromUrl(loadUrlState(params));
 
   const summary = result?.summary;
   const text = summary
