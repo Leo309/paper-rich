@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { en } from "@/copy/en";
+import { FooterContact } from "./FeedbackLink";
 
 export function SiteHeader() {
   return (
@@ -16,6 +17,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="space-y-3 text-center text-xs leading-relaxed text-muted">
+      <FooterContact />
       <p>{en.footer.sources}</p>
       <p>{en.footer.disclaimer}</p>
       <nav aria-label="Legal" className="flex justify-center gap-4">

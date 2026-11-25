@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms" updated="November 23, 2026">
+    <LegalPage title="Terms" updated="November 25, 2026">
       <p>
         These terms apply to {siteConfig.name} ({new URL(siteConfig.url).host}), operated by {siteConfig.legalName}.
         By using the site you agree to them.
@@ -56,8 +56,8 @@ export default function TermsPage() {
 
       <h2>Changes and contact</h2>
       <p>
-        We may update these terms; the date at the top shows the latest version. Questions? Reach us through{" "}
-        <a href={siteConfig.contactUrl}>{new URL(siteConfig.contactUrl).host}</a>.
+        We may update these terms; the date at the top shows the latest version. Questions? Email{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
       </p>
     </LegalPage>
   );

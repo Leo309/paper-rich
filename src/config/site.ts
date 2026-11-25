@@ -6,7 +6,8 @@ export const siteConfig = {
   // The legal entity that operates the site (named in the privacy policy and terms).
   // Taken from the previous site's metadata — confirm it matches the incorporation record.
   legalName: "SKYNEX GLOBAL COMMERCE & TECH INC",
-  contactUrl: "https://www.skynexdigital.com",
+  // Cloudflare Email Routing forwards this to the owner's inbox.
+  contactEmail: "hi@paperrich.app",
   // Registered on Cloudflare; the old realreturns.skynexdigital.com redirects here.
   url: "https://paperrich.app",
 } as const;

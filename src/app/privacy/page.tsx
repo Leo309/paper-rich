@@ -42,6 +42,15 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>If you email us</h2>
+      <p>
+        Writing to{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> is the one way we receive anything
+        personal: your email address and whatever you put in the message (the feedback link under a result adds that
+        result&apos;s page address, amounts included, and you can delete it before sending). We use it only to read
+        and answer you, and we never add you to a list.
+      </p>
+
       <h2>Analytics</h2>
       <p>
         We use Google Analytics 4 to understand how the site is used. We send only general, non-identifying events
@@ -65,8 +74,9 @@ export default function PrivacyPage() {
 
       <h2>Changes and contact</h2>
       <p>
-        If this policy changes, we&apos;ll update the date at the top. Questions? Reach us through{" "}
-        <a href={siteConfig.contactUrl}>{new URL(siteConfig.contactUrl).host}</a>.
+        If this policy changes, we&apos;ll update the date at the top. Questions? Email{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>. We read everything, even the
+        angry ones.
       </p>
     </LegalPage>
   );

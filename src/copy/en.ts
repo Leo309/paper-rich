@@ -236,7 +236,16 @@ export const en = {
     landingNote: "Takes 30 seconds. No sign-up, and we don't store what you type.",
   },
   again: "Try another investment",
+  // Under the result: the moment people most want to argue with the numbers.
+  feedback: {
+    line: "Think our math is paper-thin?",
+    cta: "Tell us",
+    subject: "Your math is wrong, here's why",
+    body: (resultUrl: string) =>
+      `Here's what looks off:\n\n\n---\nMy result: ${resultUrl}\n(This link holds the numbers I typed. Delete it if you'd rather not share them.)`,
+  },
   footer: {
+    contact: "Anything to share? Brags, rants, typos →",
     disclaimer: "For education and fun. Not financial advice. Past returns don't predict future ones.",
     sources:
       "Data: BLS, Federal Reserve, Robert Shiller, S&P CoreLogic Case-Shiller, World Bank, Statistics Canada, Bank of Canada, BIS, BlackRock iShares.",
