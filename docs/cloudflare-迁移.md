@@ -31,8 +31,7 @@ Vercel 免费版（Hobby）条款只允许"非商业、个人用途"。放推广
    - Production branch：先填 `claude/project-thread-295yze`（测完、合并后再改成 `main`）
    - Build command：留空
    - Deploy command：`npm run deploy:vinext`
-   - Build variables：加一条 `NEXT_PUBLIC_GA_ID`，值和 Vercel 里的一样
-     （Vercel → paper-rich → Settings → Environment Variables 里能看到，形如 `G-XXXXXXX`）
+   - GA4 的 ID 已经写在仓库的 `.env.production` 里，不用再填变量
 4. 点 **Deploy**，等几分钟，会得到一个 `paper-rich.xxx.workers.dev` 的网址
 5. 用手机打开这个网址，算一笔、点分享，看看是否正常。把网址发给我，我也能帮你检查
 
