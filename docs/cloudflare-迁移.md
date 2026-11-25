@@ -36,16 +36,16 @@ Vercel 免费版（Hobby）条款只允许"非商业、个人用途"。放推广
 4. 点 **Deploy**，等几分钟，会得到一个 `paper-rich.xxx.workers.dev` 的网址
 5. 用手机打开这个网址，算一笔、点分享，看看是否正常。把网址发给我，我也能帮你检查
 
-## 第二步：正式切换（告诉我一声，我配合改一行配置）
+## 第二步：正式切换（2026-11-25 已完成）
 
-1. 合并 PR，把 Cloudflare 里 Production branch 改成 `main`
-2. Cloudflare → `paperrich.app` → **DNS**：删掉指向 Vercel 的两条记录（`paperrich.app` 和 `www`）
-3. 我在 `cloudflare.config.ts` 里加上三个域名，推送后自动部署：
-   `paperrich.app`、`www.paperrich.app`、`realreturns.skynexdigital.com`
-   （第三个是旧网址，现在由 Vercel 跳转；`skynexdigital.com` 也要在同一个 Cloudflare 账号下，
-   否则旧网址需要在它所在的地方单独设置跳转）
-4. 几分钟后打开 paperrich.app，确认正常
-5. Vercel 项目先**暂停**（Settings → Pause），留一周当后路，没问题再删
+1. 删掉了 `paperrich.app` DNS 里指向 Vercel 的两条 CNAME（`paperrich.app` 和 `www`，
+   目标都是 `870b9df76c99ea6e.vercel-dns-017.com`，灰云）
+2. 在 Worker `paper-rich` → **Domains** 里加了 `paperrich.app` 和 `www.paperrich.app`
+3. 合并 PR，Workers Builds 的 Production branch 改回 `main`
+4. 旧网址 `realreturns.skynexdigital.com` **没动**：它仍指向 Vercel，由 Vercel 跳转到
+   paperrich.app。所以 Vercel 项目 `paper-rich` 不要删、不要暂停。以后想全搬过来：
+   在 `skynexdigital.com` 的 DNS 里删掉 realreturns 那条 CNAME，再在 Worker → Domains 里加上它
+   （`src/proxy.ts` 已经会把它跳转到 paperrich.app）
 
-**出问题怎么退回**：在 Cloudflare 里删掉 Worker 的自定义域名，把两条 CNAME 重新加回去
-（指向 Vercel 原来给的地址），Vercel 取消暂停即可。
+**出问题怎么退回**：Worker → Domains 里删掉两个自定义域名，在 `paperrich.app` 的 DNS 里
+把上面两条 CNAME 加回去（灰云），几分钟后就回到 Vercel。

@@ -12,9 +12,9 @@ export default defineConfig({
     },
     // Free-plan logs, with query strings stripped: the URL holds the user's inputs.
     observability: { enabled: true, redactQueryString: true },
-    // Production cut-over (only with Hao's go-ahead): add
-    //   domains: ["paperrich.app", "www.paperrich.app", "realreturns.skynexdigital.com"],
-    // after removing the Vercel DNS records for them. src/proxy.ts redirects the aliases to the apex.
+    // Custom domains paperrich.app and www.paperrich.app were attached in the dashboard on
+    // 2026-11-25 (Worker -> Domains). They are not listed here: a deploy with no `domains`
+    // leaves dashboard domains alone. src/proxy.ts redirects www to the apex.
     env: {
       ASSETS: bindings.assets(),
     },

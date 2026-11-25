@@ -41,10 +41,11 @@ cd data-pipeline && uv run python build_series.py && uv run pytest   # refresh d
 ```
 
 ## Deployment
-Moving from Vercel (Hobby forbids commercial use) to Cloudflare Workers **Paid** ($5/mo; the free
-plan's 10 ms CPU cap kills `/api/og`, which needs ~200-300 ms) via vinext:
-`vite.config.ts` + `cloudflare.config.ts` (Worker `paper-rich`, logs redact query strings).
-`src/proxy.ts` redirects www and the old realreturns.skynexdigital.com to the apex, keeping
-the query. Steps and cut-over plan: `docs/cloudflare-迁移.md`. Until cut-over, production is
-still Vercel project `paper-rich`; domain `paperrich.app` (DNS on Cloudflare). Keep the
-app working under both `next build` and `vite build`.
+Production is Cloudflare Workers **Paid** ($5/mo; the free plan's 10 ms CPU cap kills
+`/api/og`, which needs ~200-300 ms) via vinext, since 2026-11-25: `vite.config.ts` +
+`cloudflare.config.ts` (Worker `paper-rich`, logs redact query strings). Workers Builds deploys
+every push to `main` (`npm run deploy:vinext`). Custom domains `paperrich.app` and `www` are
+attached in the dashboard; `src/proxy.ts` redirects www to the apex, keeping the query.
+The old `realreturns.skynexdigital.com` still points at Vercel project `paper-rich`, which
+redirects it here, so don't delete that Vercel project. Details and rollback:
+`docs/cloudflare-迁移.md`. Keep the app working under both `next build` and `vite build`.
