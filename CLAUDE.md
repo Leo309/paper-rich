@@ -41,7 +41,8 @@ cd data-pipeline && uv run python build_series.py && uv run pytest   # refresh d
 ```
 
 ## Deployment
-Moving from Vercel (Hobby forbids commercial use) to Cloudflare Workers free plan via vinext:
+Moving from Vercel (Hobby forbids commercial use) to Cloudflare Workers **Paid** ($5/mo; the free
+plan's 10 ms CPU cap kills `/api/og`, which needs ~200-300 ms) via vinext:
 `vite.config.ts` + `cloudflare.config.ts` (Worker `paper-rich`, logs redact query strings).
 `src/proxy.ts` redirects www and the old realreturns.skynexdigital.com to the apex, keeping
 the query. Steps and cut-over plan: `docs/cloudflare-迁移.md`. Until cut-over, production is
