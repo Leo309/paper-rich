@@ -6,7 +6,8 @@ import PageViews from "./PageViews";
 //
 // Privacy: the calculator keeps its inputs (including amounts) in the URL, and GA would
 // normally report the full URL with every hit. We set a query-free page_location before
-// anything is sent and turn off automatic page views; PageViews sends sanitized ones.
+// anything is sent (and a query-free page_referrer, for visits that come from a result page)
+// and turn off automatic page views; PageViews sends sanitized ones.
 // Also turn off "Page changes based on browser history events" in GA4 Enhanced Measurement.
 export default function Analytics() {
   const id = process.env.NEXT_PUBLIC_GA_ID;
@@ -19,7 +20,7 @@ export default function Analytics() {
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('set', { page_location: location.origin + location.pathname });
+gtag('set', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0] });
 gtag('config', '${id}', { send_page_view: false });`}
       </Script>
       <PageViews />
