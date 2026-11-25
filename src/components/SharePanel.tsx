@@ -5,11 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { en } from "@/copy/en";
 import { track } from "@/lib/analytics";
-<<<<<<< HEAD
 import { appLinks, shareLinks, shareRoute, type ShareDevice } from "@/lib/share-links";
-=======
-import { shareLinks, shareRoute, type ShareDevice } from "@/lib/share-links";
->>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
 import { shareQuery, type InvestmentValues } from "@/lib/url-state";
 import BrandIcon from "./BrandIcon";
 
@@ -38,7 +34,6 @@ function detectDevice(): ShareDevice {
   };
 }
 
-<<<<<<< HEAD
 /**
  * Open an app link. If the app isn't installed the page stays in view, so fall back to the
  * web link in the same tab after a moment.
@@ -55,8 +50,6 @@ function openApp(appUrl: string, webUrl: string) {
   window.location.assign(appUrl);
 }
 
-=======
->>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
 const isAbort = (error: unknown) => error instanceof DOMException && error.name === "AbortError";
 
 function Tile({ label, bg, icon, children }: { label: string; bg: string; icon: ReactNode; children?: ReactNode }) {
@@ -134,7 +127,6 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
     setHint(en.share.instagramDesktopHint);
   }
 
-<<<<<<< HEAD
   // On a phone every button should land in the installed app, not a web page in the browser.
   // WhatsApp and X open their app composer; the rest go through the share sheet.
   async function shareLink(event: MouseEvent<HTMLAnchorElement>, id: (typeof LINK_TARGETS)[number]["id"]) {
@@ -151,17 +143,6 @@ export default function SharePanel({ values, headline }: { values: InvestmentVal
       await navigator.share(id === "facebook" ? { url: shareUrl } : { text, url: shareUrl });
     } catch (error) {
       if (!isAbort(error)) window.location.assign(links[id]);
-=======
-  // Facebook's web sharer often fails in phone browsers; the share sheet opens the app instead.
-  async function shareLink(event: MouseEvent<HTMLAnchorElement>, id: (typeof LINK_TARGETS)[number]["id"]) {
-    track("share", { method: id, amounts: showAmounts });
-    if (shareRoute(id, device) !== "sheet-link") return; // follow the link
-    event.preventDefault();
-    try {
-      await navigator.share({ url: shareUrl });
-    } catch (error) {
-      if (!isAbort(error)) window.open(links[id], "_blank", "noopener,noreferrer");
->>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
     }
   }
 
