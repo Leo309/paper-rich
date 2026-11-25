@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareLinks, shareRoute } from "./share-links";
+import { appLinks, shareLinks, shareRoute } from "./share-links";
 
 const url = "https://paperrich.app/r?m=us&a=house&p=100&v=200";
 const text = "My 2010 home: Rich-ish. Did yours actually make you rich?";
@@ -58,10 +58,32 @@ describe("shareRoute", () => {
     expect(shareRoute("facebook", computer)).toBe("web-link");
   });
 
-  it("keeps web links for platforms whose links open the app on phones", () => {
+  it("opens WhatsApp and X straight in their apps on a phone", () => {
+    expect(shareRoute("whatsapp", phone)).toBe("app-link");
+    expect(shareRoute("x", phone)).toBe("app-link");
+  });
+
+  it("sends LinkedIn and Reddit through the phone's share sheet, since they have no compose app link", () => {
+    expect(shareRoute("linkedin", phone)).toBe("sheet-link");
+    expect(shareRoute("reddit", phone)).toBe("sheet-link");
+    expect(shareRoute("reddit", { ...phone, canShareUrl: false })).toBe("web-link");
+  });
+
+  it("keeps web links on a computer", () => {
     for (const p of ["x", "linkedin", "whatsapp", "reddit"] as const) {
-      expect(shareRoute(p, phone)).toBe("web-link");
       expect(shareRoute(p, computer)).toBe("web-link");
     }
+  });
+});
+
+describe("appLinks", () => {
+  const apps = appLinks(url, text);
+  it("prefills a WhatsApp message with the text and link", () => {
+    expect(apps.whatsapp.startsWith("whatsapp://send?")).toBe(true);
+    expect(new URLSearchParams(apps.whatsapp.split("?")[1]).get("text")).toBe(`${text} ${url}`);
+  });
+  it("prefills an X post with the text and link", () => {
+    expect(apps.x.startsWith("twitter://post?")).toBe(true);
+    expect(new URLSearchParams(apps.x.split("?")[1]).get("message")).toBe(`${text} ${url}`);
   });
 });

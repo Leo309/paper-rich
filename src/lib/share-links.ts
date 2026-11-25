@@ -17,7 +17,19 @@ export function shareLinks(url: string, text: string): Record<SharePlatform, str
   };
 }
 
-export type ShareRoute = "web-link" | "sheet-link" | "sheet-image" | "save-image";
+/**
+ * App links that open the installed app's composer directly on a phone. Web share links open
+ * in the browser instead: phones only hand a link to an app on some taps, never in a new tab.
+ */
+export function appLinks(url: string, text: string): Record<"whatsapp" | "x", string> {
+  const message = `${text} ${url}`;
+  return {
+    whatsapp: `whatsapp://send?${new URLSearchParams({ text: message })}`,
+    x: `twitter://post?${new URLSearchParams({ message })}`,
+  };
+}
+
+export type ShareRoute = "web-link" | "app-link" | "sheet-link" | "sheet-image" | "save-image";
 
 export interface ShareDevice {
   /** A touch-first device (phone or tablet), where the system share sheet lists installed apps. */
@@ -30,12 +42,14 @@ export interface ShareDevice {
  * How a button should share on this device.
  * - Instagram has no web share link, and only its app can post a Story. On a phone the share
  *   sheet hands it the image (pick Instagram, then Story); on a computer we save the image.
- * - Facebook's web sharer often fails in mobile browsers (login wall, no app hand-off), so on a
- *   phone the share sheet opens the Facebook app instead. On a computer the sharer works.
- * - The other links open the app on phones by themselves.
+ * - WhatsApp and X have app links that open their composer prefilled, so phones use those.
+ * - Facebook, LinkedIn and Reddit have no compose app link and their web sharers stay in the
+ *   browser, so phones use the share sheet, which lists the installed apps.
+ * - Computers use the web links.
  */
 export function shareRoute(platform: SharePlatform | "instagram", device: ShareDevice): ShareRoute {
   if (platform === "instagram") return device.phone && device.canShareFiles ? "sheet-image" : "save-image";
-  if (platform === "facebook" && device.phone && device.canShareUrl) return "sheet-link";
-  return "web-link";
+  if (!device.phone) return "web-link";
+  if (platform === "whatsapp" || platform === "x") return "app-link";
+  return device.canShareUrl ? "sheet-link" : "web-link";
 }
