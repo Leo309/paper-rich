@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
+<<<<<<< HEAD
 import { appLinks, shareLinks, shareRoute } from "./share-links";
+=======
+import { shareLinks, shareRoute } from "./share-links";
+>>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
 
 const url = "https://paperrich.app/r?m=us&a=house&p=100&v=200";
 const text = "My 2010 home: Rich-ish. Did yours actually make you rich?";
@@ -58,6 +62,7 @@ describe("shareRoute", () => {
     expect(shareRoute("facebook", computer)).toBe("web-link");
   });
 
+<<<<<<< HEAD
   it("opens WhatsApp and X straight in their apps on a phone", () => {
     expect(shareRoute("whatsapp", phone)).toBe("app-link");
     expect(shareRoute("x", phone)).toBe("app-link");
@@ -71,10 +76,16 @@ describe("shareRoute", () => {
 
   it("keeps web links on a computer", () => {
     for (const p of ["x", "linkedin", "whatsapp", "reddit"] as const) {
+=======
+  it("keeps web links for platforms whose links open the app on phones", () => {
+    for (const p of ["x", "linkedin", "whatsapp", "reddit"] as const) {
+      expect(shareRoute(p, phone)).toBe("web-link");
+>>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
       expect(shareRoute(p, computer)).toBe("web-link");
     }
   });
 });
+<<<<<<< HEAD
 
 describe("appLinks", () => {
   const apps = appLinks(url, text);
@@ -87,3 +98,5 @@ describe("appLinks", () => {
     expect(new URLSearchParams(apps.x.split("?")[1]).get("message")).toBe(`${text} ${url}`);
   });
 });
+=======
+>>>>>>> 0ac62b4bf620260eee28c842588e4f6b36548f35
