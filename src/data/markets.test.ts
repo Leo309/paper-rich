@@ -41,4 +41,15 @@ describe("selectBaselines", () => {
       national: "ca-tsx",
     });
   });
+
+  it("compares a US home with its own city's average when a city is picked", () => {
+    const { baselines, national } = selectBaselines("us", "house", "42644");
+    expect(baselines.map((b) => b.id)).toEqual(["us-tbill", "us-sp500", "us-gold"]);
+    expect(national).toEqual({ id: "us-metro-42644", seriesId: "us/metro/42644", assetClass: "house" });
+  });
+
+  it("ignores a city for anything but a US home", () => {
+    expect(selectBaselines("us", "stocks", "42644").national?.id).toBe("us-sp500");
+    expect(selectBaselines("ca", "house", "42644").national?.id).toBe("ca-house");
+  });
 });

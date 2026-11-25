@@ -77,14 +77,15 @@ for the engine plus `seriesMeta` (source, units, notes) for attribution in the U
 
 ## Series
 
-Coverage below is from the build of 2026-11-23. `reports/build-report.md` is always current.
+Coverage below is from the build of 2026-11-25. `reports/build-report.md` is always current.
 
 | id | Source | Coverage | Level convention |
 |---|---|---|---|
 | `us/cpi` | BLS CPI-U, all items, NSA, via FRED `CPIAUCNS` | 1913-01 – 2026-10 | monthly index |
 | `us/sp500-tr` | Shiller `ie_data.xls`: S&P Composite price + dividends | 1871-01 – 2026-10 | **monthly average** of daily closes |
 | `us/tbill-3m` | Fed H.15 3-month T-bill, FRED `TB3MS` | 1934-01 – 2026-10 | from monthly average rates |
-| `us/case-shiller` | S&P CoreLogic Case-Shiller U.S. National, NSA, FRED `CSUSHPINSA` | 1987-01 – 2026-08 | 3-month moving average of closings |
+| `us/house` | FHFA House Price Index, purchase-only, U.S., NSA (`hpi_master.csv`) | 1991-01 – 2026-09 | monthly index of purchases |
+| `us/metro/<cbsa>` | FHFA purchase-only index, 100 largest metros (`hpi_po_metro.txt`), NSA | 1991-Q1 – 2026-Q3 | quarterly index |
 | `us/gold-usd` | World Bank Pink Sheet, gold (LBMA PM fix), US$/oz | 1960-01 – 2026-10 | **monthly average** of daily fixes |
 | `ca/cpi` | Statistics Canada Table 18-10-0004-01, all-items, NSA (v41690973) | 1914-01 – 2026-10 | monthly index |
 | `ca/gic-1y` | Bank of Canada Valet `V80691339`, chartered banks' posted 1-year GIC rate | 1980-11 – 2026-10 | last Wednesday of each month |
@@ -120,10 +121,21 @@ bond-equivalent (investment) yield, `365d / (360 − 91d)`, and accrued for one 
 slightly above Damodaran's T-bill column (1935–2025: 3.61% vs 3.46%/yr), which averages
 the discount rate, and the gap is largest when rates are high (1981: +2.2pp). Before tax and fees.
 
-**`us/case-shiller`**: **price only.** Rent (or rent saved), maintenance, property tax,
-insurance and transaction costs are excluded. Values are 3-month moving averages, published
-with a ~2-month lag and revised slightly later. Matches Damodaran's real-estate column (same
-index) within 0.03pp for 1988–2024.
+**`us/house`**: **price only.** Rent (or rent saved), maintenance, property tax,
+insurance and transaction costs are excluded. FHFA's purchase-only index is a repeat-sales
+index of single-family homes bought with mortgages that Fannie Mae or Freddie Mac bought or
+guaranteed, so homes above the conforming loan limit are left out. Only the `traditional`
+rows of the master file are used (it also holds manufactured-housing rows). Cross-checked
+against FRED's mirror `HPIPONM226N` (must be identical). Published with a ~2-month lag.
+Replaced S&P CoreLogic Case-Shiller (FRED `CSUSHPINSA`) in Nov 2026 because Case-Shiller
+needs S&P's written permission for commercial use, while FHFA data is public domain.
+
+**`us/metro/<cbsa>`**: the same index for the 100 largest metro areas (metropolitan
+divisions for the biggest ones, e.g. Seattle-Bellevue-Kent), quarterly, keyed by the first
+month of each quarter. The engine interpolates between quarters and never extrapolates, so a
+city's "today" is its last quarter. Checked against the metro rows of the master file, and
+short names ("Seattle, WA") must be unique. `build_series.py` also writes the city list and
+lazy loaders to `src/data/us-metros.ts`.
 
 **`us/gold-usd`**: spot price only (no storage or fund fees). Fixed near $35 before
 1971. Annual averages match LBMA's published figures (2023 $1,940.54, 2024 $2,386.20)
@@ -184,7 +196,7 @@ The series do not all measure "the price in month M" the same way:
 - **Monthly averages:** S&P 500 (Shiller), gold, FX, T-bill rates.
 - **Month-end:** TSX total return.
 - **Last Wednesday of the month:** GIC rate.
-- **Smoothed / periodic:** Case-Shiller (3-month moving average), Canadian housing (quarterly).
+- **Periodic:** US metro housing and Canadian housing (quarterly).
 
 Each series is internally consistent. Comparisons over several years are robust, but a
 result over a few months mostly reflects these timing conventions. Showing a "short holding
@@ -193,7 +205,8 @@ period" warning for holds under about a year is recommended.
 ## Validation
 
 `build_series.py` cross-checks while building (results in `reports/build-report.md`):
-Shiller's own real TR column, Damodaran (S&P 500, T-bills, Case-Shiller, gold), OECD/FRED
+Shiller's own real TR column, Damodaran (S&P 500, T-bills, gold), FHFA vs its FRED
+mirror, FHFA metro file vs master file, OECD/FRED
 copy of Canadian CPI, the Bank of Canada's discontinued monthly GIC series, StatCan backfill
 vs the official TSX TR index, BIS vs FRED, and FRED FX vs Bank of Canada FX.
 
@@ -208,7 +221,8 @@ vs the official TSX TR index, BIS vs FRED, and FRED FX vs Bank of Canada FX.
   the test: US CPI (BLS Dec/Dec 2008, 2021–2024; annual averages 2022–2024), Canadian CPI
   (StatCan Dec/Dec 2021–2025), S&P 500 TR (official calendar years ±6pp because of monthly
   averaging; Damodaran long-run averages ±0.25pp), TSX TR (2023–2025 ±0.1pp; TaxTips
-  5/10/20/46/50-year values), gold (LBMA annual averages), T-bills, Case-Shiller, FX (Bank of
+  5/10/20/46/50-year values), gold (LBMA annual averages), T-bills, FHFA (Jan 1991 = 100, every
+  metro listed in `us-metros.ts`), FX (Bank of
   Canada annual averages) and GIC (posted rates reproduced exactly).
 
 ## Refreshing (target: quarterly)
@@ -220,12 +234,12 @@ vs the official TSX TR index, BIS vs FRED, and FRED FX vs Bank of Canada FX.
    before committing.
 4. From the repo root: `npx vitest run` and `npx next typegen && npx tsc --noEmit`.
 5. Review `git diff --stat src/data/series`. Normal updates append months and occasionally
-   revise recent ones (Case-Shiller, BIS, Shiller dividends). Large changes to old values
+   revise recent ones (FHFA, BIS, Shiller dividends). Large changes to old values
    deserve a look.
 6. Commit: `chore(data): refresh series through YYYY-MM`.
 
 Release timing: BLS CPI ~mid-month for the prior month; StatCan CPI ~third week; FRED
-TB3MS/EXCAUS first business days; Case-Shiller last Tuesday (2-month lag); World Bank Pink
+TB3MS/EXCAUS first business days; FHFA monthly index last Tuesday (2-month lag), metros quarterly; World Bank Pink
 Sheet ~3rd business day; Shiller irregular (roughly monthly); BIS quarterly (~2 quarters
 lag); BoC GIC weekly; XIC workbook daily. Damodaran updates once a year (January), so the
 long-run S&P checks always end at the last full year in his file.
@@ -244,7 +258,8 @@ When a source breaks:
 
 | Source | Terms |
 |---|---|
-| FRED / BLS / Federal Reserve | Public domain (U.S. government data); Case-Shiller © S&P Dow Jones Indices, republished by FRED with permission |
+| FRED / BLS / Federal Reserve | Public domain (U.S. government data) |
+| FHFA House Price Index | Public domain. Required notice, shown in the site footer: "This product uses FHFA data but is neither endorsed nor certified by FHFA." |
 | Robert Shiller data | Published free on shillerdata.com; cite Shiller, *Irrational Exuberance* |
 | World Bank Pink Sheet | CC BY 4.0 |
 | Statistics Canada | Statistics Canada Open Licence (attribution) |

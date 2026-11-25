@@ -102,3 +102,26 @@ describe("valuesFromUrl", () => {
     });
   });
 });
+
+describe("city links", () => {
+  const read = (query: string) => valuesFromUrl(loadUrlState(`?${query}`));
+  const home = "m=us&a=house&b=2010-01&e=2025-12&p=100&v=200";
+
+  it("reads a US home's city", () => {
+    expect(read(`${home}&c=42644`)?.city).toBe("42644");
+  });
+
+  it.each([
+    ["an unknown city", `${home}&c=99999`],
+    ["a city on stocks", "m=us&a=stocks&b=2010-01&e=2025-12&p=100&v=200&c=42644"],
+    ["a US city on a Canadian home", "m=ca&a=house&b=2010-01&e=2025-12&p=100&v=200&c=42644"],
+    ["an end month past the city's data", "m=us&a=house&b=2010-01&e=2026-09&p=100&v=200&c=42644"],
+  ])("rejects %s", (_label, query) => {
+    expect(read(query)).toBeNull();
+  });
+
+  it("keeps the city in share links", () => {
+    expect(entries(shareQuery({ ...values, city: "42644" }, false)).c).toBe("42644");
+  });
+});
+

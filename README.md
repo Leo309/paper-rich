@@ -44,7 +44,7 @@ data-pipeline/ (Python)  ──►  src/data/series/*.json  ──►  src/lib/e
   in that market (Gallup's "best long-term investment" poll for the US), skipping the
   user's own asset class, which is instead compared with the national average.
 - **Data pipeline** (`data-pipeline/`): downloads BLS, Federal Reserve (FRED), Shiller,
-  S&P CoreLogic Case-Shiller, World Bank, Statistics Canada, Bank of Canada, BIS and
+  FHFA (national and 100 metro house prices), World Bank, Statistics Canada, Bank of Canada, BIS and
   iShares data, cross-checks every series against an independent source and writes the
   JSON with provenance. See [data-pipeline/README.md](data-pipeline/README.md).
 - **State in the URL** (`src/lib/url-state.ts`, nuqs): the inputs are the URL, so links

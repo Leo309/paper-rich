@@ -18,6 +18,7 @@ import re
 import statistics
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 import common
 from common import (
@@ -39,6 +40,10 @@ from fetch_bis import fetch_bis_canada
 from fetch_boc import GIC_MONTHLY_DISCONTINUED, GIC_WEEKLY, SERIES_PAGE, fetch_observations, last_observation_per_month
 from fetch_damodaran import PAGE_URL as DAMODARAN_PAGE
 from fetch_damodaran import fetch_damodaran
+from fetch_fhfa import MASTER_RAW as FHFA_MASTER_RAW
+from fetch_fhfa import METRO_RAW as FHFA_METRO_RAW
+from fetch_fhfa import PAGE_URL as FHFA_PAGE
+from fetch_fhfa import Master, fetch_master, fetch_metros, short_name
 from fetch_fred import SERIES_PAGE as FRED_PAGE
 from fetch_fred import fetch_fred
 from fetch_fred import raw_name as fred_raw
@@ -322,48 +327,89 @@ def build_us_tbill(damodaran: dict[str, dict[int, float]]) -> SeriesOutput:
     )
 
 
-def build_us_case_shiller(damodaran: dict[str, dict[int, float]]) -> SeriesOutput:
-    values = drop_incomplete_months(fetch_fred("CSUSHPINSA"))
-    rows = []
-    for year, published in sorted(damodaran["real_estate"].items()):
-        ours = annual_return(values, year)
-        if ours is not None:
-            rows.append({"year": year, "ours": ours, "damodaran": published, "diff": ours - published})
-    TABLES["Case-Shiller national (Dec to Dec) vs Damodaran 'Real Estate' column"] = rows
-    # Damodaran's real estate column IS Case-Shiller (Dec to Dec), so they must agree up to
-    # S&P's later revisions. His newest year is excluded: his file (published each January)
-    # predates the final December figure, which S&P releases at the end of February.
-    settled = [r for r in rows if r["year"] < max(damodaran["real_estate"])]
-    worst = max(abs(r["diff"]) for r in settled)
-    check(
-        "us/case-shiller",
-        "calendar years vs Damodaran real estate returns (same index)",
-        worst < 0.001,
-        f"{len(settled)} years {settled[0]['year']}..{settled[-1]['year']}, max abs diff {worst * 100:.2f}pp "
-        "(tolerance 0.1pp for revisions; Damodaran's newest year excluded as preliminary)",
-    )
+FHFA_NOTICE = "This product uses FHFA data but is neither endorsed nor certified by FHFA."
 
+
+def build_us_house(master: Master) -> SeriesOutput:
+    values = drop_incomplete_months(master.us_monthly)
+    fred = fetch_fred("HPIPONM226N")
+    overlap = sorted(set(values) & set(fred))
+    worst = max(abs(values[m] - fred[m]) for m in overlap)
+    check(
+        "us/house",
+        "FHFA original equals FRED mirror HPIPONM226N",
+        worst < 0.001 and len(overlap) >= len(values) - 1,
+        f"{len(overlap)} months compared, max abs diff {worst:.4f} index points (tolerance 0.001)",
+    )
     start, end = coverage(values)
     return SeriesOutput(
-        id="us/case-shiller",
-        name="S&P CoreLogic Case-Shiller U.S. National Home Price Index, not seasonally adjusted",
-        unit="Index Jan 2000=100",
+        id="us/house",
+        name="FHFA House Price Index, purchase-only, United States, not seasonally adjusted",
+        unit="Index Jan 1991=100",
         frequency="monthly",
         currency="USD",
         values=values,
-        source="S&P Dow Jones Indices LLC via FRED (series CSUSHPINSA)",
-        sourceUrl=FRED_PAGE.format(series_id="CSUSHPINSA"),
-        retrievedAt=latest_retrieved(fred_raw("CSUSHPINSA")),
+        source="U.S. Federal Housing Finance Agency, House Price Index (purchase-only, monthly)",
+        sourceUrl=FHFA_PAGE,
+        retrievedAt=latest_retrieved(FHFA_MASTER_RAW),
         notes=(
             "PRICE ONLY: rent (or the rent saved by living in the home), maintenance, property "
-            "tax, insurance and transaction costs are all excluded, so this understates the total "
-            "return of owning a rented-out home and overstates a vacant one. Each value is a "
-            "3-month moving average of repeat-sales closings (the month shown and the two before), "
-            "published with a ~2-month lag. Copyright S&P Dow Jones Indices; republished by FRED "
-            "with permission."
+            "tax, insurance and transaction costs are all excluded. Repeat sales of the same "
+            "single-family homes, from purchases with mortgages that Fannie Mae or Freddie Mac "
+            "bought or guaranteed (so very expensive homes above the conforming loan limit are "
+            "left out). Public domain. " + FHFA_NOTICE
         ),
         report={"coverage": (start, end)},
     )
+
+
+def build_us_metros(master: Master) -> list[SeriesOutput]:
+    metros = fetch_metros()
+    worst, compared, missing = 0.0, 0, []
+    for cbsa, metro in metros.items():
+        other = master.metro_quarterly.get(cbsa)
+        if other is None:
+            missing.append(cbsa)
+            continue
+        for month, value in metro.values.items():
+            if month in other:
+                worst = max(worst, abs(value - other[month]))
+                compared += 1
+    check(
+        "us/metro/*",
+        "metro file equals the metro rows of FHFA's master file",
+        worst < 0.001 and not missing,
+        f"{len(metros)} metros, {compared} quarters compared, max abs diff {worst:.4f} "
+        f"(tolerance 0.001); missing from master: {missing or 'none'}",
+    )
+    shorts = [short_name(m.name) for m in metros.values()]
+    duplicates = sorted({s for s in shorts if shorts.count(s) > 1})
+    check("us/metro/*", "short city names are unique", not duplicates, f"duplicates: {duplicates or 'none'}")
+
+    outputs = []
+    for cbsa, metro in sorted(metros.items()):
+        start, end = coverage(metro.values)
+        outputs.append(
+            SeriesOutput(
+                id=f"us/metro/{cbsa}",
+                name=f"FHFA House Price Index, purchase-only, {metro.name}, not seasonally adjusted",
+                unit="Index 1991 Q1=100",
+                frequency="quarterly",
+                currency="USD",
+                values=metro.values,
+                source="U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+                sourceUrl=FHFA_PAGE,
+                retrievedAt=latest_retrieved(FHFA_METRO_RAW),
+                notes=(
+                    "Quarterly, keyed by the first month of each quarter (Q1 = YYYY-01); the engine "
+                    "interpolates geometrically between quarters and never extrapolates past the "
+                    f"last one. CBSA {cbsa}. PRICE ONLY, like the national series. Public domain. "
+                    + FHFA_NOTICE
+                ),
+                report={"coverage": (start, end), "metro_name": metro.name, "short_name": short_name(metro.name)},
+            )
+        )
+    return outputs
 
 
 def build_us_gold(damodaran: dict[str, dict[int, float]]) -> SeriesOutput:
@@ -670,6 +716,56 @@ def build_fx_cad_per_usd() -> SeriesOutput:
 # Main
 # ---------------------------------------------------------------------------
 
+METRO_INDEX = common.REPO_DIR / "src" / "data" / "us-metros.ts"
+
+
+def write_metro_index(metros: list[SeriesOutput]) -> Path:
+    """The app's list of US cities and a lazy loader per city.
+
+    Each city's series is its own JSON file, imported on demand, so the 100 cities don't
+    add to the page's JavaScript until someone picks one.
+    """
+    rows = sorted(
+        (
+            (o.id.rsplit("/", 1)[1], o.report["metro_name"], o.report["short_name"], *o.report["coverage"])
+            for o in metros
+        ),
+        key=lambda row: row[2],
+    )
+    lines = [
+        "// Generated by data-pipeline/build_series.py from FHFA's metro list. Do not edit by hand:",
+        "// re-run the pipeline (see data-pipeline/README.md).",
+        'import type { SeriesFile } from "./series";',
+        "",
+        "export interface UsMetro {",
+        "  /** Census CBSA code, also the URL value and the series file name. */",
+        "  id: string;",
+        "  /** FHFA's official name, e.g. \"Seattle-Bellevue-Kent, WA (MSAD)\". */",
+        "  name: string;",
+        "  /** First city and state, e.g. \"Seattle, WA\". */",
+        "  short: string;",
+        "  /** First and last month with data (quarterly, so the last is the start of the last quarter). */",
+        "  first: string;",
+        "  last: string;",
+        "}",
+        "",
+        "/** The 100 largest US metro areas FHFA publishes, sorted by short name. */",
+        "export const US_METROS: readonly UsMetro[] = [",
+        *(
+            f"  {{ id: {json.dumps(i)}, name: {json.dumps(n)}, short: {json.dumps(sh)}, "
+            f"first: {json.dumps(a)}, last: {json.dumps(b)} }},"
+            for i, n, sh, a, b in rows
+        ),
+        "];",
+        "",
+        "export const US_METRO_LOADERS: Record<string, () => Promise<{ default: SeriesFile }>> = {",
+        *(f'  {json.dumps(i)}: () => import("./series/us/metro/{i}.json"),' for i, *_ in rows),
+        "};",
+        "",
+    ]
+    METRO_INDEX.write_text("\n".join(lines))
+    return METRO_INDEX
+
 
 def write_reports(outputs: list[SeriesOutput], started: str) -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -740,12 +836,13 @@ def main() -> int:
     started = now_iso()
 
     damodaran = fetch_damodaran()
+    fhfa = fetch_master()
     us_cpi = build_us_cpi()
     outputs = [
         us_cpi,
         build_us_sp500_tr(damodaran, us_cpi.values),
         build_us_tbill(damodaran),
-        build_us_case_shiller(damodaran),
+        build_us_house(fhfa),
         build_us_gold(damodaran),
         build_ca_cpi(),
         build_ca_gic(),
@@ -753,6 +850,8 @@ def main() -> int:
         build_ca_house(),
         build_fx_cad_per_usd(),
     ]
+    metros = build_us_metros(fhfa)
+    outputs += metros
     write_reports(outputs, started)
 
     failed = [c for c in CHECKS if not c.passed]
@@ -765,6 +864,7 @@ def main() -> int:
         path = write_series(o)
         s, e = o.report["coverage"]
         print(f"wrote {path.relative_to(common.REPO_DIR)}  {s}..{e}  ({len(o.values)} points)")
+    print(f"wrote {write_metro_index(metros).relative_to(common.REPO_DIR)}")
     return 0
 
 

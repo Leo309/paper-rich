@@ -2,7 +2,7 @@
 
 import { useInView } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { baselineNames, en } from "@/copy/en";
+import { baselineName, en } from "@/copy/en";
 import { inflationColor, shadeFor } from "@/lib/colors";
 import { toBaseMonthMoney } from "@/lib/engine/real";
 import type { TimelinePoint } from "@/lib/engine/timeline";
@@ -78,7 +78,7 @@ export default function RaceChart({ points, baselineIds, buyMonth, cpi, currency
       if (raw.some((v) => v === null)) continue;
       result.push({
         id,
-        name: baselineNames[id]?.short ?? id,
+        name: baselineName(id).short,
         color: shadeFor(id).main,
         values: raw.map((v, i) => adjust(v as number, points[i].month)),
       });

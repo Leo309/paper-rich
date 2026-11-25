@@ -1362,6 +1362,6 @@
   },
   "source": "Statistics Canada, Table 18-10-0004-01 (vector v41690973)",
   "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
-  "retrievedAt": "2026-11-23T05:43:06Z",
+  "retrievedAt": "2026-11-25T03:24:22Z",
   "notes": "Official StatCan CPI levels (Canada;All-items), published to one decimal. Cross-checked month by month against the OECD copy on FRED (CANCPIALLMINMEI), which agrees within StatCan's 0.1 rounding. Statistics Canada Open Licence."
 }

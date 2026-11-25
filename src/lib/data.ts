@@ -1,5 +1,6 @@
 import { FX_SERIES_IDS, markets, type Market } from "@/data/markets";
 import { allSeries as generatedSeries } from "@/data/series";
+import { US_METROS } from "@/data/us-metros";
 import { latestMonth } from "@/lib/engine/series";
 import type { MonthKey, Series } from "@/lib/engine/types";
 
@@ -13,14 +14,18 @@ function earliestMonth(series: Series): MonthKey {
 /**
  * Months the calculator can use for a market.
  * - first: where its inflation data starts (every result needs CPI).
- * - last: the latest month that *every* series the market uses has reached. Series are
+ * - last: the latest month that *every* series the market (and the city, if any) uses has reached. Series are
  *   published on different lags (house price indexes trail CPI by months), and "today"
  *   must not show "not enough data" just because one index hasn't caught up yet.
  */
-export function dataRange(market: Market): { first: MonthKey; last: MonthKey } {
+export function dataRange(market: Market, city?: string): { first: MonthKey; last: MonthKey } {
   const def = markets[market];
   const ids = [def.cpiSeriesId, def.safe.seriesId, ...def.ranked.map((b) => b.seriesId), ...Object.values(FX_SERIES_IDS)];
   const lasts = ids.map((id) => latestMonth(allSeries[id]));
+  // A city's prices are quarterly and never extrapolated, so "today" stops at its last quarter.
+  // The metro list carries that month, so this works before the city's file has loaded.
+  const metro = market === "us" && city ? US_METROS.find((m) => m.id === city) : undefined;
+  if (metro) lasts.push(metro.last);
   return {
     first: earliestMonth(allSeries[def.cpiSeriesId]),
     last: lasts.reduce((min, m) => (m < min ? m : min)),

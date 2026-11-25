@@ -46,7 +46,7 @@ export const markets: Record<Market, MarketDef> = {
     safe: { id: "us-tbill", seriesId: "us/tbill-3m", assetClass: "cash" },
     // Gallup "best long-term investment", April 2026: real estate 38% > stocks 20% > gold 18%.
     ranked: [
-      { id: "us-house", seriesId: "us/case-shiller", assetClass: "house" },
+      { id: "us-house", seriesId: "us/house", assetClass: "house" },
       { id: "us-sp500", seriesId: "us/sp500-tr", assetClass: "stocks" },
       { id: "us-gold", seriesId: "us/gold-usd", assetClass: "gold" },
     ],
@@ -69,15 +69,28 @@ export const markets: Record<Market, MarketDef> = {
   },
 };
 
+/** The average home of a US metro area (FHFA, quarterly), keyed by its CBSA code. */
+export function cityHouseBaseline(city: string): BaselineDef {
+  return { id: `us-metro-${city}`, seriesId: `us/metro/${city}`, assetClass: "house" };
+}
+
+/** Only a US home can have a city for now (FHFA metros); anything else ignores it. */
+export function appliesCity(market: Market, asset: AssetClass, city: string | undefined): city is string {
+  return city !== undefined && market === "us" && asset === "house";
+}
+
 /**
  * The comparison set: the safe option plus the two most popular mainstream choices,
  * skipping the user's own asset class (comparing a house with "houses" says nothing).
- * The user's own class is returned separately as the national average to beat.
+ * The user's own class is returned separately as the national average to beat, or, for
+ * a US home with a city picked, as that city's average home.
  */
-export function selectBaselines(market: Market, asset: AssetClass) {
+export function selectBaselines(market: Market, asset: AssetClass, city?: string) {
   const def = markets[market];
   const others = def.ranked.filter((b) => b.assetClass !== asset);
-  const national = def.ranked.find((b) => b.assetClass === asset) ?? null;
+  const national = appliesCity(market, asset, city)
+    ? cityHouseBaseline(city)
+    : (def.ranked.find((b) => b.assetClass === asset) ?? null);
   return { baselines: [def.safe, ...others.slice(0, 2)], national };
 }
 

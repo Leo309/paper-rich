@@ -41,14 +41,19 @@ def month_index(key: str) -> int:
 
 def load_all() -> dict[str, dict]:
     series = {}
-    for path in sorted(SERIES_DIR.glob("*/*.json")):
+    for path in sorted(SERIES_DIR.rglob("*.json")):
         payload = json.loads(path.read_text())
         series[path.relative_to(SERIES_DIR).with_suffix("").as_posix()] = payload
     return series
 
 
 ALL = load_all()
-IDS = sorted(ALL)
+# Every generated file gets the structural tests; city series are loaded on demand by
+# src/data/us-metros.ts instead of being listed in markets.ts.
+ALL_IDS = sorted(ALL)
+METRO_IDS = [i for i in ALL_IDS if i.startswith("us/metro/")]
+IDS = [i for i in ALL_IDS if i not in METRO_IDS]
+METROS_TS = REPO / "src" / "data" / "us-metros.ts"
 
 
 def values(series_id: str) -> dict[str, float]:
@@ -75,7 +80,7 @@ def test_all_ten_series_exist():
     assert len(IDS) == 10, IDS
 
 
-@pytest.mark.parametrize("series_id", IDS)
+@pytest.mark.parametrize("series_id", ALL_IDS)
 def test_shape(series_id):
     payload = ALL[series_id]
     assert set(payload) == EXPECTED_KEYS
@@ -89,7 +94,7 @@ def test_shape(series_id):
     assert all(MONTH_RE.match(k) for k in payload["values"])
 
 
-@pytest.mark.parametrize("series_id", IDS)
+@pytest.mark.parametrize("series_id", ALL_IDS)
 def test_no_gaps(series_id):
     payload = ALL[series_id]
     months = sorted(payload["values"])
@@ -101,7 +106,7 @@ def test_no_gaps(series_id):
     assert not gaps, f"gaps: {gaps[:5]}"
 
 
-@pytest.mark.parametrize("series_id", IDS)
+@pytest.mark.parametrize("series_id", ALL_IDS)
 def test_levels_positive_and_finite(series_id):
     bad = {k: v for k, v in values(series_id).items() if not (isinstance(v, (int, float)) and math.isfinite(v) and v > 0)}
     assert not bad, f"zero, negative or non-finite levels: {list(bad.items())[:5]}"
@@ -115,19 +120,21 @@ def test_rate_indexes_start_at_one(series_id):
 
 # Publication lags: how far behind the retrieval month the latest value may be.
 MAX_LAG_MONTHS = {
-    "us/case-shiller": 4,  # published ~2 months after the reference month
+    "us/house": 3,  # FHFA monthly, published ~2 months after the reference month
     "ca/house": 9,  # BIS quarterly, ~1-2 quarters behind
 }
 
 
-@pytest.mark.parametrize("series_id", IDS)
+@pytest.mark.parametrize("series_id", ALL_IDS)
 def test_series_are_current(series_id):
     """Guards against silently stale sources (Yale's copy of Shiller's file froze in 2023)."""
     payload = ALL[series_id]
     latest = max(payload["values"])
     retrieved = payload["retrievedAt"][:7]
     lag = month_index(retrieved) - month_index(latest)
-    assert 0 < lag <= MAX_LAG_MONTHS.get(series_id, 2), f"latest {latest}, retrieved {retrieved}"
+    # FHFA metro quarters are keyed by their first month and published ~2 months after the quarter ends.
+    max_lag = 6 if series_id in METRO_IDS else MAX_LAG_MONTHS.get(series_id, 2)
+    assert 0 < lag <= max_lag, f"latest {latest}, retrieved {retrieved}"
 
 
 # ---------------------------------------------------------------------------
@@ -318,15 +325,28 @@ def test_tbill_long_run_slightly_above_discount_rate_average():
     assert 0 < ours - 0.03463 < 0.003
 
 
-# Case-Shiller national NSA, December to December, vs Damodaran's 'Real Estate' column
-# (which is the same index); ±0.1pp allows for later S&P revisions.
-@pytest.mark.parametrize("year, published", [(2006, 0.0173), (2008, -0.1200), (2012, 0.0644), (2021, 0.1886), (2023, 0.0568)])
-def test_case_shiller_matches_damodaran(year, published):
-    assert dec_to_dec("us/case-shiller", year) == pytest.approx(published, abs=0.001)
+def test_fhfa_us_base_is_january_1991():
+    assert values("us/house")["1991-01"] == 100.0
 
 
-def test_case_shiller_base_is_january_2000():
-    assert values("us/case-shiller")["2000-01"] == 100.0
+@pytest.mark.parametrize("series_id", METRO_IDS)
+def test_fhfa_metros_start_at_100_in_1991_q1(series_id):
+    v = values(series_id)
+    assert min(v) == "1991-01" and v["1991-01"] == 100.0
+
+
+def test_metro_index_lists_exactly_the_metro_files():
+    listed = re.findall(r'\{ id: "(\d+)"', METROS_TS.read_text())
+    loaders = re.findall(r'"(\d+)": \(\) => import\("\./series/us/metro/(\d+)\.json"\)', METROS_TS.read_text())
+    files = sorted(i.rsplit("/", 1)[1] for i in METRO_IDS)
+    assert len(files) == 100
+    assert sorted(listed) == files
+    assert all(a == b for a, b in loaders) and sorted(a for a, _ in loaders) == files
+
+
+def test_metros_are_usd_quarterly():
+    for series_id in METRO_IDS:
+        assert ALL[series_id]["currency"] == "USD" and ALL[series_id]["frequency"] == "quarterly", series_id
 
 
 def test_bis_canada_base_year_averages_100():

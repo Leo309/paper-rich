@@ -1878,6 +1878,6 @@
   },
   "source": "Robert J. Shiller, 'Irrational Exuberance' online data (ie_data.xls, shillerdata.com)",
   "sourceUrl": "https://shillerdata.com/",
-  "retrievedAt": "2026-11-23T05:43:05Z",
+  "retrievedAt": "2026-11-25T03:24:19Z",
   "notes": "Built from Shiller's monthly price P (average of daily closes in the month) and annualised dividend D: TR[m] = TR[m-1] * (P[m] + D[m]/12) / P[m-1], Shiller's own total-return method in nominal terms (verified against his real total return column). Because levels are monthly AVERAGES, a December-to-December change differs from the official year-end-to-year-end return by up to several points in a single year (e.g. 2024: +30.0% here vs +24.9% official), while multi-year annualised returns agree within ~0.1-0.6pp (see data-pipeline/reports/build-report.md). Recent dividends are Shiller's estimates from S&P quarterly data. Before 1957 the series is the S&P Composite / Cowles index. The last reported dividend (2026-09) is carried forward for 2026-10."
 }

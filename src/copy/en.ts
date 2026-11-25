@@ -1,6 +1,7 @@
 import type { AssetClass, Market } from "@/data/markets";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import type { Tier, CommentKey } from "@/lib/verdict";
+import { US_METROS } from "@/data/us-metros";
 
 // All user-facing English copy lives here. When Chinese arrives, add zh.ts with the
 // same shape (written natively, not translated) and wire up next-intl routing.
@@ -9,7 +10,7 @@ import type { Tier, CommentKey } from "@/lib/verdict";
 // `phrase` reads naturally mid-sentence: "Did you beat inflation and the S&P 500?"
 export const baselineNames: Record<string, { full: string; short: string; phrase: string }> = {
   "us-tbill": { full: "Savings (3-month T-bills)", short: "Savings", phrase: "a savings account" },
-  "us-house": { full: "Average US home (Case-Shiller)", short: "Avg US home", phrase: "the average US home" },
+  "us-house": { full: "Average US home (FHFA)", short: "Avg US home", phrase: "the average US home" },
   "us-sp500": { full: "S&P\u00a0500, dividends reinvested", short: "S&P\u00a0500", phrase: "the S&P\u00a0500" },
   "us-gold": { full: "Gold", short: "Gold", phrase: "gold" },
   "ca-gic-1y": { full: "1-year GIC (big-bank rate)", short: "GIC", phrase: "a GIC" },
@@ -18,6 +19,31 @@ export const baselineNames: Record<string, { full: string; short: string; phrase
   "ca-sp500": { full: "S&P\u00a0500 in CAD, dividends reinvested", short: "S&P\u00a0500", phrase: "the S&P\u00a0500" },
   "ca-gold": { full: "Gold in CAD", short: "Gold", phrase: "gold" },
 };
+
+type BaselineName = { full: string; short: string; phrase: string };
+
+/** A US metro's short name ("Seattle, WA"), or null for an unknown code. */
+export function cityLabel(city: string): string | null {
+  return US_METROS.find((m) => m.id === city)?.short ?? null;
+}
+
+/** The city alone ("Seattle"), for running text like "My 2010 Seattle home". */
+export function cityName(city: string): string | null {
+  return cityLabel(city)?.replace(/, [A-Z]{2}$/, "") ?? null;
+}
+
+/** Display names for any baseline id, including a city's average home ("us-metro-42644"). */
+export function baselineName(id: string): BaselineName {
+  const fixed = baselineNames[id];
+  if (fixed) return fixed;
+  const city = id.startsWith("us-metro-") ? id.slice("us-metro-".length) : null;
+  const label = city ? cityLabel(city) : null;
+  if (city && label) {
+    const name = cityName(city) as string;
+    return { full: `Average ${label} home (FHFA)`, short: `Avg ${name} home`, phrase: `the average ${name} home` };
+  }
+  return { full: id, short: id, phrase: id };
+}
 
 export const en = {
   hero: {
@@ -44,10 +70,20 @@ export const en = {
       string
     >,
     marketPhrases: { us: "the US", ca: "Canada" } satisfies Record<Market, string>,
+    // For a home the "where" blank also offers US cities (their own average home to beat).
+    place: {
+      anywhere: { us: "Anywhere in the US (national average)", ca: "Anywhere in Canada (national average)" } satisfies Record<
+        Market,
+        string
+      >,
+      usCities: "US cities",
+      canada: "Canada",
+    },
     aria: {
       year: "Year you bought it",
       asset: "What you bought",
       market: "Country",
+      place: "Country or city",
       paid: "What you paid",
       worth: "What it's worth now",
       soldYear: "Year you sold it",
@@ -121,6 +157,7 @@ export const en = {
       range: (first: string, last: string) => `We have data from ${first} to ${last}.`,
       percent: "Percentages go from 0 to 100.",
       term: "Mortgage term should be between 1 and 50 years.",
+      cityLoad: "Couldn't load that city's prices. Check your connection and try again.",
     },
   },
   guess: {
@@ -193,6 +230,7 @@ export const en = {
     tie: "Tie",
     insufficient: "Not enough data",
     national: "You vs the national average",
+    local: "You vs your city's average",
   },
   insights: {
     title: "Things nobody tells you",
@@ -206,8 +244,8 @@ export const en = {
       "Index numbers here include reinvested dividends. Skip those and you'd badly undersell what the market did.",
   },
   share: {
-    subject: (year: string, asset: AssetClass) =>
-      `My ${year} ${({ house: "home", stocks: "stocks", gold: "gold", other: "investment" } as const)[asset]}`,
+    subject: (year: string, asset: AssetClass, city?: string | null) =>
+      `My ${year} ${city ? `${city} ` : ""}${({ house: "home", stocks: "stocks", gold: "gold", other: "investment" } as const)[asset]}`,
     lines: {
       "actually-rich": () => "Beat inflation and everything else.",
       "rich-ish": (rival: string) => `Beat inflation. Lost to ${rival}.`,
@@ -248,7 +286,9 @@ export const en = {
     contact: "Anything to share? Brags, rants, typos →",
     disclaimer: "For education and fun. Not financial advice. Past returns don't predict future ones.",
     sources:
-      "Data: BLS, Federal Reserve, Robert Shiller, S&P CoreLogic Case-Shiller, World Bank, Statistics Canada, Bank of Canada, BIS, BlackRock iShares.",
+      "Data: BLS, Federal Reserve, FHFA, Robert Shiller, World Bank, Statistics Canada, Bank of Canada, BIS, BlackRock iShares.",
+    // FHFA's terms ask for this exact notice wherever its data is used.
+    fhfa: "This product uses FHFA data but is neither endorsed nor certified by FHFA.",
     privacy: "Privacy",
     terms: "Terms",
   },

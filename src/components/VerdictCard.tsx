@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { baselineNames, en } from "@/copy/en";
+import { baselineName, en } from "@/copy/en";
 import CountUp from "./CountUp";
 import type { Analysis } from "@/lib/engine/analyze";
 import type { Currency } from "@/lib/engine/types";
@@ -17,7 +17,7 @@ interface Props {
 
 export default function VerdictCard({ analysis, verdict, currency, guessLine }: Props) {
   const worst = analysis.baselines.find((b) => b.id === verdict.worstBaselineId);
-  const line = en.verdict.lines[verdict.tier](worst ? (baselineNames[worst.id]?.phrase ?? worst.id) : "");
+  const line = en.verdict.lines[verdict.tier](worst ? (baselineName(worst.id).phrase) : "");
   const good = verdict.tier === "actually-rich" || verdict.tier === "rich-ish";
   // The S&P 500 gap is the number people brag (or wince) about, so it gets its own row in dollars.
   const sp = analysis.sp500;

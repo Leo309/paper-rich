@@ -2,14 +2,16 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState, type FormEvent } from "react";
-import { baselineNames, en } from "@/copy/en";
-import { selectBaselines, type AssetClass, type Market } from "@/data/markets";
+import { baselineName, en } from "@/copy/en";
+import { appliesCity, selectBaselines, type AssetClass, type Market } from "@/data/markets";
 import { inflationColor, shadeFor } from "@/lib/colors";
 import { costFieldsByAsset } from "@/lib/cost-fields";
 import { dataRange } from "@/lib/data";
 import type { HoldingCosts } from "@/lib/engine/cashflows";
 import { monthsBetween } from "@/lib/engine/months";
 import { formatAmountInput, formatMonth, parseAmount } from "@/lib/format";
+import { US_METROS } from "@/data/us-metros";
+import { seriesFor } from "@/lib/city-series";
 import type { InvestmentValues } from "@/lib/url-state";
 
 export type FormValues = InvestmentValues;
@@ -17,6 +19,8 @@ export type FormValues = InvestmentValues;
 interface Props {
   initial: Partial<FormValues>;
   onSubmit: (values: FormValues) => void;
+  /** The picked city's prices could not be downloaded (shown as an error). */
+  loadFailed?: boolean;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -42,6 +46,22 @@ const chipClass = (error: boolean) =>
     error ? "shake border-lose bg-lose-bg" : "border-you bg-white/70 hover:bg-white focus-within:bg-white"
   }`;
 
+interface ChoiceOption {
+  value: string;
+  label: string;
+  /** Shorter text for the blank itself, when the list entry is long. */
+  short?: string;
+  group?: string;
+}
+
+// The "where" blank for a home: each country's national average, plus every US city.
+// Values are "us", "ca" or "us:<CBSA code>".
+const PLACE_OPTIONS: ChoiceOption[] = [
+  { value: "us", label: en.form.place.anywhere.us, short: en.form.marketPhrases.us, group: en.form.place.usCities },
+  ...US_METROS.map((m) => ({ value: `us:${m.id}`, label: m.short, group: en.form.place.usCities })),
+  { value: "ca", label: en.form.place.anywhere.ca, short: en.form.marketPhrases.ca, group: en.form.place.canada },
+];
+
 /** An inline dropdown that reads as part of the sentence; a real <select> sits invisibly on top. */
 function ChoiceChip({
   label,
@@ -52,11 +72,25 @@ function ChoiceChip({
 }: {
   label: string;
   value: string;
-  options: { value: string; label: string }[];
+  options: ChoiceOption[];
   onChange: (value: string) => void;
   error?: boolean;
 }) {
-  const current = options.find((o) => o.value === value)?.label ?? value;
+  const selected = options.find((o) => o.value === value);
+  const current = selected?.short ?? selected?.label ?? value;
+  // Consecutive options with the same `group` go into one <optgroup>, in order.
+  const groups: { name?: string; options: ChoiceOption[] }[] = [];
+  for (const o of options) {
+    const last = groups.at(-1);
+    if (last && last.name === o.group) last.options.push(o);
+    else groups.push({ name: o.group, options: [o] });
+  }
+  const render = (list: ChoiceOption[]) =>
+    list.map((o) => (
+      <option key={o.value} value={o.value}>
+        {o.label}
+      </option>
+    ));
   return (
     <span className={`${chipClass(error)} has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-you`}>
       <span className="text-you-side">{current}</span>
@@ -70,11 +104,15 @@ function ChoiceChip({
         onChange={(e) => onChange(e.target.value)}
         className="absolute inset-0 cursor-pointer text-base opacity-0"
       >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
+        {groups.map((g) =>
+          g.name ? (
+            <optgroup key={g.name} label={g.name}>
+              {render(g.options)}
+            </optgroup>
+          ) : (
+            render(g.options)
+          ),
+        )}
       </select>
     </span>
   );
@@ -122,11 +160,14 @@ function costString(value: number | undefined) {
   return value === undefined ? "" : String(value);
 }
 
-export default function InvestmentForm({ initial, onSubmit }: Props) {
+export default function InvestmentForm({ initial, onSubmit, loadFailed = false }: Props) {
   const formId = useId();
   const [market, setMarket] = useState<Market>(initial.market ?? "us");
-  const range = dataRange(market);
   const [asset, setAsset] = useState<AssetClass>(initial.asset ?? "house");
+  const [pickedCity, setPickedCity] = useState<string | undefined>(initial.city);
+  // A city is remembered while someone flips the asset around, but only counts for a US home.
+  const city = appliesCity(market, asset, pickedCity) ? pickedCity : undefined;
+  const range = dataRange(market, city);
   const [buyYear, setBuyYear] = useState(initial.buyMonth?.slice(0, 4) ?? "2010");
   const [buyMon, setBuyMon] = useState(initial.buyMonth?.slice(5, 7) ?? "01");
   const [paid, setPaid] = useState(initial.price ? formatAmountInput(String(initial.price)) : "");
@@ -154,10 +195,19 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
     const year = String(lastYear - i);
     return { value: year, label: year };
   });
-  const { baselines } = selectBaselines(market, asset);
+  const { baselines } = selectBaselines(market, asset, city);
+
+  // "us", "ca" or "us:<CBSA code>". Start downloading a city's prices right away, so
+  // they are usually in by the time "Judge it" is pressed.
+  function choosePlace(value: string) {
+    const [nextMarket, nextCity] = value.split(":") as [Market, string | undefined];
+    setMarket(nextMarket);
+    setPickedCity(nextCity);
+    if (nextCity) seriesFor(nextCity).catch(() => {});
+  }
   const rivals = [
     { id: "inflation", name: en.form.inflation, color: inflationColor },
-    ...baselines.map((b) => ({ id: b.id, name: baselineNames[b.id]?.short ?? b.id, color: shadeFor(b.id).main })),
+    ...baselines.map((b) => ({ id: b.id, name: baselineName(b.id).short, color: shadeFor(b.id).main })),
   ];
 
   function handleSubmit(event: FormEvent) {
@@ -206,10 +256,11 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
       price,
       currentValue,
       costs: Object.keys(parsed).length > 0 ? parsed : undefined,
+      ...(city ? { city } : {}),
     });
   }
 
-  const messages = Object.values(errors);
+  const messages = [...Object.values(errors), ...(loadFailed ? [en.form.errors.cityLoad] : [])];
   const errorId = `${formId}-errors`;
 
   return (
@@ -232,12 +283,21 @@ export default function InvestmentForm({ initial, onSubmit }: Props) {
           onChange={(v) => setAsset(v as AssetClass)}
         />{" "}
         {en.form.sentence.inMarket}{" "}
-        <ChoiceChip
-          label={en.form.aria.market}
-          value={market}
-          options={MARKETS.map((m) => ({ value: m, label: en.form.marketPhrases[m] }))}
-          onChange={(v) => setMarket(v as Market)}
-        />{" "}
+        {asset === "house" ? (
+          <ChoiceChip
+            label={en.form.aria.place}
+            value={city ? `${market}:${city}` : market}
+            options={PLACE_OPTIONS}
+            onChange={choosePlace}
+          />
+        ) : (
+          <ChoiceChip
+            label={en.form.aria.market}
+            value={market}
+            options={MARKETS.map((m) => ({ value: m, label: en.form.marketPhrases[m] }))}
+            onChange={(v) => setMarket(v as Market)}
+          />
+        )}{" "}
         {en.form.sentence.for}{" "}
         <AmountChip
           key={`paid-${errors.paid ? attempt : 0}`}

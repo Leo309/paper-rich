@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-23T05:43:04Z",
+  "builtAt": "2026-11-25T03:29:28Z",
   "checks": [
     {
       "series": "us/cpi",
@@ -50,10 +50,10 @@
       "detail": "91 years, mean abs diff 0.18pp, max abs diff 2.23pp (tolerance: mean < 0.6pp, max < 2.5pp; we convert discount yields to investment yields and compound monthly, Damodaran averages the discount rate, so ours runs higher when rates are high)"
     },
     {
-      "series": "us/case-shiller",
-      "name": "calendar years vs Damodaran real estate returns (same index)",
+      "series": "us/house",
+      "name": "FHFA original equals FRED mirror HPIPONM226N",
       "passed": true,
-      "detail": "37 years 1988..2024, max abs diff 0.03pp (tolerance 0.1pp for revisions; Damodaran's newest year excluded as preliminary)"
+      "detail": "429 months compared, max abs diff 0.0000 index points (tolerance 0.001)"
     },
     {
       "series": "us/gold-usd",
@@ -96,6 +96,18 @@
       "name": "annual means vs Bank of Canada annual averages (FXAUSDCAD)",
       "passed": true,
       "detail": "9 years 2017..2025, max abs diff 0.0007 CAD (tolerance 0.002)"
+    },
+    {
+      "series": "us/metro/*",
+      "name": "metro file equals the metro rows of FHFA's master file",
+      "passed": true,
+      "detail": "100 metros, 14300 quarters compared, max abs diff 0.0000 (tolerance 0.001); missing from master: none"
+    },
+    {
+      "series": "us/metro/*",
+      "name": "short city names are unique",
+      "passed": true,
+      "detail": "duplicates: none"
     }
   ],
   "series": {
@@ -104,209 +116,927 @@
       "end": "2026-10",
       "count": 1366,
       "source": "U.S. Bureau of Labor Statistics via FRED (series CPIAUCNS)",
-      "retrievedAt": "2026-11-23T05:43:05Z"
+      "retrievedAt": "2026-11-25T03:26:47Z"
     },
     "us/sp500-tr": {
       "start": "1871-01",
       "end": "2026-10",
       "count": 1870,
       "source": "Robert J. Shiller, 'Irrational Exuberance' online data (ie_data.xls, shillerdata.com)",
-      "retrievedAt": "2026-11-23T05:43:05Z"
+      "retrievedAt": "2026-11-25T03:24:19Z"
     },
     "us/tbill-3m": {
       "start": "1934-01",
       "end": "2026-10",
       "count": 1114,
       "source": "Board of Governors of the Federal Reserve System (H.15) via FRED (series TB3MS)",
-      "retrievedAt": "2026-11-23T05:43:05Z"
+      "retrievedAt": "2026-11-25T03:24:19Z"
     },
-    "us/case-shiller": {
-      "start": "1987-01",
-      "end": "2026-08",
-      "count": 476,
-      "source": "S&P Dow Jones Indices LLC via FRED (series CSUSHPINSA)",
-      "retrievedAt": "2026-11-23T05:43:05Z"
+    "us/house": {
+      "start": "1991-01",
+      "end": "2026-09",
+      "count": 429,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, monthly)",
+      "retrievedAt": "2026-11-25T03:28:04Z"
     },
     "us/gold-usd": {
       "start": "1960-01",
       "end": "2026-10",
       "count": 802,
       "source": "World Bank Commodity Price Data (The Pink Sheet), Updated on November 03, 2026",
-      "retrievedAt": "2026-11-23T05:43:05Z"
+      "retrievedAt": "2026-11-25T03:24:21Z"
     },
     "ca/cpi": {
       "start": "1914-01",
       "end": "2026-10",
       "count": 1354,
       "source": "Statistics Canada, Table 18-10-0004-01 (vector v41690973)",
-      "retrievedAt": "2026-11-23T05:43:06Z"
+      "retrievedAt": "2026-11-25T03:24:22Z"
     },
     "ca/gic-1y": {
       "start": "1980-11",
       "end": "2026-10",
       "count": 552,
       "source": "Bank of Canada, Valet API series V80691339 (Guaranteed investment certificates, 1-year)",
-      "retrievedAt": "2026-11-23T05:43:06Z"
+      "retrievedAt": "2026-11-25T03:24:24Z"
     },
     "ca/tsx-tr": {
       "start": "1956-01",
       "end": "2026-10",
       "count": 850,
       "source": "2001-02 onward: S&P/TSX Capped Composite Index (total return) levels published in BlackRock Canada's iShares XIC fund data workbook; before that: reconstructed from Statistics Canada Table 10-10-0125-01 (v122620 close, v122628 dividend yield)",
-      "retrievedAt": "2026-11-23T05:43:08Z"
+      "retrievedAt": "2026-11-25T03:24:27Z"
     },
     "ca/house": {
       "start": "1970-01",
       "end": "2026-04",
       "count": 226,
       "source": "Bank for International Settlements, Residential property prices (WS_SPP, Q.CA.N.628)",
-      "retrievedAt": "2026-11-23T05:43:11Z"
+      "retrievedAt": "2026-11-25T03:24:31Z"
     },
     "fx/cad-per-usd": {
       "start": "1971-01",
       "end": "2026-10",
       "count": 670,
       "source": "Board of Governors of the Federal Reserve System (H.10) via FRED (series EXCAUS)",
-      "retrievedAt": "2026-11-23T05:43:11Z"
+      "retrievedAt": "2026-11-25T03:24:33Z"
+    },
+    "us/metro/10580": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/10740": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/10900": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/11244": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/11694": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/12054": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/12420": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/12540": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/12580": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/12940": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/13820": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/14260": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/14454": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/14860": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/15380": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/15764": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/15804": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/15980": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/16700": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/16740": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/16984": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/17140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/17410": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/17820": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/17900": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/18140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/19124": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/19430": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/19740": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/19780": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/19804": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/20994": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/21340": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/21794": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/22744": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/23104": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/23224": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/23420": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/24340": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/24660": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/24860": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/25540": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/26420": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/26900": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/27260": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/28140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/28940": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/29460": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/29484": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/29820": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/30780": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/31084": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/31140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/31924": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/32820": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/33124": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/33340": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/33460": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/33874": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/34980": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/35004": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/35084": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/35380": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/35614": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/35840": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/36084": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/36420": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/36540": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/36740": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/37100": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/37964": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/38060": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/38300": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/38900": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/39300": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/39340": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/39580": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/40060": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/40140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/40380": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/40900": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41180": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41304": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41620": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41700": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41740": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41884": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/41940": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/42644": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/44700": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/45104": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/45294": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/46060": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/46140": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/47260": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/47664": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/47764": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/48424": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/48864": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
+    },
+    "us/metro/49340": {
+      "start": "1991-01",
+      "end": "2026-07",
+      "count": 143,
+      "source": "U.S. Federal Housing Finance Agency, House Price Index (purchase-only, 100 largest metros)",
+      "retrievedAt": "2026-11-25T03:28:05Z"
     }
   },
   "rawFiles": {
     "bis_WS_SPP_Q.CA.N.628.csv": {
       "bytes": 12123,
-      "retrievedAt": "2026-11-23T05:43:11Z",
+      "retrievedAt": "2026-11-25T03:24:31Z",
       "sha256": "8b73387ef570632e37e7b9dfc104ae670e7be58e85d7a89fbf5422f15ded13ee",
       "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CA.N.628?format=csv"
     },
     "boc_FXAUSDCAD.json": {
       "bytes": 1675,
-      "retrievedAt": "2026-11-23T05:43:11Z",
+      "retrievedAt": "2026-11-25T03:24:34Z",
       "sha256": "65f93b6bfcdd266e082e38b35445e88a1b6ba7ac4af4ff2c84bb018dd7907f5e",
       "url": "https://www.bankofcanada.ca/valet/observations/FXAUSDCAD/json"
     },
     "boc_FXMUSDCAD.json": {
       "bytes": 15085,
-      "retrievedAt": "2026-11-23T05:43:11Z",
+      "retrievedAt": "2026-11-25T03:24:33Z",
       "sha256": "3096be48d260a3893430e64afc7f8e33377ab00a5eca9b60fd02d31df68de9e2",
       "url": "https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json"
     },
     "boc_V122524.json": {
       "bytes": 56261,
-      "retrievedAt": "2026-11-23T05:43:06Z",
+      "retrievedAt": "2026-11-25T03:24:25Z",
       "sha256": "021a52814559d0fea818f76844b7c2eb801a7a6333f8f180645d29e5a8c3f215",
       "url": "https://www.bankofcanada.ca/valet/observations/V122524/json"
     },
     "boc_V80691339.json": {
       "bytes": 291407,
-      "retrievedAt": "2026-11-23T05:43:06Z",
+      "retrievedAt": "2026-11-25T03:24:24Z",
       "sha256": "ea84ec60e9aeefc329992d4cc02648d7206bc9a2dfe43aef690efed35b4954e5",
       "url": "https://www.bankofcanada.ca/valet/observations/V80691339/json"
     },
     "damodaran_histretSP.xls": {
       "bytes": 527872,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:26:45Z",
       "sha256": "28b8110916a15a4dcc11c87c6422510704608ddedcdfa67a1298abdc22e49c69",
       "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls"
     },
+    "fhfa_hpi_master.csv": {
+      "bytes": 17265646,
+      "retrievedAt": "2026-11-25T03:28:04Z",
+      "sha256": "a90f6cd7967de3e93b7005ca6fd2dcb7ac289ee18c329db24d4d1e1ea2d662aa",
+      "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv"
+    },
+    "fhfa_hpi_po_metro.txt": {
+      "bytes": 834063,
+      "retrievedAt": "2026-11-25T03:28:05Z",
+      "sha256": "59f67719637a756a87c7d3b9b3b166edd458680fc50d946bb9853f8fb417368f",
+      "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_metro.txt"
+    },
     "fred_CANCPIALLMINMEI.csv": {
       "bytes": 41096,
-      "retrievedAt": "2026-11-23T05:43:06Z",
+      "retrievedAt": "2026-11-25T03:24:23Z",
       "sha256": "e1b335f40b26951c317d71c5cdcbf4d45b3fd25dca96504d3b5e1c6f489440af",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CANCPIALLMINMEI"
     },
     "fred_CPIAUCNS.csv": {
       "bytes": 25112,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:26:47Z",
       "sha256": "0e1fc35d62c4b76698418b4e6a8f259ca23407a52bf3f5971597afe0388cadfc",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS"
     },
     "fred_CSUSHPINSA.csv": {
-      "bytes": 8916,
-      "retrievedAt": "2026-11-23T05:43:05Z",
-      "sha256": "c7ae914665e244fcab38f3fe511e763178d5b505a040d7cab5fda108bf5169da",
+      "bytes": 8935,
+      "retrievedAt": "2026-11-25T03:24:20Z",
+      "sha256": "1b320d8d863e3d6d79ca6584ce9b44a2fb497cb60697d9d82691a9c6534fe60b",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA"
     },
     "fred_EXCAUS.csv": {
       "bytes": 12084,
-      "retrievedAt": "2026-11-23T05:43:11Z",
+      "retrievedAt": "2026-11-25T03:24:33Z",
       "sha256": "3dc1aa3ea4633400352c3621d0fbc0219895d2b100ab286d3a8ff4dc3621b899",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXCAUS"
     },
+    "fred_HPIPONM226N.csv": {
+      "bytes": 7751,
+      "retrievedAt": "2026-11-25T03:28:06Z",
+      "sha256": "82d41675c50d5a218de9027e3e6d3a4bf4399d8e42e4ae7a2c74af90e97d82f5",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=HPIPONM226N"
+    },
     "fred_QCAN628BIS.csv": {
       "bytes": 4371,
-      "retrievedAt": "2026-11-23T05:43:11Z",
+      "retrievedAt": "2026-11-25T03:24:32Z",
       "sha256": "1ad4531ade34ca417a7c3a0a8ffb8007a7c8fa876441eda639e4e73f5532397f",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCAN628BIS"
     },
     "fred_TB3MS.csv": {
       "bytes": 17881,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:24:19Z",
       "sha256": "33fae406051a658c316580f8e8b5e461157e6663bc03b35648cc7cd3e89ee26b",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS"
     },
     "ishares_XIC_fund.xml": {
-      "bytes": 2615106,
-      "retrievedAt": "2026-11-23T05:43:08Z",
-      "sha256": "1314bfeee4fdc678deec941bb9cfc3b6d3a3eaab7b95e12fb1d689a70fa32ed1",
+      "bytes": 2617565,
+      "retrievedAt": "2026-11-25T03:24:27Z",
+      "sha256": "81285f794de02f048a5d9f8f10305bfd1b3799ba978487401892e9a1b2359f43",
       "url": "https://www.blackrock.com/ca/investors/en/products/239837/ishares-sptsx-capped-composite-index-etf/1515395013957.ajax?fileType=xls&fileName=iShares-Core-SPTSX-Capped-Composite-Index-ETF_fund&dataType=fund"
     },
     "shiller_ie_data.xls": {
       "bytes": 1666048,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:24:19Z",
       "sha256": "89c5c210ae1ddd9b22bd2ad1d732ace653675060babf29891d7bd54526f506d7",
       "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406"
     },
     "shiller_page.html": {
       "bytes": 121652,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:24:18Z",
       "sha256": "efcadd329fefdeb336f8edbca69989fafdf6ce4a0ebfbae64022e82e558189b4",
       "url": "https://shillerdata.com/"
     },
     "statcan_v122620.json": {
       "bytes": 187867,
-      "retrievedAt": "2026-11-23T05:43:09Z",
+      "retrievedAt": "2026-11-25T03:24:29Z",
       "sha256": "be4dc8b7d639702e396cdbf9d4804d047edbbb603f35acedef6c8a3b4e03c10c",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"122620\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
     },
     "statcan_v122620_info.json": {
       "bytes": 401,
-      "retrievedAt": "2026-11-23T05:43:08Z",
+      "retrievedAt": "2026-11-25T03:24:28Z",
       "sha256": "c9af65e733665c3aabca277cf978e498548cf5bc88c1c7cbe773b116db7577cc",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
     },
     "statcan_v122628.json": {
       "bytes": 166279,
-      "retrievedAt": "2026-11-23T05:43:10Z",
+      "retrievedAt": "2026-11-25T03:24:31Z",
       "sha256": "2a25b190a7b392e33700b8a825259eebb2d7ad9a526674565ac0fbb069bf4624",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"122628\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
     },
     "statcan_v122628_info.json": {
       "bytes": 456,
-      "retrievedAt": "2026-11-23T05:43:10Z",
+      "retrievedAt": "2026-11-25T03:24:30Z",
       "sha256": "709ba76eb14050a1a9733b307dbc18dcb68cb1c4f7f9f979af8c7d99247f5fdd",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
     },
     "statcan_v41690973.json": {
       "bytes": 308778,
-      "retrievedAt": "2026-11-23T05:43:06Z",
+      "retrievedAt": "2026-11-25T03:24:22Z",
       "sha256": "ed2d0edfe3fcd219a287eaa461c27372dd6b959009f08aeefd20aa4fd8e3fa6c",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=\"41690973\"&startRefPeriod=1900-01-01&endReferencePeriod=2100-12-01"
     },
     "statcan_v41690973_info.json": {
       "bytes": 287,
-      "retrievedAt": "2026-11-23T05:43:06Z",
+      "retrievedAt": "2026-11-25T03:24:21Z",
       "sha256": "46ab8ced94ee6577a77dd338a312da5800db75c8841399c6369ba263eaf11f17",
       "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromVector"
     },
     "worldbank_CMO-Historical-Data-Monthly.xlsx": {
       "bytes": 587760,
-      "retrievedAt": "2026-11-23T05:43:05Z",
+      "retrievedAt": "2026-11-25T03:24:21Z",
       "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
       "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
     },
     "worldbank_commodity_markets.html": {
       "bytes": 56230,
-      "retrievedAt": "2026-11-23T05:43:05Z",
-      "sha256": "bfd6dbac15b86a15665ff709c13d3238152862ae0ef449fbb0d79df5c7c0c20b",
+      "retrievedAt": "2026-11-25T03:24:20Z",
+      "sha256": "bdc83296f3f59baa22b7a3a97812ce0c635d31aefddc22e2c3dc31fce1f6c7ce",
       "url": "https://www.worldbank.org/en/research/commodity-markets"
     }
   },
@@ -1464,236 +2194,6 @@
         "ours": 0.04307469464446956,
         "damodaran": 0.0421,
         "diff": 0.0009746946444695592
-      }
-    ],
-    "Case-Shiller national (Dec to Dec) vs Damodaran 'Real Estate' column": [
-      {
-        "year": 1988,
-        "ours": 0.07218003306849274,
-        "damodaran": 0.07221035380878682,
-        "diff": -3.0320740294076387e-05
-      },
-      {
-        "year": 1989,
-        "ours": 0.04394344669468864,
-        "damodaran": 0.04394284700519946,
-        "diff": 5.996894891779903e-07
-      },
-      {
-        "year": 1990,
-        "ours": -0.00686310395314782,
-        "damodaran": -0.0068630142358537816,
-        "diff": -8.97172940383939e-08
-      },
-      {
-        "year": 1991,
-        "ours": -0.0017506680180596756,
-        "damodaran": -0.001684831253619734,
-        "diff": -6.583676443994158e-05
-      },
-      {
-        "year": 1992,
-        "ours": 0.008280809093066832,
-        "damodaran": 0.008174674331522747,
-        "diff": 0.00010613476154408552
-      },
-      {
-        "year": 1993,
-        "ours": 0.02157821776998925,
-        "damodaran": 0.0215657041222026,
-        "diff": 1.2513647786649429e-05
-      },
-      {
-        "year": 1994,
-        "ours": 0.025129294894771892,
-        "damodaran": 0.02515586394070124,
-        "diff": -2.6569045929347723e-05
-      },
-      {
-        "year": 1995,
-        "ours": 0.017907316524931716,
-        "damodaran": 0.017920027972726515,
-        "diff": -1.2711447794799824e-05
-      },
-      {
-        "year": 1996,
-        "ours": 0.024266067989155093,
-        "damodaran": 0.02425380000735955,
-        "diff": 1.2267981795544003e-05
-      },
-      {
-        "year": 1997,
-        "ours": 0.04021990394174235,
-        "damodaran": 0.04022038567493125,
-        "diff": -4.81733188895106e-07
-      },
-      {
-        "year": 1998,
-        "ours": 0.06442215799836504,
-        "damodaran": 0.06442289977892424,
-        "diff": -7.417805591991566e-07
-      },
-      {
-        "year": 1999,
-        "ours": 0.07678161914239978,
-        "damodaran": 0.07679326720249358,
-        "diff": -1.1648060093794044e-05
-      },
-      {
-        "year": 2000,
-        "ours": 0.0929356452552692,
-        "damodaran": 0.09292559924453991,
-        "diff": 1.004601072929212e-05
-      },
-      {
-        "year": 2001,
-        "ours": 0.06675061814638816,
-        "damodaran": 0.06676042356055589,
-        "diff": -9.80541416772951e-06
-      },
-      {
-        "year": 2002,
-        "ours": 0.09562707337038479,
-        "damodaran": 0.0956098401619836,
-        "diff": 1.723320840119058e-05
-      },
-      {
-        "year": 2003,
-        "ours": 0.09811801530439701,
-        "damodaran": 0.09813528796470417,
-        "diff": -1.7272660307154908e-05
-      },
-      {
-        "year": 2004,
-        "ours": 0.13636851943364192,
-        "damodaran": 0.1363828431056595,
-        "diff": -1.4323672017590994e-05
-      },
-      {
-        "year": 2005,
-        "ours": 0.1351232116972334,
-        "damodaran": 0.13509629928406475,
-        "diff": 2.6912413168656002e-05
-      },
-      {
-        "year": 2006,
-        "ours": 0.01731164288490361,
-        "damodaran": 0.017328491793812573,
-        "diff": -1.6848908908961846e-05
-      },
-      {
-        "year": 2007,
-        "ours": -0.05398192416006298,
-        "damodaran": -0.05399254484825555,
-        "diff": 1.0620688192575223e-05
-      },
-      {
-        "year": 2008,
-        "ours": -0.11996284693977621,
-        "damodaran": -0.11995200073845091,
-        "diff": -1.0846201325298566e-05
-      },
-      {
-        "year": 2009,
-        "ours": -0.038526841611873475,
-        "damodaran": -0.03853970002097773,
-        "diff": 1.2858409104254953e-05
-      },
-      {
-        "year": 2010,
-        "ours": -0.041209278223991785,
-        "damodaran": -0.04117546790303772,
-        "diff": -3.381032095406411e-05
-      },
-      {
-        "year": 2011,
-        "ours": -0.03887727382628614,
-        "damodaran": -0.03885483481006358,
-        "diff": -2.2439016222564057e-05
-      },
-      {
-        "year": 2012,
-        "ours": 0.06440013318042248,
-        "damodaran": 0.06435980527070462,
-        "diff": 4.0327909717863264e-05
-      },
-      {
-        "year": 2013,
-        "ours": 0.10717438603076612,
-        "damodaran": 0.1071867983678767,
-        "diff": -1.2412337110578875e-05
-      },
-      {
-        "year": 2014,
-        "ours": 0.04501591566892915,
-        "damodaran": 0.04503361982910703,
-        "diff": -1.7704160177878236e-05
-      },
-      {
-        "year": 2015,
-        "ours": 0.05191442320979034,
-        "damodaran": 0.05194828601294654,
-        "diff": -3.3862803156203825e-05
-      },
-      {
-        "year": 2016,
-        "ours": 0.05304189893082345,
-        "damodaran": 0.05305509391722518,
-        "diff": -1.3194986401732223e-05
-      },
-      {
-        "year": 2017,
-        "ours": 0.0620149152542373,
-        "damodaran": 0.062069189927930646,
-        "diff": -5.4274673693344155e-05
-      },
-      {
-        "year": 2018,
-        "ours": 0.04522264043021518,
-        "damodaran": 0.04517555505626647,
-        "diff": 4.70853739487076e-05
-      },
-      {
-        "year": 2019,
-        "ours": 0.03679201031935264,
-        "damodaran": 0.03685210789366988,
-        "diff": -6.009757431724161e-05
-      },
-      {
-        "year": 2020,
-        "ours": 0.1042159533257303,
-        "damodaran": 0.10426620677957033,
-        "diff": -5.025345384002122e-05
-      },
-      {
-        "year": 2021,
-        "ours": 0.1886405927241066,
-        "damodaran": 0.1886462360360821,
-        "diff": -5.643311975500609e-06
-      },
-      {
-        "year": 2022,
-        "ours": 0.0562748646358453,
-        "damodaran": 0.0565184302350592,
-        "diff": -0.00024356559921390186
-      },
-      {
-        "year": 2023,
-        "ours": 0.05666239492013436,
-        "damodaran": 0.05678404936325232,
-        "diff": -0.00012165444311795781
-      },
-      {
-        "year": 2024,
-        "ours": 0.03997104712884014,
-        "damodaran": 0.039634107131377494,
-        "diff": 0.0003369399974626486
-      },
-      {
-        "year": 2025,
-        "ours": 0.011606217616580317,
-        "damodaran": 0.015757065938450054,
-        "diff": -0.004150848321869738
       }
     ],
     "Gold: World Bank monthly average (Dec to Dec) vs Damodaran gold column": [

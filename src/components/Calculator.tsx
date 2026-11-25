@@ -3,13 +3,15 @@
 import { MotionConfig, motion } from "motion/react";
 import { useQueryStates } from "nuqs";
 import { useMemo, useState } from "react";
-import { baselineNames, en } from "@/copy/en";
-import { markets, selectBaselines } from "@/data/markets";
+import { baselineName, en } from "@/copy/en";
+import { cityHouseBaseline, markets, selectBaselines } from "@/data/markets";
 import { track } from "@/lib/analytics";
 import { shadeFor } from "@/lib/colors";
+import { seriesFor } from "@/lib/city-series";
 import { allSeries } from "@/lib/data";
 import { analyzeInvestment } from "@/lib/engine/analyze";
 import { toBaseMonthMoney } from "@/lib/engine/real";
+import type { Series } from "@/lib/engine/types";
 import { buildTimeline } from "@/lib/engine/timeline";
 import { buildShareSummary } from "@/lib/share-summary";
 import { urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@/lib/url-state";
@@ -36,9 +38,14 @@ export default function Calculator() {
   const [guess, setGuess] = useState<Guess>(null);
 
   const values = useMemo(() => valuesFromUrl(query), [query]);
+  // Shared series, plus the picked city's house prices once its file has loaded.
+  const [series, setSeries] = useState<Record<string, Series>>(allSeries);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const result = useMemo(() => {
     if (!values || phase === "form") return null;
+    // Until the city's file is in, there is nothing honest to show for it.
+    if (values.city && !series[cityHouseBaseline(values.city).seriesId]) return null;
     const investment = {
       buyMonth: values.buyMonth,
       endMonth: values.endMonth,
@@ -46,16 +53,30 @@ export default function Calculator() {
       currentValue: values.currentValue,
       costs: values.costs,
     };
-    const input = { market: values.market, asset: values.asset, investment, series: allSeries };
+    const input = { market: values.market, asset: values.asset, city: values.city, investment, series };
     const analysis = analyzeInvestment(input);
     return { analysis, timeline: buildTimeline(input), verdict: verdictFor(analysis) };
-  }, [values, phase]);
+  }, [values, phase, series]);
 
-  function handleSubmit(next: InvestmentValues) {
+  async function handleSubmit(next: InvestmentValues) {
+    setLoadFailed(false);
+    try {
+      // Usually instant: the form starts loading the city's file as soon as it is picked.
+      setSeries(await seriesFor(next.city));
+    } catch {
+      setLoadFailed(true);
+      return;
+    }
     setQuery({ ...urlStateFor(next), amt: null });
     setGuess(null);
     setPhase("guess");
-    track("calculator_submit", { market: next.market, asset: next.asset, has_costs: Boolean(next.costs) });
+    track("calculator_submit", {
+      market: next.market,
+      asset: next.asset,
+      has_costs: Boolean(next.costs),
+      // Which city (a public CBSA code, not anything the person typed), or "none".
+      city: next.city ?? "none",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -65,17 +86,17 @@ export default function Calculator() {
     return (
       <MotionConfig reducedMotion="user">
         <Hero />
-        <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} />
+        <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} loadFailed={loadFailed} />
       </MotionConfig>
     );
   }
 
   const { analysis, timeline, verdict } = result;
   const def = markets[values.market];
-  const { baselines } = selectBaselines(values.market, values.asset);
+  const { baselines } = selectBaselines(values.market, values.asset, values.city);
   // The guess question names the most popular mainstream option (the one right after the safe pick).
   const rival = baselines[1] ?? baselines[0];
-  const rivalPhrase = baselineNames[rival.id]?.phrase ?? rival.id;
+  const rivalPhrase = baselineName(rival.id).phrase;
 
   if (phase === "guess") {
     return (
@@ -115,6 +136,7 @@ export default function Calculator() {
 
   const summary = buildShareSummary({
     asset: values.asset,
+    city: values.city,
     buyMonth: values.buyMonth,
     currency: def.currency,
     analysis,
@@ -127,7 +149,7 @@ export default function Calculator() {
       .filter((b) => b.endValue !== null)
       .map((b) => ({
         id: b.id,
-        label: baselineNames[b.id]?.short ?? b.id,
+        label: baselineName(b.id).short,
         value: b.endValue as number,
         shade: shadeFor(b.id),
       })),

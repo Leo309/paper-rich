@@ -36,8 +36,10 @@ export interface Analysis {
 interface AnalyzeInput {
   market: Market;
   asset: AssetClass;
+  /** US metro (CBSA code) for a US home: its average replaces the national one. */
+  city?: string;
   investment: InvestmentInput;
-  /** All series the market needs, keyed by seriesId. */
+  /** All series the market needs (and the city's, if any), keyed by seriesId. */
   series: Record<string, Series>;
 }
 
@@ -62,7 +64,7 @@ function totals(amounts: number[]) {
 
 const gainPct = (endValue: number, putIn: number, takenOut: number) => ((endValue + takenOut) / putIn - 1) * 100;
 
-export function analyzeInvestment({ market, asset, investment, series }: AnalyzeInput): Analysis {
+export function analyzeInvestment({ market, asset, city, investment, series }: AnalyzeInput): Analysis {
   const def = markets[market];
   const cpi = series[def.cpiSeriesId];
   const { buyMonth, endMonth } = investment;
@@ -106,7 +108,7 @@ export function analyzeInvestment({ market, asset, investment, series }: Analyze
     };
   };
 
-  const { baselines, national } = selectBaselines(market, asset);
+  const { baselines, national } = selectBaselines(market, asset, city);
   const sp500 = sp500Baseline(market);
   return {
     totalPutIn: putIn,
