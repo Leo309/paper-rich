@@ -29,6 +29,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bricolage.variable} ${space.variable} ${anton.variable} h-full antialiased`}>
+      <head>
+        {/* Impact.com affiliate site-ownership check. Impact wants `value`, not `content`, so it is written by hand. */}
+        <meta name="impact-site-verification" {...{ value: "30106c7c-5e50-4041-a32a-380c5a56c96e" }} />
+      </head>
       <body className="min-h-full">
         <AuroraBackground />
         <NuqsAdapter>{children}</NuqsAdapter>
