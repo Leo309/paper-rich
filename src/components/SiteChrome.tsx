@@ -21,6 +21,14 @@ export function SiteFooter() {
       <p>{en.footer.sources}</p>
       <p>{en.footer.fhfa}</p>
       <p>{en.footer.disclaimer}</p>
+      <nav aria-label="Explore" className="flex flex-wrap justify-center gap-x-4">
+        <Link href="/home-prices" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {en.homePrices.nav}
+        </Link>
+        <Link href="/methodology" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {en.homePrices.place.methodology}
+        </Link>
+      </nav>
       <nav aria-label="Legal" className="flex justify-center gap-4">
         <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4">
           {en.footer.privacy}

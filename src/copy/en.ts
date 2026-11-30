@@ -282,6 +282,86 @@ export const en = {
     body: (resultUrl: string) =>
       `Here's what looks off:\n\n\n---\nMy result: ${resultUrl}\n(This link holds the numbers I typed. Delete it if you'd rather not share them.)`,
   },
+  // Long-tail pages: /home-prices (hub), /home-prices/<place>, /methodology.
+  // Built by src/lib/home-price-page.ts; the FAQ text is also the page's structured data.
+  homePrices: {
+    nav: "Home prices by city",
+    hub: {
+      title: "Did buying a home make you rich? 100 US cities, after inflation",
+      metaTitle: "Home prices vs inflation in 100 US cities",
+      description:
+        "How much a typical home in 100 US cities really gained after inflation, by the year it was bought, next to the S&P 500. FHFA data, updated quarterly.",
+      intro: (through: string) =>
+        `What a typical home bought in January of each year was worth by ${through}, after inflation. Price only: no mortgage, rent or costs. Tap a place for every year, with the S&P 500 next to it.`,
+      national: "Whole country",
+      cities: "US cities",
+      city: "City",
+      since: (year: number) => `Bought ${year}`,
+      sortNote: (year: number) => `Sorted by real gain for a ${year} buyer. Every number is after inflation.`,
+      canadaNote:
+        "Canadian cities are coming once we have city data we're allowed to use. Canada as a whole is here today.",
+    },
+    place: {
+      metaTitle: (label: string, from: number, to: number) => `${label} home prices vs inflation, ${from}–${to}`,
+      title: (short: string, national: boolean) =>
+        `Did buying a home in ${national ? (short === "US" ? "the US" : "Canada") : short} make you rich?`,
+      kicker: (label: string, from: number, to: number) => `${label} home prices vs inflation, ${from}–${to}`,
+      homePhrase: (short: string, national: boolean) =>
+        national ? `The average ${short} home` : `A typical ${short} home`,
+      description: (homePhrase: string, year: number, paper: string, real: string, rivalName: string, rival: string) =>
+        `${homePhrase} bought in ${year}: ${paper} on paper, ${real} after inflation. ${rivalName}: ${rival} after inflation. Every purchase year, from real data.`,
+      answer: (homePhrase: string, year: number, through: string, paper: string, real: string, perYear: string) =>
+        `${homePhrase} bought in January ${year} had gained ${paper} by ${through}. After inflation, that's ${real} in real buying power (${perYear} a year).`,
+      rivalLine: (rivalPhrase: string, real: string, homeWon: boolean) =>
+        `The same money in ${rivalPhrase}: ${real} after inflation, so the home ${homeWon ? "won" : "lost"}.`,
+      facts: "Quick facts",
+      best: (year: number, real: string) => `Best year to have bought (held 5+ years): ${year}, ${real} after inflation.`,
+      worst: (year: number, real: string) => `Worst year to have bought (held 5+ years): ${year}, ${real} after inflation.`,
+      losing: (years: string) => `Buyers from ${years} are still behind inflation.`,
+      noLosing: "Every buyer since the data starts is ahead of inflation (before costs).",
+      rivalCount: (rivalName: string, wins: number, total: number) =>
+        `${rivalName} did better than the home for ${wins} of ${total} purchase years.`,
+      vsNational: (short: string, year: number, real: string, nationalReal: string, beat: boolean) =>
+        `For a ${year} buyer, ${short} ${beat ? "beat" : "trailed"} the average US home: ${real} vs ${nationalReal} after inflation.`,
+      cta: "Check your own home",
+      ctaBody:
+        "Plug in what you paid and what it's worth now. Add your mortgage, fees, upkeep and rent, and see if you're really rich or just paper rich.",
+      table: "Every purchase year, held until today",
+      tableNote: (through: string) =>
+        `Bought in January of each year, held to ${through}. Price only, before mortgage, rent and costs. Green beat inflation, red didn't.`,
+      bought: "Bought",
+      onPaper: "Home, on paper",
+      afterInflation: "Home, real",
+      realSuffix: "real",
+      related: "More places",
+      allCities: "All 100 US cities",
+      metroSource: "U.S. Federal Housing Finance Agency (FHFA) House Price Index, purchase-only, 100 largest metros",
+      source: (source: string, through: string) => `Source: ${source}. Data through ${through}.`,
+      methodology: "How we calculate",
+    },
+    faq: {
+      title: "Questions people ask",
+      beatInflation: (short: string) => `Did ${short} home prices beat inflation?`,
+      beatInflationA: (homePhrase: string, a: { year: number; real: string }, b: { year: number; real: string } | null, losing: string) =>
+        `${homePhrase} bought in ${a.year} is ${a.real} after inflation${b ? `, and one bought in ${b.year} is ${b.real}` : ""}. ${losing}`,
+      vsRival: (rivalPhrase: string, short: string) => `Would ${rivalPhrase} have done better than a ${short} home?`,
+      vsRivalA: (count: string, year: number, rivalPhrase: string, rivalReal: string, homeReal: string) =>
+        `${count} For a ${year} buyer, ${rivalPhrase} is ${rivalReal} after inflation, against ${homeReal} for the home (price only, no mortgage).`,
+      worstYear: (place: string) => `What was the worst year to buy a home in ${place}?`,
+      costs: "Do these numbers include the mortgage, rent and costs?",
+      costsA:
+        "No. They track the price of a typical home only. A mortgage magnifies gains and losses, while fees, property tax, upkeep and insurance eat into them, and living in the home saves rent. The Paper Rich calculator adds all of that to your own numbers.",
+      data: "Where does the data come from?",
+      dataA: (source: string, through: string) =>
+        `${source}, through ${through}. Inflation is the official consumer price index. Stocks include reinvested dividends.`,
+    },
+    methodology: {
+      title: "How Paper Rich calculates",
+      metaTitle: "Methodology and data sources",
+      description:
+        "How Paper Rich compares an investment with inflation and with the S&P 500, homes and savings: the math, every data source, and the limits.",
+    },
+  },
   footer: {
     contact: "Anything to share? Brags, rants, typos →",
     disclaimer: "For education and fun. Not financial advice. Past returns don't predict future ones.",

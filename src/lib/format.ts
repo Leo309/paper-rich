@@ -48,3 +48,10 @@ export function parseAmount(input: string): number | null {
   const multiplier = match[2] === "k" ? 1_000 : match[2] === "m" ? 1_000_000 : 1;
   return Number(match[1]) * multiplier;
 }
+
+/** "Q3 2026" for a quarterly series' month key (quarters are keyed by their first month), else "Sep 2026". */
+export function formatPeriod(month: MonthKey, frequency: "monthly" | "quarterly"): string {
+  if (frequency === "monthly") return formatMonth(month);
+  const [year, mon] = month.split("-").map(Number);
+  return `Q${Math.floor((mon - 1) / 3) + 1} ${year}`;
+}

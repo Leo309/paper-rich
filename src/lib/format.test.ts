@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAmountInput, parseAmount } from "./format";
+import { formatAmountInput, formatPeriod, parseAmount } from "./format";
 
 describe("formatAmountInput", () => {
   it("adds thousands separators while typing on a number pad", () => {
@@ -39,5 +39,13 @@ describe("parseAmount", () => {
     expect(parseAmount("")).toBeNull();
     expect(parseAmount("abc")).toBeNull();
     expect(parseAmount("12k5")).toBeNull();
+  });
+});
+
+describe("formatPeriod", () => {
+  it("names quarters for quarterly data and months otherwise", () => {
+    expect(formatPeriod("2026-07", "quarterly")).toBe("Q3 2026");
+    expect(formatPeriod("2026-01", "quarterly")).toBe("Q1 2026");
+    expect(formatPeriod("2026-09", "monthly")).toBe("Sep 2026");
   });
 });
