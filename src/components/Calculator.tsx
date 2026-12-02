@@ -14,7 +14,7 @@ import { toBaseMonthMoney } from "@/lib/engine/real";
 import type { Series } from "@/lib/engine/types";
 import { buildTimeline } from "@/lib/engine/timeline";
 import { buildShareSummary } from "@/lib/share-summary";
-import { urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@/lib/url-state";
+import { prefillFromUrl, urlParsers, urlStateFor, valuesFromUrl, type InvestmentValues } from "@/lib/url-state";
 import { verdictFor } from "@/lib/verdict";
 import BaselineList from "./BaselineList";
 import { ResultFeedback } from "./FeedbackLink";
@@ -86,7 +86,7 @@ export default function Calculator() {
     return (
       <MotionConfig reducedMotion="user">
         <Hero />
-        <InvestmentForm initial={values ?? {}} onSubmit={handleSubmit} loadFailed={loadFailed} />
+        <InvestmentForm initial={values ?? prefillFromUrl(query)} onSubmit={handleSubmit} loadFailed={loadFailed} />
       </MotionConfig>
     );
   }

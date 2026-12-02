@@ -94,6 +94,21 @@ export function valuesFromUrl(q: UrlState): InvestmentValues | null {
   };
 }
 
+/**
+ * The form's starting point from an incomplete link, such as "/?m=us&a=house&c=42644&b=2010-01"
+ * from a city page: market, asset, city and buy month, each kept only if valid on its own.
+ */
+export function prefillFromUrl(q: UrlState): Partial<InvestmentValues> {
+  if (!q.m) return {};
+  const out: Partial<InvestmentValues> = { market: q.m };
+  if (q.a) out.asset = q.a;
+  const city = q.c ?? undefined;
+  if (city && q.a && appliesCity(q.m, q.a, city) && US_METROS.some((m) => m.id === city)) out.city = city;
+  const range = dataRange(q.m, out.city);
+  if (q.b && MONTH.test(q.b) && q.b >= range.first && q.b < range.last) out.buyMonth = q.b;
+  return out;
+}
+
 /** URL state for a set of values, with every money amount multiplied by `scale`. */
 export function urlStateFor(values: InvestmentValues, scale = 1): Omit<UrlState, "amt"> {
   // 6 decimals keeps rescaled links exact enough that percentages match to 0.001 points.

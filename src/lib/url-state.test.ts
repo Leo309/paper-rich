@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyzeInvestment } from "@/lib/engine/analyze";
 import { allSeries } from "@/lib/data";
-import { loadUrlState, shareQuery, valuesFromUrl, type InvestmentValues } from "./url-state";
+import { loadUrlState, prefillFromUrl, shareQuery, valuesFromUrl, type InvestmentValues } from "./url-state";
 
 const values: InvestmentValues = {
   market: "us",
@@ -125,3 +125,22 @@ describe("city links", () => {
   });
 });
 
+
+describe("prefillFromUrl", () => {
+  const parse = (qs: string) => prefillFromUrl(loadUrlState(new URLSearchParams(qs)));
+
+  it("starts the form from a city page link", () => {
+    expect(parse("m=us&a=house&c=42644&b=2010-01")).toEqual({
+      market: "us",
+      asset: "house",
+      city: "42644",
+      buyMonth: "2010-01",
+    });
+  });
+
+  it("drops each value that doesn't hold up on its own", () => {
+    expect(parse("m=us&a=stocks&c=42644&b=1800-01")).toEqual({ market: "us", asset: "stocks" });
+    expect(parse("m=us&a=house&c=99999&b=2010-13")).toEqual({ market: "us", asset: "house" });
+    expect(parse("a=house&b=2010-01")).toEqual({});
+  });
+});
