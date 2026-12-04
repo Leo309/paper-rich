@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Calculator from "@/components/Calculator";
 import HomeFallback from "@/components/HomeFallback";
@@ -5,6 +6,11 @@ import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/config/site";
 import { en } from "@/copy/en";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
+// Calculator inputs live in the query string, so every filled-in link is a different URL.
+// Point them all at the bare homepage so search engines index one page. Set here, not in the
+// layout, because a canonical in the layout would be inherited by pages that set none.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Tells search and answer engines what the tool is: a free finance calculator.
 const structured = [
