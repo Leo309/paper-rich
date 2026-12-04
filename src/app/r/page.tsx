@@ -25,6 +25,9 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   return {
     title,
     description: en.share.cta,
+    // Each shared result is its own thin URL: keep them out of search results, but let crawlers
+    // follow the links back to the calculator. Social preview bots ignore this tag.
+    robots: { index: false, follow: true },
     openGraph: { title, description: en.share.cta, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, images: [image] },
   };
